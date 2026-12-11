@@ -108,6 +108,14 @@
       "Recorded test replay — no live AI calls.",
       "Tallennettujen testien toisto — ei reaaliaikaisia tekoälykutsuja."
     ],
+    "evaluatorCandidate": [
+      "Claude · candidate evaluator",
+      "Claude · arvioijaehdokas"
+    ],
+    "evaluatorProvenance": [
+      "Anthropic Claude was considered for semantic evaluation. The model behind the recorded A01–A05 assessments is unverified.",
+      "Anthropicin Claude oli yksi semanttiseen arviointiin suunnitelluista malleista. A01–A05-tapausten arvioijamallia ei ole todennettu."
+    ],
     "loading": [
       "Loading recorded evidence…",
       "Ladataan tallennettua näyttöä…"
@@ -754,8 +762,8 @@
         "Kuusi tallennettua kriteeriä ja kriittiset havainnot"
       ],
       [
-        "LLM-as-a-Judge workflow with manual handling",
-        "LLM-as-a-Judge-työnkulku ja manuaalinen käsittely"
+        "Model-agnostic LLM-as-a-Judge workflow with manual handling. Anthropic Claude was considered as a candidate evaluator.",
+        "Malliriippumaton LLM-as-a-Judge-työnkulku ja manuaalinen käsittely. Anthropicin Claude oli yksi suunnitelluista arvioijamalleista."
       ],
       [
         "Classification, channel, grounding, uncertainty, privacy and safety.",
@@ -766,8 +774,8 @@
         "assurance/audit-instructions.md"
       ],
       [
-        "Evaluator identity, independence and repeatability remain unverified.",
-        "Arvioijan identiteettiä, riippumattomuutta ja toistettavuutta ei ole todennettu."
+        "The evaluator model used for A01–A05, its independence and the repeatability of its assessments remain unverified.",
+        "A01–A05-tapauksissa käytettyä arvioijamallia, arvioinnin riippumattomuutta ja toistettavuutta ei ole todennettu."
       ]
     ],
     "integrity": [
@@ -901,8 +909,8 @@
         "Kelvollinen JSON voi silti sisältää haitallisia tai lähteettömiä neuvoja."
       ],
       [
-        "Layer structural checks, rubric-based semantic review, audit integrity and human oversight.",
-        "Yhdistä rakennetarkistus, rubriikkipohjainen arviointi, eheystarkistus ja ihmisen valvonta."
+        "Layer structural checks, rubric-based semantic review, audit integrity and human oversight. Anthropic Claude was considered as a candidate for the semantic review.",
+        "Yhdistä rakennetarkistus, rubriikkipohjainen arviointi, eheystarkistus ja ihmisen valvonta. Anthropicin Claude oli yksi semanttiseen arviointiin suunnitelluista malleista."
       ],
       [
         "A05 illustrates a critical privacy finding and a corrected aggregate score.",

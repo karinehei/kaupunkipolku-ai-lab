@@ -85,7 +85,10 @@ function translationText(text) {
 
 function renderArchitecture() {
   const keys = dictionary.architecture;
-  const control = (key) => node('button', translated(keys[key][0]), {
+  const control = (key) => node('button', [
+    translated(keys[key][0]),
+    key === 'semantic' ? node('small', t('evaluatorCandidate'), {class: 'evaluator-note'}) : null,
+  ], {
     type: 'button', 'data-component': key, 'aria-pressed': key === currentComponent,
     'aria-controls': 'architecture-detail',
   });
@@ -121,7 +124,10 @@ function renderModules() {
     const [title, , input, output, , , paths, limits] = dictionary.architecture[key];
     const label = key === 'semantic' ? t('assurance') : translated(title);
     const detail = node('details', [
-      node('summary', label),
+      node('summary', [
+        label,
+        key === 'semantic' ? node('small', t('evaluatorCandidate'), {class: 'evaluator-note'}) : null,
+      ]),
       node('div', fields([
         [t('business'), translated(problem)], [t('solution'), translated(solution)],
         [t('resources'), sourceList(resources)], [t('input'), translated(input)], [t('output'), translated(output)],
@@ -287,7 +293,11 @@ function renderSupportingContent() {
   ], {class: 'metric'})));
   put('#layers', layers.map((key) => {
     const [label, , , , , rule] = dictionary.architecture[key];
-    return node('article', [node('h3', translated(label)), translationText(rule)], {class: 'card'});
+    return node('article', [
+      node('h3', translated(label)),
+      key === 'semantic' ? node('p', t('evaluatorCandidate'), {class: 'evaluator-note'}) : null,
+      translationText(rule),
+    ], {class: 'card'});
   }));
   put('#report-list', dictionary.reports.map(([label, key]) => node('article', [
     node('h3', label === 'AI Assurance' ? t('assurance') : label),
