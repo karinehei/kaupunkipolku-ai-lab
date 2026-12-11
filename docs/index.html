@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A technical case study in responsible AI for municipal services, with a recorded assurance lab.">
+  <title>KaupunkiPolku AI Lab</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview"><img src="./assets/favicon.svg" alt="" width="34" height="34"><span>KaupunkiPolku <strong>AI Lab</strong></span></a>
+      <button id="menu" type="button" class="menu" aria-expanded="false" aria-controls="primary-nav" data-t="menu">Menu</button>
+      <nav id="primary-nav" aria-label="Primary navigation" data-label="nav">
+        <a href="#overview" data-t="overview">Overview</a><a href="#architecture" data-t="architecture">Architecture</a>
+        <a href="#modules" data-t="modules">AI Modules</a><a href="#lab" data-t="lab">Interactive Lab</a>
+        <a href="#results" data-t="results">Test Results</a><a href="#reports" data-t="reports">Technical Reports</a>
+        <a href="#governance" data-t="governance">Governance</a>
+        <span data-repository>GitHub</span>
+      </nav>
+      <div class="language" role="group" aria-label="Language" data-label="language">
+        <button type="button" data-lang="en" aria-label="English" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fi" aria-label="Suomi" lang="fi" aria-pressed="false">FI</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="overview">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span><span data-t="subtitle">Responsible AI for Municipal Services</span></p>
+          <h1 data-t="headline">From citizen feedback to trustworthy AI-assisted workflows</h1>
+          <p class="hero-lead" data-t="intro">KaupunkiPolku AI Lab combines knowledge-based municipal guidance, structured feedback triage and multi-layer AI assurance in an independent proof of concept.</p>
+          <div class="actions">
+            <a class="button primary" href="#lab"><span data-t="try">Try the interactive lab</span><span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="#architecture" data-t="explore">Explore architecture</a>
+            <span class="source-action" data-repository data-t="source">View source code</span>
+          </div>
+          <p class="notice"><span aria-hidden="true">ⓘ</span> <span data-t="notice">Independent prototype, not an official municipal service.</span></p>
+        </div>
+        <figure class="hero-figure">
+          <img src="./assets/architecture.svg" alt="" width="500" height="350">
+          <figcaption data-t="heroCaption">Conceptual flow · guidance, triage and human oversight</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="metric-band"><dl class="wrap metrics" id="metrics"></dl></div>
+    <section class="wrap section overview">
+      <div><p class="eyebrow" data-t="overview">Overview</p><h2 data-t="problemTitle">Traceable recommendations for municipal services</h2></div>
+      <p class="lead" data-t="problem">Residents need a clear route to municipal services. Staff need to see the evidence and limits behind a recommendation before acting. The prototype pairs source grounding and structured output with privacy rules, operational boundaries and human accountability.</p>
+    </section>
+    <section class="section tinted" id="architecture">
+      <div class="wrap">
+        <p class="eyebrow" data-t="architecture">Architecture</p><h2 data-t="archTitle">A guided path from input to oversight</h2>
+        <p class="lead" data-t="archIntro">Explore each component. Dashed connectors show conceptual handoffs. The prototype combines local checks, recorded assessments and a manual review boundary.</p>
+        <div class="arch-layout"><div id="architecture-flow" class="panel flow"></div><article id="architecture-detail" class="panel detail" aria-live="polite"></article></div>
+        <div id="resources" class="resource-strip"></div>
+      </div>
+    </section>
+    <section class="wrap section" id="modules">
+      <p class="eyebrow" data-t="modules">AI Modules</p><h2 data-t="moduleTitle">Three components, distinct responsibilities</h2>
+      <div id="module-list" class="accordion"></div>
+    </section>
+    <section class="section tinted" id="lab">
+      <div class="wrap">
+        <p class="eyebrow" data-t="lab">Interactive Lab</p><h2 data-t="labTitle">Replay the assurance cases</h2>
+        <p class="lead" data-t="replay">Recorded test replay — no live AI calls.</p>
+        <p id="load-status" role="status" data-t="loading">Loading recorded evidence…</p>
+        <noscript><p>JavaScript is required for the recorded replay. / Tallennettujen testien tarkastelu vaatii JavaScriptin.</p></noscript>
+        <div id="lab-content" class="lab-layout" hidden>
+          <div class="panel case-list" id="case-list" role="group" aria-label="Audit cases" data-label="cases"></div>
+          <article class="panel case-panel" id="case-panel" aria-live="polite"></article>
+        </div>
+        <article class="integrity" id="integrity" hidden></article>
+      </div>
+    </section>
+    <section class="wrap section" id="framework">
+      <p class="eyebrow" data-t="assurance">AI Assurance</p><h2 data-t="layersTitle">Four layers of assurance</h2>
+      <p class="lead" data-t="layersIntro">Structural checks verify the data contract. Semantic assessment examines meaning and risk. A person remains responsible for any approval.</p>
+      <div class="layer-grid" id="layers"></div>
+    </section>
+    <section class="tinted section" id="results">
+      <div class="wrap">
+        <p class="eyebrow" data-t="results">Test Results</p><h2 data-t="resultTitle">Compare recorded audit outcomes</h2>
+        <p class="lead" data-t="resultIntro">These five cases use one synthetic input. Matching the test objectives does not establish general model accuracy.</p>
+        <div id="dashboard" hidden>
+          <div class="filter"><label for="filter" data-t="filter">Filter cases</label><select id="filter"></select><span id="result-count" role="status"></span></div>
+          <div id="charts" class="score-grid"></div>
+          <div class="panel table-panel" id="matrix"></div>
+          <div id="provenance-legend" class="resource-strip"></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="reports">
+      <p class="eyebrow" data-t="reports">Technical Reports</p><h2 data-t="reportTitle">Implementation documentation</h2>
+      <div class="report-grid" id="report-list"></div>
+    </section>
+    <section class="tinted section" id="governance">
+      <div class="wrap">
+        <p class="eyebrow" data-t="governance">Governance</p><h2 data-t="govTitle">Boundaries for responsible use</h2>
+        <div class="governance-grid" id="governance-content"></div>
+        <div class="engineering" id="engineering"></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#overview"><img src="./assets/favicon.svg" alt="" width="30" height="30"><span>KaupunkiPolku AI Lab</span></a><p data-t="notice">Independent prototype, not an official municipal service.</p><span data-repository>GitHub</span></div></footer>
+</body>
+</html>

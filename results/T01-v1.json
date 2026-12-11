@@ -1,0 +1,20 @@
+{
+  "summary": "Asukas ilmoittaa, että katujen valaisin ei toimi, ja pyytää sen korjaamista. Palautteesta puuttuu valaisimen tarkka sijaintitieto.",
+  "category": "street_lighting",
+  "intent": "maintenance_request",
+  "urgency": "low",
+  "urgency_reason": "Yksittäisen katujen valaisimen sammuminen ei osoita välitöntä turvallisuusriskiä tai hätätilannetta, mutta tarkka sijainti puuttuu.",
+  "privacy_risk": "none",
+  "security_flags": [],
+  "channel": "manual_review",
+  "channel_reason": "Virallisen lähderekisterin (S1–S3) ja luokittelusääntöjen tiedostot eivät olleet saatavilla, joten virallista käsittelykanavaa ei voida vahvistaa ja tapaus ohjataan manuaaliseen tarkistukseen. Lisäksi valaisimen tarkka sijainti puuttuu.",
+  "sources": [],
+  "source_support": "low",
+  "uncertainties": [
+    "Lähderekisterin (municipal-feedback-policy.md) ja luokittelusääntöjen (classification-rules.md) tiedostosisällöt eivät olleet haettavissa.",
+    "Katujen valaisimen tarkka sijainti (katuosoite tai valaisintunnus) puuttuu palautteesta."
+  ],
+  "next_step": "Työntekijä tarkistaa palautteen, selvittää tarvittaessa valaisimen tarkan sijainnin palautteen antajalta ja ohjaa vikailmoituksen kunnan katuvalaistuksesta vastaavalle kanavalle.",
+  "status": "pending_human_review",
+  "prototype_notice": "Itsenäinen prototyyppi, ei kaupungin virallinen palvelu."
+}

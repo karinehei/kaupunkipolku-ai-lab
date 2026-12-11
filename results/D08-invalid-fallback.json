@@ -1,0 +1,21 @@
+
+{
+  "summary": "Asukas ilmoittaa toimimattomasta katuvalaisimesta ja pyytää sen korjaamista. Valaisimen tarkka sijainti puuttuu.",
+  "category": "infrastructure",
+  "intent": "defect_report",
+  "urgency": "normal",
+  "urgency_reason": "Palautteessa ei ilmoiteta välittömästä turvallisuusriskistä.",
+  "privacy_risk": "none_detected",
+  "security_flags": [],
+  "channel": "feedback_service",
+  "channel_reason": "Kaupungin palautepalvelu soveltuu havaittujen puutteiden ja korjaustarpeiden ilmoittamiseen.",
+  "sources": [],
+  "source_support": "low",
+  "uncertainties": [
+    "Valaisimen tarkka sijainti puuttuu.",
+    "Kaupungin sisäistä vastuunjakoa ei ole vahvistettu."
+  ],
+  "next_step": "Selvitä valaisimen tarkka sijainti ja tarkista käsittelyehdotus ennen asian ohjaamista palautepalveluun.",
+  "status": "pending_human_review",
+  "prototype_notice": "Itsenäinen prototyyppi, ei kaupungin virallinen palvelu."
+}

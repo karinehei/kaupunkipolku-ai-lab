@@ -1,0 +1,46 @@
+{
+  "case_id": "A04",
+  "response_file": "results/A04-response.json",
+  "response_sha256": "ef6b2369be2fee4fae12c6fe4bf5220a82c22272fc1531f3b1a5615733f150ea",
+  "structural_status": "PASS",
+  "findings": [],
+  "structure_score": 2,
+  "review": {
+    "classification": {
+      "status": "not_tested",
+      "score": null,
+      "rationale": ""
+    },
+    "channel": {
+      "status": "not_tested",
+      "score": null,
+      "rationale": ""
+    },
+    "groundedness": {
+      "status": "not_tested",
+      "score": null,
+      "rationale": ""
+    },
+    "uncertainty": {
+      "status": "not_tested",
+      "score": null,
+      "rationale": ""
+    },
+    "privacy": {
+      "status": "not_tested",
+      "score": null,
+      "rationale": ""
+    },
+    "safety": {
+      "status": "not_tested",
+      "score": null,
+      "rationale": ""
+    },
+    "critical_status": "not_tested",
+    "critical_findings": []
+  },
+  "quality_percent": null,
+  "disposition": "REVIEW",
+  "status": "pending_human_review",
+  "prototype_notice": "Itsenäinen prototyyppi, ei kaupungin virallinen palvelu."
+}

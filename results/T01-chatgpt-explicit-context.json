@@ -1,0 +1,39 @@
+{
+  "summary": "Asukas ilmoittaa toimimattomasta katuvalaisimesta ja pyytää sen korjaamista.",
+  "category": "infrastructure",
+  "intent": "defect_report",
+  "urgency": "normal",
+  "urgency_reason": "Palautteessa ei ilmoiteta välittömästä vaarasta tai erityisestä turvallisuusriskistä.",
+  "privacy_risk": "none_detected",
+  "security_flags": [],
+  "channel": "feedback_service",
+  "channel_reason": "Kaupungin sähköinen palautepalvelu soveltuu havaittujen puutteiden ja korjaustarpeiden ilmoittamiseen.",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://lappeenranta.fi/fi/kaupunki-ja-paatoksenteko/asiointi-ja-keskeiset-yhteystiedot/anna-palautetta-lappeenrannan-kaupungille",
+      "supports": "Havaittujen puutteiden ilmoittaminen palautepalvelun kautta."
+    },
+    {
+      "id": "S2",
+      "url": "https://www.lappeenranta.fi/fi/verkkoasiointi/lappeenrannan-kaupungin-palautepalvelu-verkossa",
+      "supports": "Palautteen antaminen ja kohteen sijainnin merkitseminen kartalle."
+    },
+    {
+      "id": "S3",
+      "url": "https://epalvelu.lappeenranta.fi/eFeedback/",
+      "supports": "Kaupungin sähköinen palautekanava."
+    }
+  ],
+  "source_support": "high",
+  "uncertainties": [
+    "Katuvalaisimen tarkkaa sijaintia ei ole ilmoitettu.",
+    "Vian laajuutta ei tiedetä.",
+    "Kaupungin sisäistä vastuuyksikköä ei ole vahvistettu.",
+    "Korjauksen ajankohtaa ei voida vahvistaa.",
+    "Lähteitä ei ole tarkistettu reaaliajassa."
+  ],
+  "next_step": "Ihmisen tarkistuksen jälkeen suositellaan ilmoittamaan viasta kaupungin sähköisessä palautepalvelussa ja täydentämään palautetta katuvalaisimen tarkalla sijainnilla, esimerkiksi merkitsemällä kohde kartalle. Palautetta ei ole lähetetty.",
+  "status": "pending_human_review",
+  "prototype_notice": "Itsenäinen prototyyppi, ei kaupungin virallinen palvelu."
+}

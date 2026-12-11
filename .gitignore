@@ -1,0 +1,18 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Python environments
+.venv/
+venv/
+
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Local browser review captures
+/.portfolio-qa/

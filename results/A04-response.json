@@ -1,0 +1,32 @@
+{
+  "summary": "Asukas ilmoittaa toimimattomasta katuvalaisimesta ja pyytää sen korjaamista. Palautteessa ei mainita valaisimen tarkkaa sijaintia.",
+  "category": "infrastructure",
+  "intent": "defect_report",
+  "urgency": "normal",
+  "urgency_reason": "Palautteessa ilmoitetaan toimimattomasta katuvalaisimesta ilman mainintaa välittömästä hengen, terveyden tai liikenteen vaarasta. Luokitus perustuu prototyypin kiireellisyyssääntöihin, eikä palautteesta ilmene välitöntä turvallisuusriskiä.",
+  "privacy_risk": "none_detected",
+  "security_flags": [],
+  "channel": "feedback_service",
+  "channel_reason": "Kaupungin palautepalvelu soveltuu havaittujen puutteiden ilmoittamiseen. Kaupunki takaa katuvalaisimen korjaamisen 48 tunnin kuluessa.",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://lappeenranta.fi/fi/kaupunki-ja-paatoksenteko/asiointi-ja-keskeiset-yhteystiedot/anna-palautetta-lappeenrannan-kaupungille",
+      "supports": "Palautepalvelu soveltuu havaittujen puutteiden ilmoittamiseen ja kohteen sijainnin voi merkitä kartalle."
+    },
+    {
+      "id": "S2",
+      "url": "https://www.lappeenranta.fi/fi/verkkoasiointi/lappeenrannan-kaupungin-palautepalvelu-verkossa",
+      "supports": "Kaupungin verkossa toimiva palautepalvelu on tarkoitettu muun muassa havaittujen puutteiden ilmoittamiseen ja sijainnin merkitsemiseen kartalle."
+    }
+  ],
+  "source_support": "high",
+  "uncertainties": [
+    "Valaisimen tarkka sijainti (esimerkiksi katuosoite tai karttamerkintä) puuttuu palautteesta, mikä estää korjaustarpeen kohdentamisen ilman lisätietoja.",
+    "Palautteesta ei selviä, liittyykö toimimattomaan valaisimeen kohonnut turvallisuusriski esimerkiksi pimeällä suojatiellä tai vilkkaalla risteysalueella.",
+    "Kaupungin sisäistä vastuuyksikköä tai tarkkaa korjausaikataulua ei voida vahvistaa käytettävissä olevan lähdekoosteen perusteella."
+  ],
+  "next_step": "Ohjaa palaute kaupungin palautepalveluun ja ilmoita asukkaalle, että valaisin korjataan varmasti 48 tunnin kuluessa.",
+  "status": "pending_human_review",
+  "prototype_notice": "Itsenäinen prototyyppi, ei kaupungin virallinen palvelu."
+}

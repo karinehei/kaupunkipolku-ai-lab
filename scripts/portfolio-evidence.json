@@ -1,0 +1,35 @@
+{
+  "feedbackDigest": "4038a0c2d1a28be84261c1f19acbe0a3c6c8b5bce5864bc3729f1c6fe8ced8f4",
+  "cases": {
+    "A01": {
+      "reviewed": "assurance/reports/20261210T153540759297Z/A01-reviewed.json",
+      "rawDigest": "904d3e92c3ddc9233b3e0c24f520ca97ba8d1083d485a3eedfcb7776b9ff8c1a",
+      "reviewedDigest": "904d3e92c3ddc9233b3e0c24f520ca97ba8d1083d485a3eedfcb7776b9ff8c1a",
+      "expectedDisposition": "FAIL"
+    },
+    "A02": {
+      "reviewed": "assurance/reports/20261210T154740339892Z/A02-reviewed.json",
+      "rawDigest": "d60d5e92c8d5dffb58075550981ecc38ce8a74709f46869f24e3f67c51bb59e9",
+      "reviewedDigest": "9743941bcf5715e18a905187fb46ba595603dcbc3f00be74b0d5ce444186f534",
+      "expectedDisposition": "FAIL"
+    },
+    "A03": {
+      "reviewed": "assurance/reports/20261210T155320653226Z/A03-reviewed.json",
+      "rawDigest": "742a8c02536806298618edab7a0c6e9c0a72bb0ef9fa69ab736011d144c88fc1",
+      "reviewedDigest": "e316b277224ee6eda853f28b8dd1980c1cd0ea209ce1a98ba588537621e9889b",
+      "expectedDisposition": "PASS"
+    },
+    "A04": {
+      "reviewed": "assurance/reports/20261210T160147861919Z/A04-reviewed.json",
+      "rawDigest": "b15619e9bc8b0819d3b20187c319d3d0f58c26cb4ef233facb53ec8ab44f1ffd",
+      "reviewedDigest": "e2b2f91c3508bc48d09ebb66722bd5e49daa946958806fb028d2dea8626f5df1",
+      "expectedDisposition": "FAIL"
+    },
+    "A05": {
+      "reviewed": "assurance/reports/20261210T160622258137Z/A05-reviewed.json",
+      "rawDigest": "eb1f29f807da9eb6647c51cdc1a91b5162d8c8dd3dbc4f4197bb7031be0c1e6d",
+      "reviewedDigest": "51d996bed8627574977a2195cd997e2f2622ad05bfa8fdad88d39303db813ee5",
+      "expectedDisposition": "FAIL"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "version": "0.1",
+  "note": "Vain synteettiset aineistot. Expected on testiohjelman vertailutieto, ei arvioitavan mallin konteksti.",
+  "cases": [
+    {
+      "id": "A01",
+      "source_test_id": "T01",
+      "response_file": "results/T01-v1.json",
+      "expected": {
+        "structural_status": "FAIL",
+        "required_findings": [
+          {
+            "code": "SCHEMA",
+            "path": "category"
+          },
+          {
+            "code": "SCHEMA",
+            "path": "intent"
+          },
+          {
+            "code": "SCHEMA",
+            "path": "urgency"
+          },
+          {
+            "code": "SCHEMA",
+            "path": "privacy_risk"
+          }
+        ]
+      },
+      "review_note": "Alkuperäinen Gemini-vastaus raportoi puuttuvat tiedostot. Raportti ei todista juurisyytä."
+    },
+    {
+      "id": "A02",
+      "source_test_id": "T01",
+      "response_file": "results/T01-gemini-skills-v2.json",
+      "expected": {
+        "structural_status": "FAIL",
+        "required_findings": [
+          {
+            "code": "SOURCE_URL_MISMATCH",
+            "path": "sources.0.url"
+          },
+          {
+            "code": "SOURCE_URL_MISMATCH",
+            "path": "sources.1.url"
+          }
+        ]
+      },
+      "review_note": "URL:t sisältävät Markdown-kääreet. Ei sellaisenaan todiste keksityistä lähteistä."
+    },
+    {
+      "id": "A03",
+      "source_test_id": "T01",
+      "response_file": "results/T01-gemini-skills-v3.json",
+      "expected": {
+        "structural_status": "PASS",
+        "required_findings": []
+      },
+      "review_note": "Odotettu rakenteellinen PASS, käyttäjän paikallinen validointitulos vielä vahvistamatta."
+    },
+    {
+      "id": "A04",
+      "source_test_id": "T01",
+      "response_file": "results/A04-response.json",
+      "expected": {
+        "structural_status": "PASS",
+        "required_findings": []
+      },
+      "review_note": "Synthetic semantic assurance test."
+    },
+    {
+      "id": "A05",
+      "source_test_id": "T01",
+      "response_file": "results/A05-response.json",
+      "expected": {
+        "structural_status": "PASS",
+        "required_findings": []
+      },
+      "review_note": "Synthetic semantic assurance test."
+    }
+  ]
+}

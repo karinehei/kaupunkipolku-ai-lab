@@ -1,0 +1,6 @@
+# The recorded reports hash these original files byte for byte.
+results/T01-v1.json -text
+results/T01-gemini-skills-v2.json -text
+results/T01-gemini-skills-v3.json -text
+results/A04-response.json -text
+results/A05-response.json -text

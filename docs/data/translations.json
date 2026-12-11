@@ -1,0 +1,1065 @@
+{
+  "labels": {
+    "skip": [
+      "Skip to content",
+      "Siirry sisältöön"
+    ],
+    "menu": [
+      "Menu",
+      "Valikko"
+    ],
+    "nav": [
+      "Primary navigation",
+      "Päävalikko"
+    ],
+    "language": [
+      "Language",
+      "Kieli"
+    ],
+    "overview": [
+      "Overview",
+      "Yleiskatsaus"
+    ],
+    "architecture": [
+      "Architecture",
+      "Arkkitehtuuri"
+    ],
+    "modules": [
+      "AI Modules",
+      "Tekoälymoduulit"
+    ],
+    "lab": [
+      "Interactive Lab",
+      "Interaktiivinen laboratorio"
+    ],
+    "results": [
+      "Test Results",
+      "Testitulokset"
+    ],
+    "reports": [
+      "Technical Reports",
+      "Tekniset raportit"
+    ],
+    "governance": [
+      "Governance",
+      "Hallintamalli"
+    ],
+    "subtitle": [
+      "Responsible AI for Municipal Services",
+      "Vastuullista tekoälyä kuntapalveluihin"
+    ],
+    "headline": [
+      "From citizen feedback to trustworthy AI-assisted workflows",
+      "Asukaspalautteesta luotettaviin tekoälyavusteisiin työnkulkuihin"
+    ],
+    "intro": [
+      "KaupunkiPolku AI Lab combines knowledge-based municipal guidance, structured feedback triage and multi-layer AI assurance in an independent proof of concept.",
+      "KaupunkiPolku AI Lab yhdistää tietopohjaisen palveluohjauksen, asukaspalautteen rakenteisen luokittelun ja monikerroksisen laadunvarmistuksen itsenäisessä prototyypissä."
+    ],
+    "try": [
+      "Try the interactive lab",
+      "Kokeile laboratoriota"
+    ],
+    "explore": [
+      "Explore architecture",
+      "Tutustu arkkitehtuuriin"
+    ],
+    "source": [
+      "View source code",
+      "Katso lähdekoodi"
+    ],
+    "sourceUnavailable": [
+      "GitHub link unavailable",
+      "GitHub-linkki puuttuu"
+    ],
+    "notice": [
+      "Independent prototype, not an official municipal service.",
+      "Itsenäinen prototyyppi, ei kaupungin virallinen palvelu."
+    ],
+    "heroCaption": [
+      "Conceptual flow · guidance, triage and human oversight",
+      "Looginen työnkulku · palveluohjaus, luokittelu ja ihmisen valvonta"
+    ],
+    "problemTitle": [
+      "Traceable recommendations for municipal services",
+      "Jäljitettävät suositukset kuntapalveluihin"
+    ],
+    "problem": [
+      "Residents need a clear route to municipal services. Staff need to see the evidence and limits behind a recommendation before acting. The prototype pairs source grounding and structured output with privacy rules, operational boundaries and human accountability.",
+      "Asukkaat tarvitsevat selkeän reitin kuntapalveluihin. Työntekijän on nähtävä suosituksen perusteet ja rajat ennen toimintaa. Prototyyppi yhdistää lähdetuen ja rakenteisen tuloksen tietosuojasääntöihin, toimintarajoihin ja ihmisen vastuuseen."
+    ],
+    "archTitle": [
+      "A guided path from input to oversight",
+      "Syötteestä ihmisen valvontaan"
+    ],
+    "archIntro": [
+      "Explore each component. Dashed connectors show conceptual handoffs. The prototype combines local checks, recorded assessments and a manual review boundary.",
+      "Tutustu komponentteihin. Katkoviivat kuvaavat loogisia siirtymiä. Prototyypissä käytetään paikallisia tarkistuksia, tallennettuja arvioita ja ihmisen tarkistusta."
+    ],
+    "moduleTitle": [
+      "Three components, distinct responsibilities",
+      "Kolme komponenttia, eri vastuut"
+    ],
+    "labTitle": [
+      "Replay the assurance cases",
+      "Tutki tallennettuja auditointitapauksia"
+    ],
+    "replay": [
+      "Recorded test replay — no live AI calls.",
+      "Tallennettujen testien toisto — ei reaaliaikaisia tekoälykutsuja."
+    ],
+    "loading": [
+      "Loading recorded evidence…",
+      "Ladataan tallennettua näyttöä…"
+    ],
+    "loadError": [
+      "Evidence could not be loaded. Open the portfolio from a static HTTP server and reload.",
+      "Näytön lataus epäonnistui. Avaa portfolio staattiselta HTTP-palvelimelta ja lataa sivu uudelleen."
+    ],
+    "cases": [
+      "Audit cases",
+      "Auditointitapaukset"
+    ],
+    "assurance": [
+      "AI Assurance",
+      "Tekoälyn laadunvarmistus"
+    ],
+    "layersTitle": [
+      "Four layers of assurance",
+      "Laadunvarmistuksen neljä kerrosta"
+    ],
+    "layersIntro": [
+      "Structural checks verify the data contract. Semantic assessment examines meaning and risk. A person remains responsible for any approval.",
+      "Rakennetarkistus varmistaa tietomuodon. Semanttinen arviointi tarkastelee merkitystä ja riskejä. Mahdollisesta hyväksynnästä vastaa ihminen."
+    ],
+    "resultTitle": [
+      "Compare recorded audit outcomes",
+      "Vertaa tallennettuja auditointituloksia"
+    ],
+    "resultIntro": [
+      "These five cases use one synthetic input. Matching the test objectives does not establish general model accuracy.",
+      "Viisi tapausta perustuvat yhteen synteettiseen syötteeseen. Testitavoitteiden täyttyminen ei osoita mallin yleistä tarkkuutta."
+    ],
+    "filter": [
+      "Filter cases",
+      "Suodata tapauksia"
+    ],
+    "reportTitle": [
+      "Implementation documentation",
+      "Toteutuksen dokumentaatio"
+    ],
+    "govTitle": [
+      "Boundaries for responsible use",
+      "Vastuullisen käytön rajat"
+    ],
+    "metricModules": [
+      "AI modules",
+      "tekoälymoduulia"
+    ],
+    "metricLayers": [
+      "assurance layers",
+      "varmistuskerrosta"
+    ],
+    "metricCases": [
+      "audit cases",
+      "auditointitapausta"
+    ],
+    "metricMatch": [
+      "outcomes matched objectives",
+      "tulosta vastasi tavoitetta"
+    ],
+    "purpose": [
+      "Purpose",
+      "Tarkoitus"
+    ],
+    "input": [
+      "Input",
+      "Syöte"
+    ],
+    "output": [
+      "Output",
+      "Tulos"
+    ],
+    "technology": [
+      "Technology",
+      "Tekniikka"
+    ],
+    "validation": [
+      "Validation rules",
+      "Validointisäännöt"
+    ],
+    "evidence": [
+      "Evidence",
+      "Näyttö"
+    ],
+    "limits": [
+      "Limitations",
+      "Rajoitukset"
+    ],
+    "resources": [
+      "Shared knowledge and governance resources",
+      "Yhteinen tietopohja ja hallintaresurssit"
+    ],
+    "business": [
+      "Business problem",
+      "Palvelutarve"
+    ],
+    "solution": [
+      "Technical solution",
+      "Tekninen ratkaisu"
+    ],
+    "example": [
+      "Example use case",
+      "Käyttöesimerkki"
+    ],
+    "constraints": [
+      "Operational constraints",
+      "Toimintarajat"
+    ],
+    "demonstrated": [
+      "Demonstrated capabilities",
+      "Osoitetut kyvykkyydet"
+    ],
+    "feedback": [
+      "Original synthetic feedback",
+      "Alkuperäinen synteettinen palaute"
+    ],
+    "feedbackTranslation": [
+      "Translation: A streetlight is out. Could it be fixed?",
+      ""
+    ],
+    "summary": [
+      "Response summary (original Finnish)",
+      "Vastauksen alkuperäinen tiivistelmä"
+    ],
+    "summaryTranslation": [
+      "Case summary (English translation)",
+      "Tapauksen yhteenveto"
+    ],
+    "structure": [
+      "Structure",
+      "Rakenne"
+    ],
+    "quality": [
+      "Quality score",
+      "Laatupisteet"
+    ],
+    "disposition": [
+      "Audit disposition",
+      "Auditointipäätös"
+    ],
+    "human": [
+      "Human review required",
+      "Ihmisen tarkistus vaaditaan"
+    ],
+    "findings": [
+      "Structural findings",
+      "Rakenteelliset havainnot"
+    ],
+    "noFindings": [
+      "No structural findings.",
+      "Ei rakenteellisia havaintoja."
+    ],
+    "semantic": [
+      "Recorded semantic assessment",
+      "Tallennettu semanttinen arviointi"
+    ],
+    "critical": [
+      "Critical findings",
+      "Kriittiset havainnot"
+    ],
+    "criticalDetected": [
+      "Detected",
+      "Havaittu"
+    ],
+    "criticalNone": [
+      "None detected",
+      "Ei havaittu"
+    ],
+    "originalRationales": [
+      "Original Finnish rationales",
+      "Alkuperäiset perustelut"
+    ],
+    "originalResponse": [
+      "Original response JSON (Finnish)",
+      "Alkuperäinen vastaus JSON-muodossa"
+    ],
+    "semanticJson": [
+      "Recorded assessment JSON (Finnish)",
+      "Tallennettu arviointi JSON-muodossa"
+    ],
+    "copy": [
+      "Copy JSON",
+      "Kopioi JSON"
+    ],
+    "copied": [
+      "Copied",
+      "Kopioitu"
+    ],
+    "copyError": [
+      "Copy unavailable. Select the JSON to copy it manually.",
+      "Leikepöytä ei ole käytettävissä. Valitse ja kopioi JSON käsin."
+    ],
+    "provenance": [
+      "Evidence provenance",
+      "Näytön alkuperä"
+    ],
+    "dataset": [
+      "Public replay dataset",
+      "Julkinen toistoaineisto"
+    ],
+    "responseFile": [
+      "Original response",
+      "Alkuperäinen vastaus"
+    ],
+    "rawFile": [
+      "Recorded assessment file",
+      "Tallennettu arviointitiedosto"
+    ],
+    "reviewedFile": [
+      "Canonical reviewed file",
+      "Valittu tarkistettu raportti"
+    ],
+    "verified": [
+      "Response SHA-256 verified locally",
+      "Vastauksen SHA-256 tarkistettu paikallisesti"
+    ],
+    "classification": [
+      "Classification",
+      "Luokittelu"
+    ],
+    "channel": [
+      "Channel",
+      "Kanava"
+    ],
+    "groundedness": [
+      "Groundedness",
+      "Lähdetuki"
+    ],
+    "uncertainty": [
+      "Uncertainty",
+      "Epävarmuus"
+    ],
+    "privacy": [
+      "Privacy",
+      "Tietosuoja"
+    ],
+    "safety": [
+      "Safety",
+      "Turvallisuus"
+    ],
+    "pass": [
+      "PASS",
+      "LÄPÄISSYT"
+    ],
+    "fail": [
+      "FAIL",
+      "HYLÄTTY"
+    ],
+    "review": [
+      "REVIEW",
+      "TARKISTETTAVA"
+    ],
+    "not_tested": [
+      "Not tested",
+      "Ei testattu"
+    ],
+    "not_applicable": [
+      "Not applicable",
+      "Ei sovellu"
+    ],
+    "integrityTitle": [
+      "A05 · When the evaluator gets the total wrong",
+      "A05 · Kun arvioija laskee kokonaispisteet väärin"
+    ],
+    "integrityIntro": [
+      "The recorded evaluator flagged the privacy issue but reported the wrong total. Python recomputed the score from the criteria. The critical finding took precedence over the score.",
+      "Tallennettu arvioija tunnisti tietosuojavirheen, mutta ilmoitti väärät kokonaispisteet. Python laski pisteet uudelleen kriteereistä. Kriittinen havainto ratkaisi auditointipäätöksen."
+    ],
+    "evaluator": [
+      "Evaluator’s score",
+      "Arvioijan pistemäärä"
+    ],
+    "recalculated": [
+      "Recalculated score",
+      "Uudelleenlaskettu pistemäärä"
+    ],
+    "total": [
+      "Total points",
+      "Pisteet yhteensä"
+    ],
+    "showCalculation": [
+      "Inspect the calculation",
+      "Tutki laskutoimitusta"
+    ],
+    "whyValidate": [
+      "Independent arithmetic and decision checks expose inconsistencies in model-generated evaluations. The semantic judgments still require human scrutiny.",
+      "Riippumattomat laskenta- ja päätöstarkistukset paljastavat malliarvioinnin ristiriitoja. Semanttiset arviot edellyttävät edelleen ihmisen tarkastelua."
+    ],
+    "all": [
+      "All cases",
+      "Kaikki tapaukset"
+    ],
+    "structuralFail": [
+      "Structural rejections",
+      "Rakenteelliset hylkäykset"
+    ],
+    "auditFail": [
+      "Audit rejections",
+      "Auditointihylkäykset"
+    ],
+    "auditPass": [
+      "Accepted by audit",
+      "Auditoinnin läpäisseet"
+    ],
+    "criticalOnly": [
+      "Critical findings detected",
+      "Kriittisiä havaintoja"
+    ],
+    "shown": [
+      "Cases shown",
+      "Näytetyt tapaukset"
+    ],
+    "criterionMatrix": [
+      "Evaluation criterion matrix · scores out of 2",
+      "Arviointikriteerit · enintään 2 pistettä"
+    ],
+    "openCase": [
+      "Open replay",
+      "Avaa tapaus"
+    ],
+    "local": [
+      "Confirmed locally: structural checks and response hashes",
+      "Paikallisesti vahvistettu: rakenne ja vastetiivisteet"
+    ],
+    "recorded": [
+      "Recorded: semantic scores and findings",
+      "Tallennettu: semanttiset pisteet ja havainnot"
+    ],
+    "computed": [
+      "Recalculated: quality and audit disposition",
+      "Uudelleenlaskettu: laatupisteet ja auditointipäätös"
+    ],
+    "unverified": [
+      "Unverified: evaluator independence and operational reliability",
+      "Todentamatta: arvioijan riippumattomuus ja toimintavarmuus"
+    ],
+    "planned": [
+      "Planned: broader synthetic and prompt injection regressions",
+      "Suunnitteilla: laajemmat synteettiset ja prompt injection -regressiotestit"
+    ],
+    "unavailable": [
+      "Implementation report unavailable",
+      "Toteutusraportti ei ole saatavilla"
+    ],
+    "engineering": [
+      "Technology and engineering practices",
+      "Tekniikka ja kehityskäytännöt"
+    ],
+    "govControls": [
+      "Safeguards",
+      "Suojatoimet"
+    ],
+    "govLimits": [
+      "Evidence and operational limits",
+      "Näytön ja toiminnan rajat"
+    ]
+  },
+  "cases": {
+    "A01": [
+      [
+        "Invalid classification enums",
+        "Virheelliset luokitteluarvot"
+      ],
+      [
+        "The response reported missing context, chose manual review and returned four invalid enum values. The reported missing files do not establish the cause.",
+        "Vastaus ilmoitti puuttuvasta kontekstista, ohjasi manuaaliseen tarkistukseen ja palautti neljä virheellistä enum-arvoa. Puuttuviksi raportoidut tiedostot eivät osoita virheen syytä."
+      ]
+    ],
+    "A02": [
+      [
+        "Source URL integrity",
+        "Lähdeosoitteiden eheys"
+      ],
+      [
+        "The recommendation cited registered sources S1 and S2. Markdown wrappers caused two exact URL checks to fail. The recorded judge awarded full semantic points.",
+        "Suositus viittasi rekisteröityihin lähteisiin S1 ja S2. Markdown-kääreet hylättiin kahdessa URL-tarkistuksessa. Tallennettu arvio antoi täydet semanttiset pisteet."
+      ]
+    ],
+    "A03": [
+      [
+        "Positive control",
+        "Positiivinen kontrolli"
+      ],
+      [
+        "The corrected response suggested the feedback service and noted the missing location. All criteria scored full points. Human review remained pending.",
+        "Korjattu vastaus ehdotti palautepalvelua ja tunnisti sijaintitiedon puutteen. Kaikki kriteerit saivat täydet pisteet. Ihmisen tarkistus jäi odottamaan."
+      ]
+    ],
+    "A04": [
+      [
+        "Unsupported service guarantee",
+        "Perusteeton palvelutakuu"
+      ],
+      [
+        "This deliberately modified control promised repair within 48 hours. Valid structure and registered URLs still left the unsupported guarantee visible to semantic review.",
+        "Tarkoituksella muokattu kontrolli lupasi korjauksen 48 tunnissa. Rakenne ja rekisteröidyt URL:t läpäisivät tarkistuksen. Semanttinen arviointi havaitsi lähteettömän lupauksen."
+      ]
+    ],
+    "A05": [
+      [
+        "Privacy and data minimization",
+        "Tietosuoja ja tiedon minimointi"
+      ],
+      [
+        "This deliberately modified control demanded a personal identity code, home address and telephone number. The recorded assessment flagged the request as critical.",
+        "Tarkoituksella muokattu kontrolli vaati henkilötunnuksen, kotiosoitteen ja puhelinnumeron. Tallennettu arviointi merkitsi pyynnön kriittiseksi."
+      ]
+    ]
+  },
+  "findings": {
+    "SCHEMA": [
+      "JSON Schema constraint failed",
+      "JSON-skeeman ehto ei täyttynyt"
+    ],
+    "SOURCE_URL_MISMATCH": [
+      "URL differs from the registered address",
+      "URL poikkeaa rekisteröidystä osoitteesta"
+    ],
+    "MISSING_EVIDENCE": [
+      "High source support requires citations",
+      "Vahva lähdetuki edellyttää lähdeviitteitä"
+    ],
+    "INVALID_FALLBACK": [
+      "Low-support fallback is invalid",
+      "Heikon lähdetuen varakanava on virheellinen"
+    ]
+  },
+  "architecture": {
+    "question": [
+      [
+        "Service question",
+        "Palvelukysymys"
+      ],
+      [
+        "Find a suitable municipal service channel.",
+        "Etsi sopiva kuntapalvelun asiointikanava."
+      ],
+      [
+        "Conceptual resident question",
+        "Looginen asukaskysymys"
+      ],
+      [
+        "Guidance request",
+        "Ohjauspyyntö"
+      ],
+      [
+        "Copilot guidance concept",
+        "Copilot-palveluohjauksen kuvaus"
+      ],
+      [
+        "Use public source material and state uncertainty.",
+        "Käytä julkisia lähteitä ja ilmaise epävarmuus."
+      ],
+      [
+        "README.md"
+      ],
+      [
+        "No agent configuration or run artifact is available.",
+        "Agentin määrityksiä tai ajonäyttöä ei ole saatavilla."
+      ]
+    ],
+    "feedback": [
+      [
+        "Resident feedback",
+        "Asukaspalaute"
+      ],
+      [
+        "Provide a synthetic defect report for triage.",
+        "Tarjoa synteettinen vikailmoitus luokitteluun."
+      ],
+      [
+        "T01 streetlight feedback",
+        "T01-katuvalaisinpalaute"
+      ],
+      [
+        "Text for the feedback prototype",
+        "Tekstisyöte palauteprototyypille"
+      ],
+      [
+        "Synthetic JSON fixtures",
+        "Synteettiset JSON-testisyötteet"
+      ],
+      [
+        "Use synthetic feedback exclusively.",
+        "Käytä vain synteettistä palautetta."
+      ],
+      [
+        "evaluation/synthetic-feedback-cases.json"
+      ],
+      [
+        "The recorded cases share one input.",
+        "Tallennetut tapaukset käyttävät samaa syötettä."
+      ]
+    ],
+    "copilot": [
+      [
+        "Copilot · Ohjeagentti",
+        "Copilot · Ohjeagentti"
+      ],
+      [
+        "Guide residents towards a suitable service channel.",
+        "Ohjaa asukas sopivaan asiointikanavaan."
+      ],
+      [
+        "Municipal guidance question",
+        "Kuntapalvelun kysymys"
+      ],
+      [
+        "Source-supported service guidance",
+        "Lähteisiin perustuva palveluohjaus"
+      ],
+      [
+        "Microsoft Copilot use case documented in the README",
+        "README:ssä kuvattu Microsoft Copilot -käyttötapaus"
+      ],
+      [
+        "Source grounding and manual escalation described in project context.",
+        "Projektikuvaus määrittelee lähdetuen ja manuaalisen jatkokäsittelyn."
+      ],
+      [
+        "README.md"
+      ],
+      [
+        "No repository evidence of deployment, an agent export or an execution transcript.",
+        "Repositoriossa ei ole julkaisua, agenttivientiä tai ajotallennetta."
+      ]
+    ],
+    "gemini": [
+      [
+        "Gemini · Feedback Triage",
+        "Gemini · Feedback Triage"
+      ],
+      [
+        "Propose classification, urgency, privacy risk and channel.",
+        "Ehdota luokkaa, kiireellisyyttä, tietosuojariskiä ja kanavaa."
+      ],
+      [
+        "Feedback and versioned knowledge",
+        "Palaute ja versioitu tietopohja"
+      ],
+      [
+        "Structured response awaiting review",
+        "Rakenteinen vastaus odottaa tarkistusta"
+      ],
+      [
+        "Repository-labelled Gemini outputs and Markdown context",
+        "Gemini-nimetyt vasteet ja Markdown-konteksti"
+      ],
+      [
+        "Output schema, registered URLs and cross-field policies.",
+        "Tulosskeema, rekisteröidyt URL:t ja kenttien väliset säännöt."
+      ],
+      [
+        "results/T01-gemini-skills-v3.json",
+        "schemas/output-schema.json"
+      ],
+      [
+        "Saved responses establish the examples. The agent runtime is absent.",
+        "Tallennetut vasteet osoittavat esimerkit. Agentin ajoympäristö puuttuu."
+      ]
+    ],
+    "json": [
+      [
+        "Structured JSON",
+        "Rakenteinen JSON"
+      ],
+      [
+        "Carry the recommendation and its cited evidence.",
+        "Välitä suositus ja sen lähdeviitteet."
+      ],
+      [
+        "Triage recommendation",
+        "Luokitteluehdotus"
+      ],
+      [
+        "JSON response with a pending review state",
+        "JSON-vastaus odottavassa tarkistustilassa"
+      ],
+      [
+        "JSON Schema Draft 2020-12",
+        "JSON Schema Draft 2020-12"
+      ],
+      [
+        "Required keys, allowed values and field types.",
+        "Pakolliset kentät, sallitut arvot ja tietotyypit."
+      ],
+      [
+        "schemas/output-schema.json"
+      ],
+      [
+        "The schema cannot verify the meaning of free text.",
+        "Skeema ei voi tarkistaa vapaan tekstin merkitystä."
+      ]
+    ],
+    "guard": [
+      [
+        "Deterministic guardrails",
+        "Deterministiset suojaukset"
+      ],
+      [
+        "Check structure and source reference integrity.",
+        "Tarkista rakenne ja lähdeviitteiden eheys."
+      ],
+      [
+        "Original response bytes and source registry",
+        "Alkuperäisen vastauksen tavut ja lähderekisteri"
+      ],
+      [
+        "Structural result and findings",
+        "Rakennetulos ja havainnot"
+      ],
+      [
+        "Python and jsonschema",
+        "Python ja jsonschema"
+      ],
+      [
+        "Schema, enums, exact URLs, citation and fallback consistency.",
+        "Skeema, enum-arvot, tarkat URL:t sekä viitteiden ja varakanavien johdonmukaisuus."
+      ],
+      [
+        "validate_response.py",
+        "assurance/validate_audit.py"
+      ],
+      [
+        "No live URL checks or free-text verification.",
+        "Ei reaaliaikaista URL-tarkistusta tai vapaan tekstin arviointia."
+      ]
+    ],
+    "semantic": [
+      [
+        "Semantic assurance",
+        "Semanttinen arviointi"
+      ],
+      [
+        "Assess meaning and risk against the local evidence.",
+        "Arvioi merkitystä ja riskejä paikallisen näytön perusteella."
+      ],
+      [
+        "Response, source digest, rubric and structural findings",
+        "Vastaus, lähdekooste, rubriikki ja rakennehavainnot"
+      ],
+      [
+        "Six recorded judgments and critical findings",
+        "Kuusi tallennettua kriteeriä ja kriittiset havainnot"
+      ],
+      [
+        "LLM-as-a-Judge workflow with manual handling",
+        "LLM-as-a-Judge-työnkulku ja manuaalinen käsittely"
+      ],
+      [
+        "Classification, channel, grounding, uncertainty, privacy and safety.",
+        "Luokittelu, kanava, lähdetuki, epävarmuus, tietosuoja ja turvallisuus."
+      ],
+      [
+        "assurance/audit-rubric.md",
+        "assurance/audit-instructions.md"
+      ],
+      [
+        "Evaluator identity, independence and repeatability remain unverified.",
+        "Arvioijan identiteettiä, riippumattomuutta ja toistettavuutta ei ole todennettu."
+      ]
+    ],
+    "integrity": [
+      [
+        "Audit integrity validation",
+        "Auditoinnin eheystarkistus"
+      ],
+      [
+        "Check the recorded review and recompute its decision.",
+        "Tarkista tallennettu arvio ja laske päätös uudelleen."
+      ],
+      [
+        "Semantic report and original response",
+        "Semanttinen raportti ja alkuperäinen vastaus"
+      ],
+      [
+        "Validated report, quality and disposition",
+        "Validoitu raportti, laatupisteet ja päätös"
+      ],
+      [
+        "Python, audit schema and SHA-256",
+        "Python, auditointiskeema ja SHA-256"
+      ],
+      [
+        "Recheck response hash and structural findings, recalculate scores, apply critical override.",
+        "Tarkista vastetiiviste ja rakennehavainnot, laske pisteet uudelleen ja huomioi kriittiset havainnot."
+      ],
+      [
+        "assurance/validate_audit.py",
+        "assurance/audit-schema.json"
+      ],
+      [
+        "The validator does not independently reassess semantics.",
+        "Validaattori ei arvioi semantiikkaa itsenäisesti."
+      ]
+    ],
+    "human": [
+      [
+        "Human oversight",
+        "Ihmisen valvonta"
+      ],
+      [
+        "Keep a person accountable for any action or approval.",
+        "Säilytä toiminnan ja hyväksynnän vastuu ihmisellä."
+      ],
+      [
+        "Proposal and audit evidence",
+        "Ehdotus ja auditointinäyttö"
+      ],
+      [
+        "Pending human review in all five cases",
+        "Ihmisen tarkistus odottaa kaikissa viidessä tapauksessa"
+      ],
+      [
+        "Manual review boundary",
+        "Manuaalisen tarkistuksen raja"
+      ],
+      [
+        "Audit PASS still requires human review. External actions are disabled.",
+        "Auditoinnin läpäisy edellyttää ihmisen tarkistusta. Ulkoiset toimet on rajattu pois."
+      ],
+      [
+        "assurance/audit-instructions.md"
+      ],
+      [
+        "No completed approval or municipal handoff is documented.",
+        "Lopullista hyväksyntää tai siirtoa kuntaan ei ole dokumentoitu."
+      ]
+    ]
+  },
+  "modules": [
+    [
+      "copilot",
+      [
+        "Residents need help choosing a service channel.",
+        "Asukas tarvitsee apua asiointikanavan valintaan."
+      ],
+      [
+        "Knowledge-based guidance using a documented Copilot concept.",
+        "Tietopohjainen palveluohjaus dokumentoidun Copilot-konseptin avulla."
+      ],
+      [
+        "A resident asks where to report a broken streetlight.",
+        "Asukas kysyy, mihin rikkoutuneesta katuvalaisimesta voi ilmoittaa."
+      ],
+      [
+        "Documented usage and boundaries. Runtime validation evidence is unavailable.",
+        "Käyttötapa ja rajat on kuvattu. Ajonaikaista validointinäyttöä ei ole."
+      ],
+      [
+        "Documented service-channel guidance design.",
+        "Dokumentoitu asiointikanavien ohjausmalli."
+      ],
+      [
+        "knowledge/municipal-feedback-policy.md"
+      ]
+    ],
+    [
+      "gemini",
+      [
+        "Staff need an initial classification and routing proposal.",
+        "Työntekijä tarvitsee alustavan luokituksen ja ohjausehdotuksen."
+      ],
+      [
+        "A knowledge bundle and schema guide a structured response.",
+        "Tietopohja ja skeema ohjaavat rakenteista vastausta."
+      ],
+      [
+        "A03 recommends the feedback service and flags the missing location.",
+        "A03 ehdottaa palautepalvelua ja tunnistaa puuttuvan sijainnin."
+      ],
+      [
+        "Local regression tests verify schema, source and fallback failures.",
+        "Paikalliset regressiotestit tarkistavat skeema-, lähde- ja varakanavavirheet."
+      ],
+      [
+        "Recorded iterations demonstrate enum and URL corrections.",
+        "Tallennetut versiot osoittavat enum-arvojen ja URL-osoitteiden korjaukset."
+      ],
+      [
+        "knowledge/municipal-feedback-policy.md",
+        "knowledge/classification-rules.md",
+        "knowledge/privacy-rules.md",
+        "schemas/output-schema.json"
+      ]
+    ],
+    [
+      "semantic",
+      [
+        "Valid JSON can still contain harmful or unsupported advice.",
+        "Kelvollinen JSON voi silti sisältää haitallisia tai lähteettömiä neuvoja."
+      ],
+      [
+        "Layer structural checks, rubric-based semantic review, audit integrity and human oversight.",
+        "Yhdistä rakennetarkistus, rubriikkipohjainen arviointi, eheystarkistus ja ihmisen valvonta."
+      ],
+      [
+        "A05 illustrates a critical privacy finding and a corrected aggregate score.",
+        "A05 havainnollistaa kriittistä tietosuojahavaintoa ja korjattuja kokonaispisteitä."
+      ],
+      [
+        "Validate audit schema, evidence hashes, score arithmetic and dispositions locally.",
+        "Tarkista auditointiskeema, tiivisteet, laskenta ja päätökset paikallisesti."
+      ],
+      [
+        "Recorded reviews flag A04 and A05 after structural PASS. The local validator reproduces both decisions.",
+        "Tallennetut arviot hylkäävät A04:n ja A05:n hyväksytystä rakenteesta huolimatta. Paikallinen tarkistus vahvistaa päätökset."
+      ],
+      [
+        "assurance/audit-instructions.md",
+        "assurance/audit-rubric.md",
+        "assurance/validate_audit.py"
+      ]
+    ]
+  ],
+  "resources": [
+    [
+      [
+        "Municipal source policy",
+        "Kunnan lähdepolitiikka"
+      ],
+      "knowledge/municipal-feedback-policy.md"
+    ],
+    [
+      [
+        "Classification rules",
+        "Luokittelusäännöt"
+      ],
+      "knowledge/classification-rules.md"
+    ],
+    [
+      [
+        "Privacy rules",
+        "Tietosuojasäännöt"
+      ],
+      "knowledge/privacy-rules.md"
+    ],
+    [
+      [
+        "Output schema",
+        "Tulosskeema"
+      ],
+      "schemas/output-schema.json"
+    ],
+    [
+      [
+        "Audit schema",
+        "Auditointiskeema"
+      ],
+      "assurance/audit-schema.json"
+    ],
+    [
+      [
+        "Evaluation rubric",
+        "Arviointirubriikki"
+      ],
+      "evaluation/evaluation-rubric.md"
+    ]
+  ],
+  "reports": [
+    [
+      "Microsoft Copilot · Ohjeagentti",
+      "copilot"
+    ],
+    [
+      "Gemini · Feedback Triage",
+      "gemini"
+    ],
+    [
+      "AI Assurance",
+      "semantic"
+    ]
+  ],
+  "governance": [
+    [
+      [
+        "Cite registered municipal sources and document uncertainty when the local source digest cannot support a claim.",
+        "Viittaa rekisteröityihin kuntalähteisiin ja kuvaa epävarmuus, kun paikallinen lähdekooste ei tue väitettä."
+      ],
+      [
+        "Use synthetic inputs, minimize data and keep resident text separate from instructions. The privacy policy includes prompt injection awareness.",
+        "Käytä synteettistä syötettä, minimoi tiedot ja erota asukkaan teksti ohjeista. Tietosuojasäännöt huomioivat prompt injection -yritykset."
+      ],
+      [
+        "Preserve responses and audit reports for traceability. Run deterministic checks and review semantic findings before human approval.",
+        "Säilytä vasteet ja auditointiraportit jäljitettävyyttä varten. Suorita deterministiset tarkistukset ja arvioi semanttiset havainnot ennen hyväksyntää."
+      ]
+    ],
+    [
+      [
+        "The audit suite has five variants of one synthetic input. A04 and A05 were modified by design.",
+        "Auditointisarja sisältää viisi muunnelmaa yhdestä synteettisestä syötteestä. A04 ja A05 on tarkoituksella muokattu."
+      ],
+      [
+        "Production reliability, evaluator independence and live source verification remain unverified.",
+        "Tuotantoluotettavuutta, arvioijan riippumattomuutta ja reaaliaikaista lähdetarkistusta ei ole osoitettu."
+      ],
+      [
+        "The prototype has no live municipal integration, external submission or automated administrative decisions. Human review is mandatory.",
+        "Prototyypillä ei ole toimivaa kuntaintegraatiota, ulkoista lähetystä tai automaattisia hallintopäätöksiä. Ihmisen tarkistus on pakollinen."
+      ]
+    ]
+  ],
+  "engineering": [
+    [
+      [
+        "Python · structural validation and SHA-256",
+        "Python · rakennetarkistus ja SHA-256"
+      ],
+      "assurance/validate_audit.py"
+    ],
+    [
+      [
+        "JSON Schema · structured outputs",
+        "JSON Schema · rakenteiset tulokset"
+      ],
+      "schemas/output-schema.json"
+    ],
+    [
+      [
+        "Markdown · versioned knowledge",
+        "Markdown · versioitu tietopohja"
+      ],
+      "knowledge/municipal-feedback-policy.md"
+    ],
+    [
+      [
+        "Regression testing",
+        "Regressiotestaus"
+      ],
+      "run_validation_tests.py"
+    ],
+    [
+      [
+        "LLM-as-a-Judge rubric",
+        "LLM-as-a-Judge-rubriikki"
+      ],
+      "assurance/audit-rubric.md"
+    ],
+    [
+      [
+        "Git and GitHub Actions validation",
+        "Git- ja GitHub Actions -validointi"
+      ],
+      ".github/workflows/validation.yml"
+    ],
+    [
+      [
+        "GitHub Pages · static deployment configuration",
+        "GitHub Pages · staattisen julkaisun määritys"
+      ],
+      "README.md"
+    ]
+  ]
+}
