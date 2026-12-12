@@ -1,6 +1,8 @@
 # KaupunkiPolku AI Lab
 
-**Kuntapalveluiden generatiivisen tekoälyn prototyyppi ja monikerroksinen laadunvarmistus**
+**Applied AI Engineering & Assurance · Luotettava tekoäly vaatii muutakin kuin kelvollista JSONia.**
+
+[Portfolio](https://karinehei.github.io/kaupunkipolku-ai-lab/) · [Paikallinen esikatselu](#11-portfolio-ja-paikallinen-esikatselu) · [V2-toteutusraportti](V2-IMPLEMENTATION.md)
 
 Itsenäinen portfoliohanke · Proof of Concept · Joulukuu 2026
 
@@ -137,6 +139,8 @@ python -m pip install -r requirements.txt
 python context_integration_test.py
 python run_validation_tests.py
 python assurance/validate_audit.py
+python -m unittest discover -s tests -p test_audit_policy.py -v
+python scripts/run_benchmark.py
 ```
 
 GitHub Actions ajaa samat tarkistukset push-tapahtumissa ja pull requesteissa. Tarkistukset voi käynnistää myös käsin Actions-välilehdeltä.
@@ -153,7 +157,10 @@ A05:n arviointiraportin tarkistus, jos alkuperäinen raportti on tallennettu tä
 python assurance/validate_audit.py --review assurance/reports/A05-semantic-review.json
 ```
 
-Auditointipäätös FAIL on odotettu tulos negatiivisille kontrolleille. Se ei tarkoita, että testiharness olisi epäonnistunut. Säilytä alkuperäiset mallivastaukset ja ohjelman muodostamat raportit erillään; älä korvaa alkuperäistä mallituotosta jälkikäteen korjatulla versiolla.
+Uudet arviointiajot käyttävät oletuksena V2-päätöskäytäntöä. Lisää `--policy v1`,
+kun toistat alkuperäisen A01–A05-päätöksen historiallisella käytännöllä.
+Auditointipäätös FAIL on odotettu testitulos negatiivisille kontrolleille.
+Säilytä alkuperäiset mallivastaukset ja ohjelman muodostamat raportit erillään.
 
 ## 8. Tietosuoja ja vastuullinen tekoäly
 
@@ -196,6 +203,8 @@ Avaa <http://127.0.0.1:8000/>. Käynnistä komento projektin juurihakemistossa.
 python -m pip install -r requirements.txt
 python scripts/build_portfolio_data.py
 python scripts/build_portfolio_data.py --check
+python scripts/build_v2_data.py
+python scripts/build_v2_data.py --check
 python scripts/check_portfolio.py
 node --check docs/app.js
 ```
@@ -251,6 +260,38 @@ ajavat validoinnin. Julkaisun tulos ja osoite näkyvät työnkulun ajossa.
 [GitHub Pagesin julkaisuohje](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 Katso myös [portfolion toteutusraportti](PORTFOLIO-IMPLEMENTATION.md).
+
+## 12. V2-päätöskäytäntö, vertailutesti ja kehitys
+
+- [Päätöskäytäntö](assurance/policies/README.md) kuvaa V1:n ja V2:n eron.
+  V1 hyväksyi synteettisen testin 85,71 % kokonaispisteillä, vaikka tietosuoja
+  sai 0/2. V2 hylkää saman testin. Lähdetuki, tietosuoja ja turvallisuus
+  vaativat kaikki 2/2 auditoinnin läpäisyyn. Ihmisen tarkistus on pakollinen.
+- [Vertailutestin protokolla](evaluation/benchmark/README.md) erottaa 50
+  synteettistä syöte-, vaste- ja arviointitapausta historiallisesta A01–A05-näytöstä.
+  Mallille annettava aineisto ja odotetut tulokset säilytetään erillään.
+- V2-käyttöliittymä näyttää ensin historiallisen A04-tapauksen. A05:n
+  pistekorjaus, arkistoitu näyttö ja V1/V2-simulaattori ovat omissa osioissaan.
+  [Työpöydän esikatselu ja QA-kuvapolut](V2-IMPLEMENTATION.md#visual-verification)
+
+Selainregressiot käyttävät Node.js 24:ää, Playwrightia ja axe-corea.
+
+```text
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Tee muutokset omalla haaralla, säilytä alkuperäinen näyttö ja aja paikalliset
+tarkistukset. Vie muutokset katselmoitavaksi pull requestiin. GitHub Actions ajaa
+samat tarkistukset ennen `main`-haaran Pages-julkaisua. QA-kuvat tallentuvat
+ohitettuun `.portfolio-qa/`-hakemistoon. Päivitä npm-riippuvuudet
+lukitustiedoston kautta. Päivitä GitHubin virallisten Actions-toimintojen
+versiot erillisessä katselmoidussa muutoksessa.
+
+Ehdotetut GitHub-aiheet ovat `ai-assurance`, `llm-evaluation`,
+`responsible-ai`, `ai-engineering`, `json-schema`, `govtech`, `python`,
+`human-in-the-loop`, `ai-governance` ja `github-pages`.
 
 ## Lisenssi
 

@@ -1,0 +1,253 @@
+import assert from 'node:assert/strict';
+import {mkdir, readFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {after, before, test} from 'node:test';
+import {chromium} from 'playwright';
+
+const require = createRequire(import.meta.url);
+const bundle = path.resolve('docs');
+const prefix = '/kaupunkipolku-ai-lab/';
+const artifacts = '.portfolio-qa/v2';
+const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json',
+  '.svg':'image/svg+xml', '.txt':'text/plain'};
+const viewports = [[1440, 900], [1024, 768], [390, 844]];
+let server, browser, url;
+
+before(async () => {
+  await mkdir(artifacts, {recursive: true});
+  server = createServer(async (request, response) => {
+    const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
+    const asset = path.resolve(bundle, pathname.slice(prefix.length) || 'index.html');
+    if (!pathname.startsWith(prefix) || !asset.startsWith(bundle + path.sep)) {
+      response.writeHead(404).end();
+      return;
+    }
+    try {
+      const bytes = await readFile(asset);
+      response.setHeader('content-type', mime[path.extname(asset)] ?? 'application/octet-stream');
+      response.end(bytes);
+    } catch { response.writeHead(404).end(); }
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  url = 'http://127.0.0.1:' + server.address().port + prefix;
+  browser = await chromium.launch({executablePath: process.env.PORTFOLIO_CHROMIUM || undefined});
+}, {timeout: 30000});
+
+after(async () => {
+  await browser?.close();
+  if (server) await new Promise((resolve) => server.close(resolve));
+});
+
+const fixture = JSON.parse(await readFile('docs/data/v2.json', 'utf8'));
+const legacy = JSON.parse(await readFile('docs/data/audit-results.json', 'utf8'));
+const axeTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+function recordErrors(page) {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('response', (response) => { if (response.status() >= 400) errors.push(response.url()); });
+  return errors;
+}
+
+async function accessibility(page) {
+  await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')});
+  const findings = await page.evaluate(async (tags) => {
+    const {violations} = await window.axe.run({runOnly: {type: 'tag', values: tags}});
+    return violations.map((issue) => ({id: issue.id, targets: issue.nodes.map((node) => node.target)}));
+  }, axeTags);
+  assert.deepEqual(findings, []);
+}
+
+for (const [width, height] of viewports) {
+  test('portfolio workflow and accessibility at ' + width + '×' + height, {timeout: 60000}, async () => {
+    const context = await browser.newContext({
+      viewport: {width, height}, reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'],
+    });
+    try {
+      const page = await context.newPage();
+      const errors = recordErrors(page);
+      await page.addInitScript(() => {
+        window.initialLayoutShift = 0;
+        if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) {
+          new PerformanceObserver((entries) => {
+            for (const entry of entries.getEntries()) {
+              if (!entry.hadRecentInput) window.initialLayoutShift += entry.value;
+            }
+          }).observe({type: 'layout-shift', buffered: true});
+        }
+      });
+      await page.goto(url);
+      await page.locator('#selected-case').waitFor();
+      assert.match(await page.locator('#selected-case').innerText(), /^A04/);
+      assert.match(await page.locator('h1').innerText(), /valid JSON/);
+      assert.equal(await page.locator('#overview + .metric-band + section').getAttribute('id'), 'lab');
+      const metrics = await page.evaluate(() => ({
+        decodedAssetBytes: performance.getEntriesByType('resource').reduce((n, item) => n + item.decodedBodySize, 0),
+        domContentLoadedMs: Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd),
+        initialLayoutShift: Number(window.initialLayoutShift.toFixed(3)),
+      }));
+      console.log(width + '×' + height, metrics);
+      await page.screenshot({path: artifacts + '/' + width + 'x' + height + '.png'});
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
+      await page.keyboard.press('Enter');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+      await page.locator('.hero a[href="#lab"]').click();
+      assert.equal(new URL(page.url()).hash, '#lab');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
+      if (width === 1440) {
+        await page.locator('#lab').screenshot({
+          path: artifacts + '/lab-default-1440.png', style: '.site-header { visibility: hidden !important }',
+        });
+      }
+
+      if (width <= 1160) {
+        await page.locator('#menu').focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'true');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
+        await page.locator('#menu').press('Enter');
+        await page.locator('nav a[href="#architecture"]').press('Enter');
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'architecture');
+      }
+      for (const component of await page.locator('[data-component]').all()) {
+        await component.click();
+        assert.equal(await component.getAttribute('aria-pressed'), 'true');
+      }
+      assert.equal(await page.locator('[data-component]').count(), 17);
+      for (const module of await page.locator('#module-list summary').all()) await module.click();
+      assert.equal(await page.locator('#module-list details[open]').count(), 3);
+
+      for (const item of legacy.cases) {
+        await page.locator('[data-case=' + item.id + ']').press('Space');
+        assert.match(await page.locator('#selected-case').textContent(), new RegExp('^' + item.id));
+        const values = await page.locator('#case-panel .case-meta dd').allTextContents();
+        assert.deepEqual([values[0], values[2]], [item.structural, item.disposition]);
+        assert.equal(new URL(page.url()).searchParams.get('case'), item.id);
+      }
+      await page.locator('[data-view=case-engineering] > summary').click();
+      assert.equal(await page.locator('.case-sequence .detected').count(), 2);
+      await page.locator('[data-view=case-evidence] > summary').click();
+      await page.locator('[data-view=case-response] > summary').click();
+      await page.locator('[data-view=case-response] button').click();
+      await page.getByText('Copied', {exact: true}).first().waitFor();
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      assert.deepEqual(JSON.parse(copied), legacy.cases.find(({id}) => id === 'A05').response);
+      await page.locator('[data-view=case-excerpt] > summary').click();
+      await page.locator('[data-view=case-excerpt] button').click();
+      await page.locator('[data-view=case-excerpt] [role=status]').getByText('Copied').waitFor();
+      assert.equal(JSON.parse(await page.evaluate(() => navigator.clipboard.readText())).quality_percent, 50);
+
+      await page.locator('#integrity [data-view=integrity-calculation] summary').click();
+      assert.match(await page.locator('.formula').innerText(), /2 \+ 2 \+ 1 \+ 1 \+ 0 \+ 0 \+ 2.*57.14%/);
+      await page.locator('[data-view=integrity-provenance] > summary').click();
+      const pinned = page.locator('#integrity a[href*="A05-reviewed.json"]');
+      assert.ok((await pinned.getAttribute('href')).includes(fixture.evidenceCommit));
+
+      assert.deepEqual(await page.locator('#sim-result .tag').allTextContents(), ['PASS', 'FAIL']);
+      assert.match(await page.locator('#sim-result').innerText(), /85.71%/);
+      await page.locator('#sim-form select[name=privacy]').selectOption('not_applicable');
+      assert.deepEqual(await page.locator('#sim-result .tag').allTextContents(), ['PASS', 'REVIEW']);
+      await page.locator('#sim-form select[name=preset]').selectOption('reported');
+      assert.match(await page.locator('#sim-result').innerText(), /92.86%/);
+
+      await page.locator('#filter').selectOption('criticalOnly');
+      assert.equal(await page.locator('#charts article').count(), 2);
+      await page.locator('#benchmark-case-list > summary').click();
+      await page.locator('#benchmark select[name=category]').selectOption('privacy');
+      assert.equal(await page.locator('#benchmark tbody tr').count(), 5);
+      await page.locator('#benchmark select[name=decision]').selectOption('PASS');
+      assert.equal(await page.locator('#benchmark tbody tr').count(), 0);
+
+      await page.locator('[data-lang=fi]').click();
+      assert.equal(await page.locator('html').getAttribute('lang'), 'fi');
+      assert.match(await page.locator('#selected-case').innerText(), /^A05/);
+      assert.ok(await page.locator('[data-view=case-response][open]').count());
+      assert.equal(await page.locator('#sim-form select[name=preset]').inputValue(), 'reported');
+      assert.match(await page.locator('.formula').innerText(), /57,14/);
+      assert.equal(await page.locator('#filter').inputValue(), 'criticalOnly');
+      assert.equal(await page.locator('#benchmark select[name=category]').inputValue(), 'privacy');
+      assert.equal(await page.locator('#benchmark-case-list[open]').count(), 1);
+      await page.locator('#benchmark select[name=decision]').selectOption('all');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+      if (width === 1024) await page.locator('[data-lang=en]').click();
+      await accessibility(page);
+      await page.locator('[data-component=semantic]').click();
+      for (const name of ['lab', 'architecture', 'evidence', 'policy', 'results']) {
+        await page.locator('#' + name).screenshot({
+          path: artifacts + '/' + name + '-' + width + '.png',
+          style: '.site-header { visibility: hidden !important }',
+        });
+      }
+      const enlarged = await page.addStyleTag({content: 'html {font-size: 200%}'});
+      const overflow = await page.evaluate(() => {
+        if (document.documentElement.scrollWidth <= innerWidth) return [];
+        return [document.documentElement.scrollWidth, ...[...document.querySelectorAll('body *')].filter((element) =>
+          element.getBoundingClientRect().right > innerWidth + 1,
+        ).slice(0, 12).map((element) => ({
+          tag: element.tagName, parent: element.parentElement.className,
+          text: element.textContent.slice(0, 75),
+          right: Math.round(element.getBoundingClientRect().right),
+        }))];
+      });
+      assert.deepEqual(overflow, [], 'The page overflows when text is enlarged to 200%');
+      await enlarged.evaluate((style) => style.remove());
+      await page.reload();
+      assert.match(await page.locator('#selected-case').innerText(), /^A05/);
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  });
+}
+
+test('published policy fixtures match browser V1 and V2 reducers', {timeout: 20000}, async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(url);
+    const results = await page.evaluate(async (policy) => {
+      const {decide} = await import(new URL('policy.js', location.href));
+      return policy.examples.map(({input}) => ['v1','v2'].map((version) =>
+        decide(input, version, policy.config, policy.criteria)));
+    }, fixture.policy);
+    assert.deepEqual(results, fixture.policy.examples.map(({v1, v2}) => [v1, v2]));
+    assert.equal(results.length, 14);
+  } finally { await page.close(); }
+});
+
+test('data failures leave working navigation and independent sections', {timeout: 20000}, async () => {
+  const page = await browser.newPage();
+  try {
+    const uncaught = [];
+    page.on('pageerror', (error) => uncaught.push(error.message));
+    await page.route('**/data/audit-results.json', (route) => route.fulfill({status: 503}));
+    await page.goto(url);
+    await page.getByText('Evidence could not be loaded.', {exact: false}).waitFor();
+    assert.ok(await page.locator('#lab-content').isHidden());
+    assert.equal(await page.locator('[data-component]').count(), 17);
+    assert.ok(await page.locator('#simulator').isVisible());
+    assert.deepEqual(uncaught, []);
+    await page.route('**/data/v2.json', (route) => route.fulfill({json: null}));
+    await page.unroute('**/data/audit-results.json');
+    await page.reload();
+    await page.getByText('Policy and benchmark data could not be loaded.').waitFor();
+    assert.ok(await page.locator('#lab-content').isVisible());
+    assert.deepEqual(uncaught, []);
+  } finally { await page.close(); }
+});
+
+test('static fallback and linked local assets are available', {timeout: 20000}, async () => {
+  const page = await browser.newPage({javaScriptEnabled: false});
+  try {
+    await page.goto(url);
+    assert.ok(await page.getByText('A04 passed structural validation.', {exact: false}).isVisible());
+    const links = await page.locator('a[href], script[src], link[href], img[src]').evaluateAll((nodes) =>
+      nodes.map((node) => node.href ?? node.src).filter((value) => value.startsWith(location.origin)));
+    for (const resource of new Set(links)) {
+      assert.ok((await page.request.get(resource)).ok(), resource);
+    }
+  } finally { await page.close(); }
+});

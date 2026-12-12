@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "V2 audit envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_version",
+    "decision_reason_codes",
+    "evidence_integrity_status",
+    "evaluator_reported_quality_percent",
+    "calculated_quality_percent",
+    "score_correction_applied",
+    "report"
+  ],
+  "properties": {
+    "policy_version": {
+      "const": "v2"
+    },
+    "decision_reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_integrity_status": {
+      "const": "verified"
+    },
+    "evaluator_reported_quality_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "calculated_quality_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "score_correction_applied": {
+      "type": "boolean"
+    },
+    "report": {
+      "type": "object"
+    }
+  }
+}

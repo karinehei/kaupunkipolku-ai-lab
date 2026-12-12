@@ -32,8 +32,11 @@ class Page(HTMLParser):
 def main():
     page = Page()
     page.feed((DOCS / "index.html").read_text(encoding="utf-8"))
-    script = (DOCS / "app.js").read_text(encoding="utf-8")
-    page.references.update(re.findall(r"['\"](\./[^'\"]+\.(?:json|svg|html))['\"]", script))
+    scripts = [path.read_text(encoding="utf-8") for path in DOCS.glob("*.js")]
+    script = "\n".join(scripts)
+    page.references.update(re.findall(r"['\"](\./[^'\"]+\.(?:js|json|svg|html))['\"]", script))
+    external = {value for value in page.references if re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", value)}
+    page.references.difference_update(external)
     for value in page.references:
         reference = urlsplit(value)
         if reference.scheme or reference.netloc or reference.path.startswith("/"):
@@ -48,6 +51,7 @@ def main():
 
     dictionary = json.loads((DOCS / "data/translations.json").read_text(encoding="utf-8"))
     data = json.loads((DOCS / "data/audit-results.json").read_text(encoding="utf-8"))
+    supplement = json.loads((DOCS / "data/v2.json").read_text(encoding="utf-8"))
     metadata = json.loads((DOCS / "data/project-metadata.json").read_text(encoding="utf-8"))
     keys = page.labels | set(re.findall(r"\b(?:t|heading)\('(\w+)'\)", script))
     if keys - dictionary["labels"].keys():
@@ -57,10 +61,13 @@ def main():
         raise ValueError("Translation labels must contain English and Finnish")
     if set(dictionary["cases"]) != {case["id"] for case in data["cases"]}:
         raise ValueError("The case summaries and public evidence disagree")
+    if set(supplement["recomputed"]) != set(dictionary["cases"]):
+        raise ValueError("V2 recomputation cases and historical evidence disagree")
 
     paths = {path for component in dictionary["architecture"].values() for path in component[6]}
     paths.update(path for *_, resources in dictionary["modules"] for path in resources)
     paths.update(path for _, path in dictionary["engineering"] + dictionary["resources"])
+    paths.update(re.findall(r"\bsourceLink\('([A-Za-z0-9_./-]+)'", script))
     paths.update(case["source"][key] for case in data["cases"] for key in ("response", "raw", "reviewed"))
     for name in paths:
         path = (ROOT / name).resolve()

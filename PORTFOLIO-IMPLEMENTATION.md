@@ -1,5 +1,8 @@
 # KaupunkiPolku AI Lab portfolio implementation
 
+This report documents the original portfolio. The [V2 implementation report](V2-IMPLEMENTATION.md)
+covers the current policy, benchmark, interface and release checks.
+
 The bilingual portfolio is a static technical case study with five recorded,
 synthetic feedback audit cases. It uses HTML, CSS, vanilla JavaScript, SVG and JSON.
 The browser reads same-origin static files. The audit logic remains in Python.

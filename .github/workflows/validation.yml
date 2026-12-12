@@ -12,6 +12,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
@@ -20,6 +21,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Check context assembly
@@ -28,12 +33,27 @@ jobs:
         run: python run_validation_tests.py
       - name: Run structural audit tests
         run: python assurance/validate_audit.py
+      - name: Verify risk policy and historical replay
+        run: python -m unittest discover -s tests -p test_audit_policy.py -v
+      - name: Validate benchmark fixtures and execute deterministic controls
+        run: python scripts/run_benchmark.py
       - name: Verify portfolio evidence and canonical reports
         run: python scripts/build_portfolio_data.py --check
+      - name: Verify the V2 policy and benchmark supplement
+        run: python scripts/build_v2_data.py --check
       - name: Check static site assets, links and translations
         run: python scripts/check_portfolio.py
       - name: Check JavaScript module syntax
-        run: node --input-type=module --check < docs/app.js
+        run: |
+          node --check docs/app.js
+          node --check docs/v2.js
+          node --check docs/policy.js
+      - name: Install browser test dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser regression, policy parity and axe checks
+        run: npm test
 
   deploy:
     needs: validate

@@ -74,7 +74,7 @@ def build():
                           "findings", "structure_score", "status"):
                 if report[field] != actual[field]:
                     raise ValueError(f"{case_id}: evidence mismatch in {field}")
-        calculated = finalize({**actual, "review": raw["review"]})
+        calculated = finalize({**actual, "review": raw["review"]}, "v1")
         if calculated != reviewed:
             raise ValueError(f"{case_id}: canonical report differs from local finalization")
         scores = {key: raw["review"][key]["score"] for key in CRITERIA}

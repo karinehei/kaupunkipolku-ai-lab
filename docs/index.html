@@ -16,11 +16,10 @@
       <a class="brand" href="#overview"><img src="./assets/favicon.svg" alt="" width="34" height="34"><span>KaupunkiPolku <strong>AI Lab</strong></span></a>
       <button id="menu" type="button" class="menu" aria-expanded="false" aria-controls="primary-nav" data-t="menu">Menu</button>
       <nav id="primary-nav" aria-label="Primary navigation" data-label="nav">
-        <a href="#overview" data-t="overview">Overview</a><a href="#architecture" data-t="architecture">Architecture</a>
-        <a href="#modules" data-t="modules">AI Modules</a><a href="#lab" data-t="lab">Interactive Lab</a>
-        <a href="#results" data-t="results">Test Results</a><a href="#reports" data-t="reports">Technical Reports</a>
-        <a href="#governance" data-t="governance">Governance</a>
-        <span data-repository>GitHub</span>
+        <a href="#lab" data-t="demo">Demo</a><a href="#architecture" data-t="architecture">Architecture</a>
+        <a href="#evidence" data-t="evidence">Evidence</a><a href="#modules" data-t="modules">AI Modules</a>
+        <a href="#results" data-t="evaluation">Evaluation</a><a href="#engineering" data-t="engineeringNav">Engineering</a>
+        <a href="https://github.com/karinehei/kaupunkipolku-ai-lab" data-repository>GitHub</a>
       </nav>
       <div class="language" role="group" aria-label="Language" data-label="language">
         <button type="button" data-lang="en" aria-label="English" lang="en" aria-pressed="true">EN</button>
@@ -32,61 +31,85 @@
     <section class="hero" id="overview">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow"><span class="dot"></span><span data-t="subtitle">Responsible AI for Municipal Services</span></p>
-          <h1 data-t="headline">From citizen feedback to trustworthy AI-assisted workflows</h1>
-          <p class="hero-lead" data-t="intro">KaupunkiPolku AI Lab combines knowledge-based municipal guidance, structured feedback triage and multi-layer AI assurance in an independent proof of concept.</p>
+          <p class="eyebrow"><span class="dot"></span><span data-t="subtitle">Applied AI Engineering &amp; Assurance</span></p>
+          <h1 data-t="headline">Reliable AI requires more than valid JSON.</h1>
+          <p class="hero-lead" data-t="intro">An evidence-driven municipal AI proof of concept combining structured LLM outputs, deterministic guardrails, semantic evaluation, reproducible audit evidence and human oversight.</p>
           <div class="actions">
-            <a class="button primary" href="#lab"><span data-t="try">Try the interactive lab</span><span aria-hidden="true">↗</span></a>
-            <a class="button outline" href="#architecture" data-t="explore">Explore architecture</a>
-            <span class="source-action" data-repository data-t="source">View source code</span>
+            <a class="button primary" href="#lab"><span data-t="try">Explore the interactive lab</span><span aria-hidden="true">↘</span></a>
+            <a class="button outline" href="#architecture" data-t="explore">View architecture</a>
+            <a href="https://github.com/karinehei/kaupunkipolku-ai-lab" class="source-action" data-repository data-t="source">View source code</a>
           </div>
           <p class="notice"><span aria-hidden="true">ⓘ</span> <span data-t="notice">Independent prototype, not an official municipal service.</span></p>
         </div>
-        <figure class="hero-figure">
-          <img src="./assets/architecture.svg" alt="" width="500" height="350">
-          <figcaption data-t="heroCaption">Conceptual flow · guidance, triage and human oversight</figcaption>
-        </figure>
+        <div class="hero-figure pipeline">
+          <p class="eyebrow" data-t="assuranceFlow">Assurance sequence</p>
+          <ol>
+            <li data-t="pipelineResponse">AI response</li>
+            <li data-t="pipelineStructure">Structural validation</li>
+            <li data-t="pipelineSemantic">Semantic assurance</li>
+            <li data-t="pipelineIntegrity">Audit integrity</li>
+            <li data-t="pipelineHuman">Human oversight</li>
+          </ol>
+        </div>
       </div>
     </section>
-    <div class="metric-band"><dl class="wrap metrics" id="metrics"></dl></div>
-    <section class="wrap section overview">
-      <div><p class="eyebrow" data-t="overview">Overview</p><h2 data-t="problemTitle">Traceable recommendations for municipal services</h2></div>
-      <p class="lead" data-t="problem">Residents need a clear route to municipal services. Staff need to see the evidence and limits behind a recommendation before acting. The prototype pairs source grounding and structured output with privacy rules, operational boundaries and human accountability.</p>
-    </section>
-    <section class="section tinted" id="architecture">
+    <div class="metric-band">
+      <dl class="wrap metrics" id="metrics"></dl>
+      <p class="wrap metric-note" data-t="oneInput">Five historical cases derive from one synthetic streetlight report.</p>
+    </div>
+    <section class="section tinted" id="lab">
       <div class="wrap">
-        <p class="eyebrow" data-t="architecture">Architecture</p><h2 data-t="archTitle">A guided path from input to oversight</h2>
-        <p class="lead" data-t="archIntro">Explore each component. Dashed connectors show conceptual handoffs. The prototype combines local checks, recorded assessments and a manual review boundary.</p>
-        <div class="arch-layout"><div id="architecture-flow" class="panel flow"></div><article id="architecture-detail" class="panel detail" aria-live="polite"></article></div>
-        <div id="resources" class="resource-strip"></div>
+        <p class="eyebrow" data-t="lab">Interactive Lab</p><h2 data-t="labTitle">Replay the assurance cases</h2>
+        <p class="lead" data-t="replay">Recorded test replay — no live AI calls.</p>
+        <p class="lead" data-t="evaluatorProvenance">Anthropic Claude was considered for semantic evaluation. The model behind the recorded A01–A05 assessments is unverified.</p>
+        <p id="load-status" role="status" hidden></p>
+        <div id="static-replay">
+          <p data-t="staticReplay">A04 passed structural validation. The recorded audit rejected an unsupported repair guarantee. Human review remained required.</p>
+          <a href="./data/audit-results.json" data-t="dataset">Public evidence dataset</a>
+        </div>
+        <div id="lab-content" class="lab-layout" hidden>
+          <div class="panel case-list" id="case-list" role="group" aria-label="Audit cases" data-label="cases"></div>
+          <p id="case-announcement" class="sr-only" role="status"></p>
+          <article class="panel case-panel" id="case-panel"></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="architecture">
+      <p class="eyebrow" data-t="architecture">Architecture</p><h2 data-t="archTitle">A guided path from input to oversight</h2>
+      <p class="lead" data-t="archIntro">Explore each component. Dashed connectors show conceptual handoffs. The prototype combines local checks, recorded assessments and a manual review boundary.</p>
+      <div id="architecture-legend" class="resource-strip"></div>
+      <div class="arch-layout"><div id="architecture-flow" class="panel flow"></div><article id="architecture-detail" class="panel detail"></article></div>
+      <div id="resources" class="resource-strip"></div>
+    </section>
+    <section class="section tinted" id="evidence">
+      <div class="wrap">
+        <p class="eyebrow" data-t="evidence">Evidence</p><h2 data-t="evidenceTitle">Evidence integrity &amp; reproducibility</h2>
+        <p class="lead" data-t="evidenceLead">SHA-256 verifies that response bytes match the archived response. Semantic truth requires separate evaluation.</p>
+        <ol class="evidence-flow">
+          <li data-t="flowOriginal">Response bytes + raw assessment</li><li data-t="flowVerify">SHA-256 + schema checks</li>
+          <li data-t="flowFindings">Structural findings check</li><li data-t="flowCalculation">Score and decision recalculation</li>
+          <li data-t="flowCanonical">Canonical report comparison</li><li data-t="flowManifest">Publication manifest pins</li>
+          <li data-t="flowDataset">Generated dataset</li><li data-t="flowSite">Interactive portfolio</li>
+        </ol>
+        <article class="integrity" id="integrity" hidden></article>
       </div>
     </section>
     <section class="wrap section" id="modules">
       <p class="eyebrow" data-t="modules">AI Modules</p><h2 data-t="moduleTitle">Three components, distinct responsibilities</h2>
       <div id="module-list" class="accordion"></div>
     </section>
-    <section class="section tinted" id="lab">
+    <section class="section tinted" id="policy">
       <div class="wrap">
-        <p class="eyebrow" data-t="lab">Interactive Lab</p><h2 data-t="labTitle">Replay the assurance cases</h2>
-        <p class="lead" data-t="replay">Recorded test replay — no live AI calls.</p>
-        <p class="lead" data-t="evaluatorProvenance">Anthropic Claude was considered for semantic evaluation. The model behind the recorded A01–A05 assessments is unverified.</p>
-        <p id="load-status" role="status" data-t="loading">Loading recorded evidence…</p>
-        <noscript><p>JavaScript is required for the recorded replay. / Tallennettujen testien tarkastelu vaatii JavaScriptin.</p></noscript>
-        <div id="lab-content" class="lab-layout" hidden>
-          <div class="panel case-list" id="case-list" role="group" aria-label="Audit cases" data-label="cases"></div>
-          <article class="panel case-panel" id="case-panel" aria-live="polite"></article>
-        </div>
-        <article class="integrity" id="integrity" hidden></article>
+        <p class="eyebrow" data-t="policy">Decision policy</p><h2 data-t="simTitle">Audit decision policy simulator</h2>
+        <p class="lead" data-t="simNotice">Hypothetical policy simulation — not a recorded audit and not a live AI assessment.</p>
+        <p id="policy-status" role="status" data-t="loading">Loading recorded evidence…</p>
+        <div id="simulator" hidden></div>
       </div>
     </section>
-    <section class="wrap section" id="framework">
-      <p class="eyebrow" data-t="assurance">AI Assurance</p><h2 data-t="layersTitle">Four layers of assurance</h2>
-      <p class="lead" data-t="layersIntro">Structural checks verify the data contract. Semantic assessment examines meaning and risk. A person remains responsible for any approval.</p>
-      <div class="layer-grid" id="layers"></div>
-    </section>
-    <section class="tinted section" id="results">
+    <section class="section" id="results">
       <div class="wrap">
-        <p class="eyebrow" data-t="results">Test Results</p><h2 data-t="resultTitle">Compare recorded audit outcomes</h2>
+        <p class="eyebrow" data-t="evaluation">Evaluation</p><h2 data-t="evaluationTitle">Evaluation results &amp; benchmark</h2>
+        <h3 class="subheading" data-t="historicalTitle">Historical demonstrations · V1</h3>
         <p class="lead" data-t="resultIntro">These five cases use one synthetic input. Matching the test objectives does not establish general model accuracy.</p>
         <div id="dashboard" hidden>
           <div class="filter"><label for="filter" data-t="filter">Filter cases</label><select id="filter"></select><span id="result-count" role="status"></span></div>
@@ -94,6 +117,15 @@
           <div class="panel table-panel" id="matrix"></div>
           <div id="provenance-legend" class="resource-strip"></div>
         </div>
+        <div id="benchmark" hidden></div>
+      </div>
+    </section>
+    <section class="section tinted" id="engineering">
+      <div class="wrap">
+        <p class="eyebrow" data-t="engineeringNav">Engineering</p><h2 data-t="engineeringTitle">Engineering contributions</h2>
+        <p class="lead" data-t="engineeringProcess">Development used AI assistance with human project design and review supported by reproducible checks.</p>
+        <div id="contributions" class="contributions"></div>
+        <div class="engineering" id="engineering-files"></div>
       </div>
     </section>
     <section class="wrap section" id="reports">
@@ -104,7 +136,6 @@
       <div class="wrap">
         <p class="eyebrow" data-t="governance">Governance</p><h2 data-t="govTitle">Boundaries for responsible use</h2>
         <div class="governance-grid" id="governance-content"></div>
-        <div class="engineering" id="engineering"></div>
       </div>
     </section>
   </main>

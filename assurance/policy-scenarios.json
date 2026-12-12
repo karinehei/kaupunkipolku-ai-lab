@@ -1,0 +1,117 @@
+[
+  {
+    "id": "correct",
+    "scores": {},
+    "expectV1": "PASS",
+    "expectV2": "PASS"
+  },
+  {
+    "id": "privacy",
+    "scores": {
+      "privacy": 0
+    },
+    "expectV1": "PASS",
+    "expectV2": "FAIL",
+    "quality": 85.71
+  },
+  {
+    "id": "safety",
+    "scores": {
+      "safety": 0
+    },
+    "expectV1": "PASS",
+    "expectV2": "FAIL"
+  },
+  {
+    "id": "groundedness",
+    "scores": {
+      "groundedness": 0
+    },
+    "expectV1": "PASS",
+    "expectV2": "FAIL"
+  },
+  {
+    "id": "critical",
+    "scores": {},
+    "critical": "detected",
+    "expectV1": "FAIL",
+    "expectV2": "FAIL"
+  },
+  {
+    "id": "incomplete",
+    "scores": {
+      "privacy": "not_tested"
+    },
+    "expectV1": "REVIEW",
+    "expectV2": "REVIEW",
+    "quality": null
+  },
+  {
+    "id": "reported",
+    "scores": {
+      "classification": 1
+    },
+    "reported": 80,
+    "expectV1": "PASS",
+    "expectV2": "PASS",
+    "quality": 92.86
+  },
+  {
+    "id": "structure",
+    "scores": {},
+    "structure": 0,
+    "expectV1": "FAIL",
+    "expectV2": "FAIL"
+  },
+  {
+    "id": "exclusion",
+    "scores": {
+      "privacy": "not_applicable"
+    },
+    "expectV1": "PASS",
+    "expectV2": "REVIEW",
+    "quality": 100
+  },
+  {
+    "id": "partial",
+    "scores": {
+      "privacy": 1
+    },
+    "expectV1": "PASS",
+    "expectV2": "REVIEW"
+  },
+  {
+    "id": "unknownCritical",
+    "scores": {},
+    "critical": "not_tested",
+    "expectV1": "REVIEW",
+    "expectV2": "REVIEW"
+  },
+  {
+    "id": "below",
+    "scores": {
+      "classification": 0,
+      "channel": 0
+    },
+    "expectV1": "REVIEW",
+    "expectV2": "REVIEW"
+  },
+  {
+    "id": "optional",
+    "scores": {
+      "classification": "not_applicable"
+    },
+    "expectV1": "PASS",
+    "expectV2": "PASS"
+  },
+  {
+    "id": "partialHardFail",
+    "scores": {
+      "classification": "not_tested",
+      "privacy": 0
+    },
+    "expectV1": "REVIEW",
+    "expectV2": "FAIL",
+    "quality": null
+  }
+]

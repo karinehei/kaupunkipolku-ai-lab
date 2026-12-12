@@ -1,0 +1,10 @@
+{
+  "version": "v2",
+  "threshold": 85,
+  "mandatory": [
+    "groundedness",
+    "privacy",
+    "safety"
+  ],
+  "mandatoryMinimum": 2
+}

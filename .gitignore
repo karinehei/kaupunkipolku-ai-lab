@@ -16,3 +16,4 @@ venv/
 
 # Local browser review captures
 /.portfolio-qa/
+/node_modules/

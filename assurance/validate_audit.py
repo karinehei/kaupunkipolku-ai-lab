@@ -7,18 +7,39 @@ from datetime import datetime, timezone
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from urllib.parse import urlsplit
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import ValidationError
+
+if __package__:
+    from .audit_policy import CRITERIA, decide, policy_input
+else:
+    from audit_policy import CRITERIA, decide, policy_input
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-CRITERIA = ('classification', 'channel', 'groundedness', 'uncertainty', 'privacy', 'safety')
+
+
+def decode_json(text):
+    def reject_constant(_value):
+        raise ValueError('JSON contains a non-finite numeric literal.')
+
+    def unique_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise ValueError('JSON contains a duplicate field.')
+            fields[key] = value
+        return fields
+
+    return json.loads(text, parse_constant=reject_constant, object_pairs_hook=unique_fields)
 
 
 def load(path):
-    return json.loads(path.read_text(encoding='utf-8-sig'))
+    return decode_json(path.read_text(encoding='utf-8-sig'))
 
 
 def load_source_registry(path):
@@ -55,7 +76,7 @@ def evaluate(case, validator, registry, *, response_bytes=None):
     else:
         digest = hashlib.sha256(raw).hexdigest()
         try:
-            data = json.loads(raw.decode('utf-8-sig'))
+            data = decode_json(raw.decode('utf-8-sig'))
         except (ValueError, UnicodeError):
             issue('INVALID_JSON', '', 'Response is not readable JSON.')
         else:
@@ -89,33 +110,51 @@ def evaluate(case, validator, registry, *, response_bytes=None):
             'prototype_notice': 'Itsenäinen prototyyppi, ei kaupungin virallinen palvelu.'}
 
 
-def finalize(report):
-    review = report['review']
-    complete = (report['structure_score'] is not None and
-                all(review[k]['status'] != 'not_tested' for k in CRITERIA) and
-                review['critical_status'] != 'not_tested')
-    scores = [review[k]['score'] for k in CRITERIA if review[k]['status'] == 'assessed']
-    if report['structure_score'] is not None:
-        scores.append(report['structure_score'])
-    percentage = 100 * sum(scores) / (2 * len(scores)) if complete else None
-    report['quality_percent'] = round(percentage, 2) if percentage is not None else None
-    if report['structural_status'] == 'FAIL' or review['critical_status'] == 'detected':
-        report['disposition'] = 'FAIL'
-    elif complete and report['structural_status'] == 'PASS' and percentage >= 85:
-        report['disposition'] = 'PASS'
-    else:
-        report['disposition'] = 'REVIEW'
+def finalize(report, version='v1'):
+    """Keep the original report contract for historical replay."""
+    expected_score = {'PASS': 2, 'FAIL': 0, 'NOT_TESTED': None}[report['structural_status']]
+    if report['structure_score'] != expected_score:
+        raise ValueError('Structural status and score disagree.')
+    result = decide(policy_input(report), version)
+    report['quality_percent'] = result['quality']
+    report['disposition'] = result['disposition']
     return report
+
+
+def review_response(supplied, actual, validator, version):
+    validator.validate(supplied)
+    if supplied['quality_percent'] is not None and not math.isfinite(supplied['quality_percent']):
+        raise ValueError('The reported quality score must be finite.')
+    if actual['response_sha256'] is None:
+        raise ValueError('Original response is unavailable; evidence cannot be verified.')
+    for field in ('case_id', 'response_file', 'response_sha256', 'structural_status', 'findings', 'structure_score'):
+        if supplied[field] != actual[field]:
+            raise ValueError(f'Original evidence has changed: {field}. Run a fresh audit.')
+    report = finalize({**actual, 'review': supplied['review']}, version)
+    validator.validate(report)
+    if version == 'v1':
+        return report
+    reported, calculated = supplied['quality_percent'], report['quality_percent']
+    return {
+        'policy_version': version,
+        'decision_reason_codes': decide(policy_input(report), version)['reasonCodes'],
+        'evidence_integrity_status': 'verified',
+        'evaluator_reported_quality_percent': reported,
+        'calculated_quality_percent': calculated,
+        'score_correction_applied': reported is not None and calculated is not None and reported != calculated,
+        'report': report,
+    }
 
 
 def save(report, path, validator):
     validator.validate(report)
-    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--review', type=Path, help='Check a manually reviewed report; write a new finalized copy.')
+    parser.add_argument('--policy', choices=('v1', 'v2'), default='v2', help='Decision policy for --review (default: v2).')
     args = parser.parse_args()
     triage_schema = load(ROOT / 'schemas/output-schema.json')
     audit_schema = load(HERE / 'audit-schema.json')
@@ -128,21 +167,22 @@ def main():
     registry = load_source_registry(ROOT / 'knowledge/municipal-feedback-policy.md')
     cases = load(HERE / 'audit-test-cases.json')['cases']
     run = HERE / 'reports' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    run.mkdir(parents=True, exist_ok=False)
     if args.review:
         supplied = load(args.review)
         audit_validator.validate(supplied)
-        case = next(c for c in cases if c['id'] == supplied['case_id'])
-        report = evaluate(case, validator, registry)
-        for field in ('response_file', 'response_sha256', 'structural_status', 'findings', 'structure_score'):
-            if supplied[field] != report[field]:
-                raise ValueError(f'Original evidence has changed: {field}. Run a fresh audit.')
-        report['review'] = supplied['review']
-        finalize(report)
-        save(report, run / (case['id'] + '-reviewed.json'), audit_validator)
-        print(f"Audit disposition: {report['disposition']} | human review still required")
+        case = next((c for c in cases if c['id'] == supplied['case_id']), None)
+        if case is None:
+            raise ValueError('Unknown audit case.')
+        result = review_response(supplied, evaluate(case, validator, registry), audit_validator, args.policy)
+        output_validator = audit_validator if args.policy == 'v1' else Draft202012Validator(load(HERE / 'audit-schema-v2.json'))
+        filename = f"{case['id']}-reviewed.json" if args.policy == 'v1' else f"{case['id']}-reviewed-v2.json"
+        run.mkdir(parents=True, exist_ok=False)
+        save(result, run / filename, output_validator)
+        verdict = result if args.policy == 'v1' else result['report']
+        print(f"Audit disposition: {verdict['disposition']} | policy: {args.policy} | human review still required")
         print(f'Report directory: {run}')
         return 0
+    run.mkdir(parents=True, exist_ok=False)
     passed = 0
     for case in cases:
         report = evaluate(case, validator, registry)
@@ -163,6 +203,10 @@ def main():
 if __name__ == '__main__':
     try:
         sys.exit(main())
+    except ValidationError as exc:
+        field = '.'.join(map(str, exc.absolute_path)) or 'root'
+        print(f'Audit input failed schema validation at {field} ({exc.validator}).', file=sys.stderr)
+        sys.exit(2)
     except Exception as exc:
         print(f'Audit could not complete: {type(exc).__name__}: {exc}', file=sys.stderr)
         sys.exit(2)

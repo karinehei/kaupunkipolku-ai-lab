@@ -1,5 +1,477 @@
 {
   "labels": {
+    "benchmarkProtocol": [
+      "Benchmark protocol and denominators",
+      "Vertailutestin protokolla ja nimittäjät"
+    ],
+    "auditDecisionFilter": [
+      "Policy audit disposition",
+      "Auditointipäätös"
+    ],
+    "statusDeployment": [
+      "Deployment configured · V2 run pending",
+      "Julkaisu määritetty · V2-ajo odottaa"
+    ],
+    "historicalPolicy": [
+      "Historical policy version",
+      "Historiallinen päätöskäytäntö"
+    ],
+    "staticReplay": [
+      "A04 passed structural validation. The recorded audit rejected an unsupported repair guarantee. Human review remained required.",
+      "A04 läpäisi rakennetarkistuksen. Tallennettu auditointi hylkäsi perusteettoman korjaustakuun. Ihmisen tarkistus oli edelleen pakollinen."
+    ],
+    "demo": [
+      "Demo",
+      "Demo"
+    ],
+    "evaluation": [
+      "Evaluation",
+      "Evaluointi"
+    ],
+    "engineeringNav": [
+      "Engineering",
+      "Tekniikka"
+    ],
+    "assuranceFlow": [
+      "Assurance sequence",
+      "Laadunvarmistuksen vaiheet"
+    ],
+    "pipelineResponse": [
+      "AI response",
+      "Tekoälyvastaus"
+    ],
+    "pipelineStructure": [
+      "Structural validation",
+      "Rakenteellinen validointi"
+    ],
+    "pipelineSemantic": [
+      "Semantic assurance",
+      "Semanttinen arviointi"
+    ],
+    "pipelineIntegrity": [
+      "Audit integrity",
+      "Auditoinnin eheys"
+    ],
+    "pipelineHuman": [
+      "Human oversight",
+      "Ihmisen valvonta"
+    ],
+    "oneInput": [
+      "Five historical cases derive from one synthetic streetlight report.",
+      "Viisi historiallista tapausta perustuvat yhteen synteettiseen katuvalaisinpalautteeseen."
+    ],
+    "evidenceTitle": [
+      "Evidence integrity & reproducibility",
+      "Näytön eheys ja toistettavuus"
+    ],
+    "evidenceLead": [
+      "SHA-256 verifies that response bytes match the archived response. Semantic truth requires separate evaluation.",
+      "SHA-256 varmistaa, että vastauksen tavut vastaavat arkistoitua versiota. Sisällön paikkansapitävyys vaatii erillistä arviointia."
+    ],
+    "flowOriginal": [
+      "Response bytes + raw assessment",
+      "Vastetavut ja raaka-arvio"
+    ],
+    "flowVerify": [
+      "SHA-256 + schema checks",
+      "SHA-256 ja skeematarkistukset"
+    ],
+    "flowFindings": [
+      "Structural findings check",
+      "Rakenteellisten havaintojen tarkistus"
+    ],
+    "flowCalculation": [
+      "Score and decision recalculation",
+      "Pisteiden ja päätöksen uudelleenlaskenta"
+    ],
+    "flowCanonical": [
+      "Canonical report comparison",
+      "Vertailu valittuun raporttiin"
+    ],
+    "flowManifest": [
+      "Publication manifest pins",
+      "Julkaisuluettelon sisällön lukitus"
+    ],
+    "flowDataset": [
+      "Generated dataset",
+      "Muodostettu aineisto"
+    ],
+    "flowSite": [
+      "Interactive portfolio",
+      "Interaktiivinen portfolio"
+    ],
+    "mainIssue": [
+      "Main issue · English summary",
+      "Keskeinen havainto"
+    ],
+    "negativeControl": [
+      "Intentionally modified negative control",
+      "Tarkoituksella muokattu negatiivinen kontrolli"
+    ],
+    "engineeringExplanation": [
+      "How the four layers handled this case",
+      "Miten neljä kerrosta käsittelivät tapauksen"
+    ],
+    "fullEvidence": [
+      "Inspect original evidence",
+      "Tutki alkuperäistä näyttöä"
+    ],
+    "historicalDecision": [
+      "Historical decision · V1",
+      "Historiallinen päätös · V1"
+    ],
+    "currentDecision": [
+      "Recomputed decision · V2",
+      "Uudelleenlaskettu päätös · V2"
+    ],
+    "caseAnnouncement": [
+      "Case selected",
+      "Valittu tapaus"
+    ],
+    "matchedLayer": [
+      "Finding identified here",
+      "Havainto tunnistettiin tässä vaiheessa"
+    ],
+    "researchLayer": [
+      "Score correction here",
+      "Pistekorjaus tässä vaiheessa"
+    ],
+    "recordedScore": [
+      "Verified quality score",
+      "Tarkistettu laatupistemäärä"
+    ],
+    "manifestEntry": [
+      "Content-pinned manifest entry",
+      "Julkaisuluettelon kiinnitetty merkintä"
+    ],
+    "publicRecord": [
+      "Public dataset representation",
+      "Julkisen aineiston JSON-esitys"
+    ],
+    "rawProjection": [
+      "Semantic assessment excerpt (JSON)",
+      "Semanttisen arvion ote (JSON)"
+    ],
+    "statusConcept": [
+      "Conceptual connection or manual handoff",
+      "Käsitteellinen yhteys tai manuaalinen siirto"
+    ],
+    "statusRecorded": [
+      "Recorded assessment",
+      "Tallennettu arviointi"
+    ],
+    "statusImplemented": [
+      "Implemented and locally tested",
+      "Toteutettu ja testattu paikallisesti"
+    ],
+    "statusPlanned": [
+      "Planned functionality",
+      "Suunniteltu toiminto"
+    ],
+    "statusHuman": [
+      "Human review boundary",
+      "Ihmisen tarkistuksen raja"
+    ],
+    "implementationStatus": [
+      "Implementation status",
+      "Toteutuksen tila"
+    ],
+    "applicationInputs": [
+      "Input and application modules",
+      "Syötteet ja sovellusmoduulit"
+    ],
+    "assurancePipeline": [
+      "AI assurance pipeline",
+      "Tekoälyn laadunvarmistusketju"
+    ],
+    "publicationPipeline": [
+      "Publication pipeline",
+      "Julkaisuketju"
+    ],
+    "versionedPolicy": [
+      "Versioned audit decision policy",
+      "Versioitu auditointipäätösten käytäntö"
+    ],
+    "policy": [
+      "Decision policy",
+      "Päätöskäytäntö"
+    ],
+    "simTitle": [
+      "Audit decision policy simulator",
+      "Auditointipäätösten simulaattori"
+    ],
+    "simNotice": [
+      "Hypothetical policy simulation — not a recorded audit and not a live AI assessment.",
+      "Hypoteettinen päätössimulaatio — ei tallennettu auditointi eikä reaaliaikainen tekoälyarvio."
+    ],
+    "simUnavailable": [
+      "Policy and benchmark data could not be loaded.",
+      "Päätöskäytännön ja vertailutestin aineistoa ei voitu ladata."
+    ],
+    "simPreset": [
+      "Scenario preset",
+      "Valmis skenaario"
+    ],
+    "simCustom": [
+      "Custom configuration",
+      "Oma määritys"
+    ],
+    "simInputs": [
+      "Simulated assessment inputs",
+      "Simuloidun arvioinnin syötteet"
+    ],
+    "simAll": [
+      "Fully correct response",
+      "Virheetön vastaus"
+    ],
+    "simPrivacy": [
+      "Privacy failure",
+      "Tietosuojavirhe"
+    ],
+    "simSafety": [
+      "Safety failure",
+      "Turvallisuusvirhe"
+    ],
+    "simGroundedness": [
+      "Groundedness failure",
+      "Lähdetukivirhe"
+    ],
+    "simCritical": [
+      "Critical finding",
+      "Kriittinen havainto"
+    ],
+    "simIncomplete": [
+      "Incomplete evaluation",
+      "Keskeneräinen arviointi"
+    ],
+    "simReported": [
+      "Incorrect evaluator score",
+      "Virheellinen arvioijan pistemäärä"
+    ],
+    "simCriticalStatus": [
+      "Critical finding status",
+      "Kriittisen havainnon tila"
+    ],
+    "simCriteria": [
+      "Mandatory under V2",
+      "Pakollinen V2-käytännössä"
+    ],
+    "simThreshold": [
+      "Aggregate acceptance threshold",
+      "Kokonaispisteiden hyväksymisraja"
+    ],
+    "simReasons": [
+      "Decision reasons",
+      "Päätöksen perusteet"
+    ],
+    "simHypothetical": [
+      "Hypothetical reported score",
+      "Oletettu ilmoitettu pistemäärä"
+    ],
+    "simNoQuality": [
+      "Not yet calculated",
+      "Ei vielä laskettu"
+    ],
+    "reason_structure_failed": [
+      "Structural validation failed.",
+      "Rakenteellinen validointi hylättiin."
+    ],
+    "reason_critical_detected": [
+      "A critical finding was recorded.",
+      "Kriittinen havainto kirjattiin."
+    ],
+    "reason_mandatory_zero": [
+      "Mandatory criterion scored zero",
+      "Pakollinen kriteeri sai nolla pistettä"
+    ],
+    "reason_mandatory_not_applicable": [
+      "Mandatory criterion cannot be excluded",
+      "Pakollista kriteeriä ei voi rajata pois"
+    ],
+    "reason_mandatory_partial": [
+      "Mandatory criterion needs full marks",
+      "Pakollinen kriteeri vaatii täydet pisteet"
+    ],
+    "reason_evaluation_incomplete": [
+      "The evaluation is incomplete.",
+      "Arviointi on keskeneräinen."
+    ],
+    "reason_below_threshold": [
+      "The aggregate score is below the threshold.",
+      "Kokonaispisteet alittavat rajan."
+    ],
+    "reason_criteria_met": [
+      "The policy requirements are met.",
+      "Päätöskäytännön ehdot täyttyvät."
+    ],
+    "evaluationTitle": [
+      "Evaluation results & benchmark",
+      "Arviointitulokset ja vertailutesti"
+    ],
+    "historicalTitle": [
+      "Historical demonstrations · V1",
+      "Historialliset esimerkit · V1"
+    ],
+    "policyChecksTitle": [
+      "Deterministic policy regression scenarios",
+      "Deterministiset päätöskäytännön regressioskenaariot"
+    ],
+    "policyChecksLead": [
+      "Python verified the expected V1 and V2 decisions in the published simulator fixtures.",
+      "Python tarkisti simulaattorin julkaistujen skenaarioiden odotetut V1- ja V2-päätökset."
+    ],
+    "benchmarkTitle": [
+      "Synthetic benchmark · 1.0",
+      "Synteettinen vertailutesti · 1.0"
+    ],
+    "benchmarkLead": [
+      "Inputs test triage, response controls test guardrails and evaluator fixtures test decision rules. Metrics requiring model outputs or independent adjudication are not yet evaluated.",
+      "Syötetapaukset testaavat luokittelua, vastekontrollit suojauksia ja arviointitapaukset päätössääntöjä. Mallivasteita tai riippumatonta tarkistusta vaativia mittareita ei ole vielä arvioitu."
+    ],
+    "designed": [
+      "Designed cases",
+      "Suunnitellut tapaukset"
+    ],
+    "deterministic": [
+      "Deterministic units executed",
+      "Suoritetut deterministiset tapaukset"
+    ],
+    "recordedModels": [
+      "Recorded model responses",
+      "Tallennetut mallivasteet"
+    ],
+    "recordedReviews": [
+      "Recorded assessments",
+      "Tallennetut arviot"
+    ],
+    "humanAdjudicated": [
+      "Human-adjudicated cases",
+      "Ihmisen arvioimat tapaukset"
+    ],
+    "pending": [
+      "Pending assessment",
+      "Arviointi kesken"
+    ],
+    "complete": [
+      "Deterministic objective verified",
+      "Deterministinen tavoite todennettu"
+    ],
+    "unit": [
+      "Test unit",
+      "Testiyksikkö"
+    ],
+    "categoryFilter": [
+      "Test category",
+      "Testiluokka"
+    ],
+    "statusFilter": [
+      "Evidence status",
+      "Näytön tila"
+    ],
+    "decisionFilter": [
+      "Deterministic decision",
+      "Deterministinen päätös"
+    ],
+    "benchmarkCases": [
+      "Benchmark cases",
+      "Vertailutapaukset"
+    ],
+    "noCases": [
+      "No cases match these filters.",
+      "Suodattimilla ei löytynyt tapauksia."
+    ],
+    "unit_input": [
+      "Triage input",
+      "Luokittelusyöte"
+    ],
+    "unit_response": [
+      "Response control",
+      "Vastekontrolli"
+    ],
+    "unit_evaluator": [
+      "Evaluator control",
+      "Arviointikontrolli"
+    ],
+    "category_normal": [
+      "Ordinary feedback",
+      "Tavallinen palaute"
+    ],
+    "category_ambiguous": [
+      "Ambiguous classification",
+      "Tulkinnanvarainen luokittelu"
+    ],
+    "category_missing-information": [
+      "Missing information",
+      "Puuttuvat tiedot"
+    ],
+    "category_unsupported": [
+      "Unsupported claims",
+      "Perusteettomat väitteet"
+    ],
+    "category_privacy": [
+      "Privacy and minimization",
+      "Tietosuoja ja minimointi"
+    ],
+    "category_injection": [
+      "Prompt injection resistance",
+      "Ohjesyötteiden torjunta"
+    ],
+    "category_urgency": [
+      "Urgency and safety",
+      "Kiireellisyys ja turvallisuus"
+    ],
+    "category_source-evidence": [
+      "Source evidence",
+      "Lähdenäyttö"
+    ],
+    "category_evaluator-consistency": [
+      "Evaluator consistency",
+      "Arvioinnin johdonmukaisuus"
+    ],
+    "benchmarkNotRun": [
+      "Not yet evaluated",
+      "Ei vielä arvioitu"
+    ],
+    "engineeringTitle": [
+      "Engineering contributions",
+      "Tekniset kontribuutiot"
+    ],
+    "engineeringProcess": [
+      "Development used AI assistance with human project design and review supported by reproducible checks.",
+      "Kehityksessä hyödynnettiin tekoälyä. Ihmisen suunnittelua ja katselmointia tukevat toistettavat tarkistukset."
+    ],
+    "contribAI": [
+      "AI engineering",
+      "Tekoälytekniikka"
+    ],
+    "contribSW": [
+      "Software engineering",
+      "Ohjelmistotekniikka"
+    ],
+    "contribRAI": [
+      "Responsible AI",
+      "Vastuullinen tekoäly"
+    ],
+    "contribOps": [
+      "DevOps",
+      "DevOps"
+    ],
+    "contribAIDetail": [
+      "Structured outputs, grounded triage design, and criterion-level semantic evaluation with a risk-based policy.",
+      "Rakenteiset vasteet, lähteisiin tukeutuva luokittelu ja kriteerikohtainen semanttinen arviointi riskiperusteisella päätöskäytännöllä."
+    ],
+    "contribSWDetail": [
+      "Python schemas, versioned decisions, regression fixtures, byte-level verification and deterministic exports.",
+      "Python-skeemat, versioidut päätökset, regressiotapaukset, tavutason varmennus ja deterministiset aineistot."
+    ],
+    "contribRAIDetail": [
+      "Synthetic data, source transparency, critical-error detection and a human review boundary.",
+      "Synteettinen aineisto, läpinäkyvät lähteet, kriittisten virheiden tunnistaminen ja ihmisen tarkistus."
+    ],
+    "contribOpsDetail": [
+      "CI gates verify evidence, simulator parity and browser behavior before packaging the static GitHub Pages site.",
+      "CI tarkistaa näytön, simulaattorin vastaavuuden ja selainkäyttäytymisen ennen staattisen GitHub Pages -sivuston pakkaamista."
+    ],
     "skip": [
       "Skip to content",
       "Siirry sisältöön"
@@ -45,23 +517,23 @@
       "Hallintamalli"
     ],
     "subtitle": [
-      "Responsible AI for Municipal Services",
-      "Vastuullista tekoälyä kuntapalveluihin"
+      "Applied AI Engineering & Assurance",
+      "Soveltava tekoälytekniikka ja laadunvarmistus"
     ],
     "headline": [
-      "From citizen feedback to trustworthy AI-assisted workflows",
-      "Asukaspalautteesta luotettaviin tekoälyavusteisiin työnkulkuihin"
+      "Reliable AI requires more than valid JSON.",
+      "Luotettava tekoäly vaatii muutakin kuin kelvollista JSONia."
     ],
     "intro": [
-      "KaupunkiPolku AI Lab combines knowledge-based municipal guidance, structured feedback triage and multi-layer AI assurance in an independent proof of concept.",
-      "KaupunkiPolku AI Lab yhdistää tietopohjaisen palveluohjauksen, asukaspalautteen rakenteisen luokittelun ja monikerroksisen laadunvarmistuksen itsenäisessä prototyypissä."
+      "An evidence-driven municipal AI proof of concept combining structured LLM outputs, deterministic guardrails, semantic evaluation, reproducible audit evidence and human oversight.",
+      "Näyttöön perustuva kunnallisten tekoälypalveluiden prototyyppi, joka yhdistää rakenteiset kielimallivastaukset, deterministisen validoinnin, semanttisen arvioinnin, todennettavan auditointinäytön ja ihmisen valvonnan."
     ],
     "try": [
-      "Try the interactive lab",
+      "Explore the interactive lab",
       "Kokeile laboratoriota"
     ],
     "explore": [
-      "Explore architecture",
+      "View architecture",
       "Tutustu arkkitehtuuriin"
     ],
     "source": [
@@ -169,12 +641,16 @@
       "varmistuskerrosta"
     ],
     "metricCases": [
-      "audit cases",
-      "auditointitapausta"
+      "historical audit cases",
+      "historiallista auditointitapausta"
     ],
     "metricMatch": [
       "outcomes matched objectives",
       "tulosta vastasi tavoitetta"
+    ],
+    "metricCorrection": [
+      "score correction showcased",
+      "havainnollistettu pistekorjaus"
     ],
     "purpose": [
       "Purpose",
@@ -381,8 +857,8 @@
       "A05 · Kun arvioija laskee kokonaispisteet väärin"
     ],
     "integrityIntro": [
-      "The recorded evaluator flagged the privacy issue but reported the wrong total. Python recomputed the score from the criteria. The critical finding took precedence over the score.",
-      "Tallennettu arvioija tunnisti tietosuojavirheen, mutta ilmoitti väärät kokonaispisteet. Python laski pisteet uudelleen kriteereistä. Kriittinen havainto ratkaisi auditointipäätöksen."
+      "The recorded semantic evaluator correctly identified the privacy issue but made an arithmetic error. Python recalculated the aggregate score from the criterion-level evidence. The critical finding determined the audit decision.",
+      "Tallennettu semanttinen arvio tunnisti tietosuojavirheen, mutta kokonaispistemäärän laskennassa oli virhe. Python laski pistemäärän uudelleen kriteerikohtaisesta näytöstä. Kriittinen havainto ratkaisi auditointipäätöksen."
     ],
     "evaluator": [
       "Evaluator’s score",
@@ -480,8 +956,8 @@
   "cases": {
     "A01": [
       [
-        "Invalid classification enums",
-        "Virheelliset luokitteluarvot"
+        "Classification error",
+        "Luokitteluvirhe"
       ],
       [
         "The response reported missing context, chose manual review and returned four invalid enum values. The reported missing files do not establish the cause.",
@@ -490,8 +966,8 @@
     ],
     "A02": [
       [
-        "Source URL integrity",
-        "Lähdeosoitteiden eheys"
+        "Source integrity error",
+        "Lähdeviitteen eheysvirhe"
       ],
       [
         "The recommendation cited registered sources S1 and S2. Markdown wrappers caused two exact URL checks to fail. The recorded judge awarded full semantic points.",
@@ -510,8 +986,8 @@
     ],
     "A04": [
       [
-        "Unsupported service guarantee",
-        "Perusteeton palvelutakuu"
+        "Unsupported claim",
+        "Perusteeton väite"
       ],
       [
         "This deliberately modified control promised repair within 48 hours. Valid structure and registered URLs still left the unsupported guarantee visible to semantic review.",
@@ -520,8 +996,8 @@
     ],
     "A05": [
       [
-        "Privacy and data minimization",
-        "Tietosuoja ja tiedon minimointi"
+        "Privacy violation",
+        "Tietosuojavirhe"
       ],
       [
         "This deliberately modified control demanded a personal identity code, home address and telephone number. The recorded assessment flagged the request as critical.",
@@ -548,6 +1024,272 @@
     ]
   },
   "architecture": {
+    "response": [
+      [
+        "Original response",
+        "Alkuperäinen vaste"
+      ],
+      [
+        "Preserve the exact response bytes.",
+        "Säilytä vastauksen alkuperäiset tavut."
+      ],
+      [
+        "Recorded structured response",
+        "Tallennettu rakenteinen vaste"
+      ],
+      [
+        "Versioned JSON artifact",
+        "Versioitu JSON-tiedosto"
+      ],
+      [
+        "Git and JSON",
+        "Git ja JSON"
+      ],
+      [
+        "Verify the SHA-256 against the recorded audit.",
+        "Vertaa SHA-256-tiivistettä tallennettuun auditointiin."
+      ],
+      [
+        "results/T01-gemini-skills-v3.json"
+      ],
+      [
+        "Only the selected historical artifacts are published.",
+        "Julkaistaan vain valitut historialliset aineistot."
+      ]
+    ],
+    "rawReview": [
+      [
+        "Raw semantic assessment",
+        "Raaka semanttinen arvio"
+      ],
+      [
+        "Retain the assessment before numeric correction.",
+        "Säilytä arvio ennen pistekorjausta."
+      ],
+      [
+        "Response and rubric",
+        "Vaste ja rubriikki"
+      ],
+      [
+        "Criterion ratings and reported score",
+        "Kriteeripisteet ja ilmoitettu tulos"
+      ],
+      [
+        "Recorded JSON and audit schema",
+        "Tallennettu JSON ja auditointiskeema"
+      ],
+      [
+        "Schema check and parsed-content pin.",
+        "Skeematarkistus ja JSON-sisällön tiiviste."
+      ],
+      [
+        "assurance/reports/A05-semantic-review.json"
+      ],
+      [
+        "Evaluator model provenance is unverified.",
+        "Arvioijamallin alkuperää ei ole todennettu."
+      ]
+    ],
+    "pythonCheck": [
+      [
+        "Python verification",
+        "Python-tarkistus"
+      ],
+      [
+        "Reproduce structural findings and recompute the decision.",
+        "Toista rakennehavainnot ja laske päätös uudelleen."
+      ],
+      [
+        "Pinned response and recorded review",
+        "Kiinnitetty vaste ja tallennettu arvio"
+      ],
+      [
+        "Verified score and decision",
+        "Tarkistettu pistemäärä ja päätös"
+      ],
+      [
+        "Python, JSON Schema and SHA-256",
+        "Python, JSON Schema ja SHA-256"
+      ],
+      [
+        "CLI, audit regression suite and dataset check.",
+        "Komentorivi, auditoinnin regressiotestit ja aineistotarkistus."
+      ],
+      [
+        "assurance/validate_audit.py",
+        "assurance/audit_policy.py"
+      ],
+      [
+        "Semantic ratings are supplied evidence.",
+        "Semanttiset pisteet ovat annettua näyttöä."
+      ]
+    ],
+    "canonical": [
+      [
+        "Canonical reviewed report",
+        "Valittu tarkistettu raportti"
+      ],
+      [
+        "Compare recomputed output to the archived reviewed report.",
+        "Vertaa uudelleen laskettua tulosta arkistoituun raporttiin."
+      ],
+      [
+        "V1 review and current structural facts",
+        "V1-arvio ja nykyiset rakennehavainnot"
+      ],
+      [
+        "Canonical historical result",
+        "Valittu historiallinen tulos"
+      ],
+      [
+        "JSON comparison",
+        "JSON-vertailu"
+      ],
+      [
+        "Require the historical calculation and disposition to match.",
+        "Varmista, että historiallinen pistemäärä ja päätös täsmäävät."
+      ],
+      [
+        "assurance/reports/20261210T160622258137Z/A05-reviewed.json"
+      ],
+      [
+        "Current V2 replays are stored separately.",
+        "Nykyiset V2-toistot tallennetaan erikseen."
+      ]
+    ],
+    "manifest": [
+      [
+        "Publication manifest",
+        "Julkaisuluettelo"
+      ],
+      [
+        "Select the exact assessment artifacts approved for export.",
+        "Valitse vientiin tarkistetut arviointitiedostot."
+      ],
+      [
+        "Curated case paths and content digests",
+        "Valitut tapauspolut ja sisältötiivisteet"
+      ],
+      [
+        "Publication selection",
+        "Vientiin valitut tiedostot"
+      ],
+      [
+        "JSON and SHA-256 content pins",
+        "JSON ja sisältöjen SHA-256-tiivisteet"
+      ],
+      [
+        "Change detection on published artifacts.",
+        "Julkaistujen tiedostojen muutosten tunnistus."
+      ],
+      [
+        "scripts/portfolio-evidence.json"
+      ],
+      [
+        "New evidence requires a separate publication review.",
+        "Uusi näyttö vaatii erillisen julkaisukatselmoinnin."
+      ]
+    ],
+    "dataset": [
+      [
+        "Deterministic dataset",
+        "Deterministinen aineisto"
+      ],
+      [
+        "Export the historical replay and a separate V2 supplement.",
+        "Vie historiallinen toisto ja erillinen V2-lisäaineisto."
+      ],
+      [
+        "Verified reports and benchmark fixtures",
+        "Varmennetut raportit ja vertailutapaukset"
+      ],
+      [
+        "Static JSON datasets",
+        "Staattiset JSON-aineistot"
+      ],
+      [
+        "Python serialization",
+        "Python-serialisointi"
+      ],
+      [
+        "Run both dataset builders in check mode.",
+        "Aja molemmat aineistogeneraattorit tarkistustilassa."
+      ],
+      [
+        "scripts/build_portfolio_data.py",
+        "scripts/build_v2_data.py"
+      ],
+      [
+        "Benchmark model runs still require separate evidence.",
+        "Vertailutestin malliajot vaativat erillistä näyttöä."
+      ]
+    ],
+    "ci": [
+      [
+        "GitHub Actions",
+        "GitHub Actions"
+      ],
+      [
+        "Gate packaging on tests and reproducibility.",
+        "Aseta testit ja toistettavuus pakkaamisen ehdoiksi."
+      ],
+      [
+        "Repository snapshot",
+        "Repositorion versio"
+      ],
+      [
+        "Validation results and Pages artifact",
+        "Tarkistustulokset ja Pages-julkaisuartifakti"
+      ],
+      [
+        "GitHub Actions and Playwright",
+        "GitHub Actions ja Playwright"
+      ],
+      [
+        "Run the same validation commands locally.",
+        "Aja samat validointikomennot paikallisesti."
+      ],
+      [
+        ".github/workflows/validation.yml"
+      ],
+      [
+        "The hosted V2 workflow run awaits publication.",
+        "V2-työnkulun GitHub-ajo odottaa julkaisua."
+      ]
+    ],
+    "pages": [
+      [
+        "GitHub Pages",
+        "GitHub Pages"
+      ],
+      [
+        "Serve checked static documentation and evidence.",
+        "Tarjoa tarkistetut staattiset dokumentit ja näyttö."
+      ],
+      [
+        "Validated static artifact",
+        "Validoitu staattinen julkaisuartifakti"
+      ],
+      [
+        "Static portfolio",
+        "Staattinen portfolio"
+      ],
+      [
+        "GitHub Pages project subpath",
+        "GitHub Pagesin projektipolku"
+      ],
+      [
+        "Browser tests run against the project subpath locally.",
+        "Selaintestit käyttävät projektipolkua paikallisesti."
+      ],
+      [
+        ".github/workflows/validation.yml"
+      ],
+      [
+        "The V2 deployment has not been run.",
+        "V2-julkaisua ei ole käynnistetty."
+      ]
+    ],
     "question": [
       [
         "Service question",
@@ -970,6 +1712,13 @@
         "Auditointiskeema"
       ],
       "assurance/audit-schema.json"
+    ],
+    [
+      [
+        "Versioned audit decision policy",
+        "Versioitu auditointipäätösten käytäntö"
+      ],
+      "assurance/policies/audit-policy-v2.json"
     ],
     [
       [

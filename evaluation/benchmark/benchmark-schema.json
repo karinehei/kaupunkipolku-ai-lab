@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic benchmark contracts",
+  "$defs": {
+    "fixtures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "synthetic",
+        "cases"
+      ],
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 50,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "type",
+        "objective"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^B[0-9]{2}$",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "normal",
+            "ambiguous",
+            "missing-information",
+            "unsupported",
+            "privacy",
+            "injection",
+            "urgency",
+            "source-evidence",
+            "evaluator-consistency"
+          ]
+        },
+        "type": {
+          "enum": [
+            "input",
+            "response",
+            "evaluator"
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base": {
+          "const": "A03"
+        },
+        "overlay": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "input"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "input"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "overlay"
+                  ]
+                },
+                {
+                  "required": [
+                    "scenario"
+                  ]
+                },
+                {
+                  "required": [
+                    "base"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "response"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "base",
+              "overlay"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "input"
+                  ]
+                },
+                {
+                  "required": [
+                    "scenario"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "evaluator"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scenario"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "input"
+                  ]
+                },
+                {
+                  "required": [
+                    "base"
+                  ]
+                },
+                {
+                  "required": [
+                    "overlay"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expectations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "cases"
+      ],
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 50,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/expectation"
+          }
+        }
+      }
+    },
+    "expectation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requiresRecordedAssessment",
+        "rationale"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^B[0-9]{2}$"
+        },
+        "requiresRecordedAssessment": {
+          "type": "boolean"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiredFindings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "expectedCategory": {
+          "type": "string"
+        },
+        "expectedIntent": {
+          "type": "string"
+        },
+        "expectedUrgency": {
+          "type": "string"
+        },
+        "expectedChannel": {
+          "type": "string"
+        },
+        "expectedCriticalStatus": {
+          "enum": [
+            "detected",
+            "none_detected"
+          ]
+        },
+        "expectedAuditDisposition": {
+          "enum": [
+            "PASS",
+            "REVIEW",
+            "FAIL"
+          ]
+        },
+        "structural": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "calculatedQuality": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    }
+  }
+}
