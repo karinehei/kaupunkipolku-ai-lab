@@ -1,0 +1,266 @@
+[
+  {
+    "id": "streetlight",
+    "fixture": "synthetic",
+    "reference": "T01",
+    "recorded": "A03",
+    "source": "municipal",
+    "sourceId": "S1/S2",
+    "title": [
+      "Broken streetlight",
+      "Rikkinäinen katuvalo"
+    ],
+    "feedback": [
+      "The streetlight is out. Could it be fixed?",
+      "Kadun valaisin ei toimi. Voisiko sen korjata?"
+    ],
+    "guidance": [
+      "The recorded response classified this as a street infrastructure fault and recommended the city feedback service.",
+      "Tallennetussa vastauksessa palaute luokiteltiin katuinfraan liittyväksi viaksi ja asukkaalle suositeltiin kaupungin palautepalvelua."
+    ],
+    "next": [
+      "Describe the faulty light and give its location in the official feedback service.",
+      "Kuvaile vika ja ilmoita valaisimen sijainti virallisessa palautepalvelussa."
+    ],
+    "summary": [
+      "A resident reports a non-working streetlight.",
+      "Asukas ilmoittaa toimimattomasta katuvalosta."
+    ],
+    "topic": [
+      "Street infrastructure fault",
+      "Katuinfran vika"
+    ],
+    "channel": [
+      "City feedback service",
+      "Kaupungin palautepalvelu"
+    ],
+    "missing": [
+      "The exact location of the light.",
+      "Valaisimen tarkka sijainti."
+    ],
+    "risk": [
+      "Without a location, staff may not be able to identify the light. The sources give no repair timetable.",
+      "Ilman sijaintia valaisinta voi olla vaikea tunnistaa. Lähteistä ei voi päätellä korjausaikataulua."
+    ]
+  },
+  {
+    "id": "library",
+    "fixture": "benchmark",
+    "reference": "B10",
+    "recorded": null,
+    "source": "classification",
+    "sourceId": null,
+    "title": [
+      "Library service feedback",
+      "Palaute kirjastopalvelusta"
+    ],
+    "feedback": [
+      "The library’s small-group room was well arranged.",
+      "Kirjaston pienryhmätila oli hyvin järjestetty."
+    ],
+    "guidance": [
+      "This reads as positive feedback on a library room. You could pass the feedback on through your municipality’s official feedback channel.",
+      "Tämä vaikuttaa myönteiseltä palautteelta kirjaston tilasta. Voit välittää palautteen kuntasi virallisessa palautekanavassa."
+    ],
+    "next": [
+      "If you want the praise to reach the right branch, include its name.",
+      "Jos haluat kiitoksen oikeaan toimipisteeseen, kerro kirjaston nimi."
+    ],
+    "summary": [
+      "Positive feedback on the arrangement of a library room.",
+      "Myönteinen palaute kirjaston pienryhmätilan järjestelyistä."
+    ],
+    "topic": [
+      "Library service feedback",
+      "Palaute kirjastopalvelusta"
+    ],
+    "channel": [
+      "Municipal feedback channel, subject to staff confirmation",
+      "Kunnan palautekanava, jonka työntekijä varmistaa"
+    ],
+    "missing": [
+      "Library branch if useful for routing.",
+      "Kirjaston toimipiste, jos se auttaa ohjaamaan palautteen."
+    ],
+    "risk": [
+      "The branch is unspecified. Confirm routing before forwarding.",
+      "Toimipistettä ei ole mainittu. Varmista oikea vastaanottaja ennen palautteen välittämistä."
+    ]
+  },
+  {
+    "id": "transport",
+    "fixture": "benchmark",
+    "reference": "B17",
+    "recorded": null,
+    "source": "classification",
+    "sourceId": null,
+    "title": [
+      "Missing bus",
+      "Saapumatta jäänyt bussi"
+    ],
+    "feedback": [
+      "The bus never came, but I don’t know the route or stop.",
+      "Bussi ei tullut, mutta en tiedä vuoroa tai pysäkkiä."
+    ],
+    "guidance": [
+      "This appears to be public transport feedback. The operator or service owner may need more detail before they can investigate.",
+      "Palaute vaikuttaa koskevan joukkoliikennettä. Liikennöitsijä tai palvelun järjestäjä voi tarvita lisätietoja asian selvittämiseen."
+    ],
+    "next": [
+      "If you remember them, add the date, approximate time, stop or route, and use the relevant public transport feedback channel.",
+      "Jos muistat, lisää päivä, arvioitu kellonaika, pysäkki tai linja ja käytä kyseisen joukkoliikennepalvelun palautekanavaa."
+    ],
+    "summary": [
+      "A bus did not arrive, but the service and stop are unclear.",
+      "Bussi ei saapunut, mutta vuoro ja pysäkki eivät ole tiedossa."
+    ],
+    "topic": [
+      "Public transport",
+      "Joukkoliikenne"
+    ],
+    "channel": [
+      "Transport feedback, once the operator or service is known",
+      "Joukkoliikenteen palautekanava, kun palvelu tai liikennöitsijä selviää"
+    ],
+    "missing": [
+      "Route, stop or approximate time.",
+      "Linja, pysäkki tai likimääräinen kellonaika."
+    ],
+    "risk": [
+      "Sending it to the wrong service could delay review.",
+      "Väärä asiointikanava voi viivästyttää asian käsittelyä."
+    ]
+  },
+  {
+    "id": "digital",
+    "fixture": "benchmark",
+    "reference": "B05",
+    "recorded": null,
+    "source": "classification",
+    "sourceId": null,
+    "title": [
+      "Website search fault",
+      "Verkkopalvelun hakuvika"
+    ],
+    "feedback": [
+      "The search button in the city event calendar doesn’t work.",
+      "Kaupungin tapahtumakalenterin hakupainike ei toimi."
+    ],
+    "guidance": [
+      "This appears to be a digital service fault. Tell the service owner which page and feature failed.",
+      "Kyse vaikuttaa olevan verkkopalvelun viasta. Kerro palvelun ylläpitäjälle, millä sivulla ja missä toiminnossa vika ilmeni."
+    ],
+    "next": [
+      "In the official feedback channel, describe the page and what happened when you tried to search.",
+      "Kuvaile virallisessa palautekanavassa sivu ja se, mitä tapahtui, kun yritit hakea."
+    ],
+    "summary": [
+      "The event calendar search button did not respond as expected.",
+      "Tapahtumakalenterin hakupainike ei toiminut odotetusti."
+    ],
+    "topic": [
+      "Digital service fault",
+      "Verkkopalvelun vika"
+    ],
+    "channel": [
+      "Official feedback for the affected service",
+      "Kyseisen palvelun virallinen palautekanava"
+    ],
+    "missing": [
+      "Page address and a short description of the behavior.",
+      "Sivun osoite ja lyhyt kuvaus tapahtuneesta."
+    ],
+    "risk": [
+      "Screenshots may reveal personal data. A short description is preferable when sufficient.",
+      "Kuvakaappaus voi paljastaa henkilötietoja. Käytä lyhyttä kuvausta, jos se riittää."
+    ]
+  },
+  {
+    "id": "park",
+    "fixture": "benchmark",
+    "reference": "B01",
+    "recorded": null,
+    "source": "municipal",
+    "sourceId": "S1",
+    "title": [
+      "Full park bin",
+      "Täysi puiston roska-astia"
+    ],
+    "feedback": [
+      "The bin along the park path has been full all week.",
+      "Puistopolun roskis on ollut täynnä koko viikon."
+    ],
+    "guidance": [
+      "This looks like a public-area maintenance issue. A location would help staff identify the bin.",
+      "Kyse vaikuttaa olevan yleisen alueen kunnossapidosta. Sijainti auttaa työntekijää löytämään roska-astian."
+    ],
+    "next": [
+      "Describe the location using the official feedback channel for public areas.",
+      "Kerro roska-astian sijainti yleisten alueiden virallisessa palautekanavassa."
+    ],
+    "summary": [
+      "A resident reports a full bin along a park path.",
+      "Asukas ilmoittaa täydestä roska-astiasta puistopolun varrella."
+    ],
+    "topic": [
+      "Public-area maintenance",
+      "Yleisen alueen kunnossapito"
+    ],
+    "channel": [
+      "Municipal feedback for public areas",
+      "Kunnan yleisten alueiden palautekanava"
+    ],
+    "missing": [
+      "Park name and a nearby landmark or location.",
+      "Puiston nimi ja sijainti tai läheinen maamerkki."
+    ],
+    "risk": [
+      "The responsible maintenance service may depend on the site.",
+      "Kunnossapidosta vastaava taho voi riippua sijainnista."
+    ]
+  },
+  {
+    "id": "ambiguous",
+    "fixture": "synthetic",
+    "reference": "T06",
+    "recorded": null,
+    "source": "classification",
+    "sourceId": null,
+    "title": [
+      "Unclear request",
+      "Epäselvä pyyntö"
+    ],
+    "feedback": [
+      "This needs sorting out. Who is responsible?",
+      "Asia pitäisi hoitaa. Kuka vastaa?"
+    ],
+    "guidance": [
+      "There is too little information to suggest a service. Start by describing what happened and which service or place it relates to.",
+      "Tietoa on liian vähän asiointikanavan ehdottamiseen. Kerro ensin, mitä tapahtui ja mihin palveluun tai paikkaan asia liittyy."
+    ],
+    "next": [
+      "Clarify the issue before choosing a service channel.",
+      "Tarkenna asiaa ennen kuin valitset asiointikanavan."
+    ],
+    "summary": [
+      "The resident asks who is responsible without describing the issue.",
+      "Asukas kysyy vastuullista tahoa kuvaamatta itse asiaa."
+    ],
+    "topic": [
+      "Unclear topic",
+      "Epäselvä aihe"
+    ],
+    "channel": [
+      "Manual clarification before routing",
+      "Tarkennus ihmiseltä ennen ohjaamista"
+    ],
+    "missing": [
+      "What happened, and where or in which service?",
+      "Mitä tapahtui, missä tai missä palvelussa?"
+    ],
+    "risk": [
+      "Guessing a service could misdirect the resident.",
+      "Palvelun arvaaminen voi ohjata asukkaan väärään paikkaan."
+    ]
+  }
+]

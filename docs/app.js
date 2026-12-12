@@ -1,4 +1,8 @@
 import {renderV2} from './v2.js';
+import {renderOverview, syncJourney} from './overview.js';
+
+window.addEventListener('hashchange', syncJourney);
+syncJourney();
 
 const select = (query) => document.querySelector(query);
 
@@ -19,11 +23,12 @@ async function read(path) {
   return response.json();
 }
 
-const [translations, metadata, evidence, supplement] = await Promise.allSettled([
+const [translations, metadata, evidence, supplement, scenarios] = await Promise.allSettled([
   read('./data/translations.json'),
   read('./data/project-metadata.json'),
   read('./data/audit-results.json'),
   read('./data/v2.json'),
+  read('./data/scenarios.json'),
 ]);
 
 const dictionary = translations.value?.labels ? translations.value : null;
@@ -405,6 +410,7 @@ function renderLanguage() {
   renderModules();
   renderSupportingContent();
   renderV2(v2, {t, node, put, fields, tag, percent, list, sourceLink});
+  renderOverview({scenarios: scenarios.value, cases, benchmark: v2?.benchmark, t, translated, percent, node, sourceLink, fields});
   if (!cases.length) {
     select('#load-status').textContent = t('loadError');
     select('#load-status').hidden = false;
@@ -435,6 +441,7 @@ function activateCase(id) {
   url.searchParams.set('case', id);
   url.hash = 'lab';
   history.replaceState(history.state, '', url);
+  syncJourney();
 }
 
 const menu = select('#menu');

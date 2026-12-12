@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KaupunkiPolku citizen demo scenarios",
+  "type": "array",
+  "minItems": 6,
+  "maxItems": 6,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "fixture",
+      "reference",
+      "recorded",
+      "source",
+      "sourceId",
+      "title",
+      "feedback",
+      "guidance",
+      "next",
+      "summary",
+      "topic",
+      "channel",
+      "missing",
+      "risk"
+    ],
+    "properties": {
+      "id": {
+        "enum": [
+          "streetlight",
+          "library",
+          "transport",
+          "digital",
+          "park",
+          "ambiguous"
+        ]
+      },
+      "fixture": {
+        "enum": [
+          "synthetic",
+          "benchmark"
+        ]
+      },
+      "reference": {
+        "type": "string",
+        "pattern": "^[TB][0-9]{2}$"
+      },
+      "recorded": {
+        "enum": [
+          "A03",
+          null
+        ]
+      },
+      "source": {
+        "enum": [
+          "municipal",
+          "classification"
+        ]
+      },
+      "sourceId": {
+        "enum": [
+          "S1",
+          "S1/S2",
+          null
+        ]
+      },
+      "title": {
+        "$ref": "#/$defs/translation"
+      },
+      "feedback": {
+        "$ref": "#/$defs/translation"
+      },
+      "guidance": {
+        "$ref": "#/$defs/translation"
+      },
+      "next": {
+        "$ref": "#/$defs/translation"
+      },
+      "summary": {
+        "$ref": "#/$defs/translation"
+      },
+      "topic": {
+        "$ref": "#/$defs/translation"
+      },
+      "channel": {
+        "$ref": "#/$defs/translation"
+      },
+      "missing": {
+        "$ref": "#/$defs/translation"
+      },
+      "risk": {
+        "$ref": "#/$defs/translation"
+      }
+    }
+  },
+  "$defs": {
+    "translation": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

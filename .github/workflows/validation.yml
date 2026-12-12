@@ -50,6 +50,7 @@ jobs:
       - name: Check JavaScript module syntax
         run: |
           node --check docs/app.js
+          node --check docs/overview.js
           node --check docs/v2.js
           node --check docs/policy.js
       - name: Install browser test dependencies
