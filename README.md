@@ -208,7 +208,10 @@ raaka-arvion perustelut. A03–A05:llä kullakin on yksi vastaava tarkistettu ra
 Aikaleima toimii hakemistotunnisteena. Se ei yksin ratkaise valintaa.
 
 Rakennetulokset tarkistetaan, vastetiedostojen SHA-256-tiivisteet varmennetaan alkuperäisistä
-tavuista ja kriteeripisteiden summa lasketaan uudelleen. A02:n raakaprosentti 85,7 tarkentuu
+tavuista ja kriteeripisteiden summa lasketaan uudelleen. Toistoaineistoon viedään
+sama vastesisältö, josta tiiviste ja rakennetulos lasketaan. Lähdeosoitteet verrataan
+täsmälleen lähderekisteriin, joten valinnaiset Pythonin URI-tarkistimet eivät muuta
+auditointihavaintoja. A02:n raakaprosentti 85,7 tarkentuu
 arvoon 85,71 ja A05:n 50 arvoon 57,14. Kaikki raportit edellyttävät yhä ihmisen tarkistusta.
 Selain näyttää alkuperäisen JSON-sisällön uudelleen muotoiltuna. Vastetiiviste viittaa
 repositoriossa olevaan alkuperäiseen tiedostoon. Julkaisuaineisto sisältää vain
@@ -235,15 +238,20 @@ Työnkulku ei tallenna näitä muutoksia Git-historiaan.
 
 ### GitHub Pages ja julkaisu
 
-Tässä työtilassa ei ole Git-metatietoja, joten GitHub-osoite ja julkaisuosoite ovat
-toistaiseksi avoimia. Kun alkuperäinen Git-työskentelykopio on käytettävissä, tarkista
-`origin` ja aja `python scripts/build_portfolio_data.py --configure-github`. Komento
-kirjoittaa [julkiset linkit](docs/data/project-metadata.json) ja tulostaa oletusarvoisen
-Pages-osoitteen todellisen GitHub-etäosoitteen perusteella.
+Portfolion [julkiset linkit](docs/data/project-metadata.json) perustuvat Gitin
+`origin`-etäosoitteeseen. Jos etäosoite vaihtuu, päivitä ne komennolla
+`python scripts/build_portfolio_data.py --configure-github`. Komento tulostaa
+myös oletusarvoisen Pages-osoitteen. Julkaisun tila tarkistetaan GitHubin
+Pages-asetuksista.
 
 Tarkista Git-historia ja tiedostot ennen julkaisua. Julkaise vasta hyväksynnän jälkeen
 valitsemalla **Settings → Pages → Deploy from a branch → main → /docs → Save**.
-`.nojekyll` ohittaa Jekyllin. Tämän työtilan perusteella ei ole tehty julkaisua.
+`.nojekyll` ohittaa Jekyllin. Haarapohjainen Pages-julkaisu ja validointityönkulku
+ajetaan erikseen. Tarkista validointi ennen muutosten yhdistämistä `main`-haaraan.
 [GitHub Pagesin julkaisuohje](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 Katso myös [portfolion toteutusraportti](PORTFOLIO-IMPLEMENTATION.md).
+
+## Lisenssi
+
+Copyright © 2026 Karine Heinonen. [Apache License 2.0](LICENSE).

@@ -428,6 +428,10 @@
       "Cases shown",
       "Näytetyt tapaukset"
     ],
+    "criterion": [
+      "Criterion",
+      "Kriteeri"
+    ],
     "criterionMatrix": [
       "Evaluation criterion matrix · scores out of 2",
       "Arviointikriteerit · enintään 2 pistettä"

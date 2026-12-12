@@ -2,8 +2,8 @@
 from pathlib import Path
 import json
 import sys
-import re
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator
+from assurance.validate_audit import load_source_registry
 
 ROOT = Path(__file__).resolve().parent
 
@@ -12,19 +12,7 @@ schema = json.loads(
     .read_text(encoding="utf-8")
 )
 
-policy = (
-    ROOT / "knowledge/municipal-feedback-policy.md"
-).read_text(encoding="utf-8")
-
-source_registry = dict(
-    re.findall(
-        r"(?m)^- (S[123]) — .*?: (https?://\S+)$",
-        policy
-    )
-)
-
-if set(source_registry) != {"S1", "S2", "S3"}:
-    raise ValueError("Invalid source registry")
+source_registry = load_source_registry(ROOT / "knowledge/municipal-feedback-policy.md")
 
 Draft202012Validator.check_schema(schema)
 
@@ -37,10 +25,7 @@ response = json.loads(
     response_path.read_text(encoding="utf-8")
 )
 
-validator = Draft202012Validator(
-    schema,
-    format_checker=FormatChecker()
-)
+validator = Draft202012Validator(schema)
 
 errors = sorted(
     validator.iter_errors(response),

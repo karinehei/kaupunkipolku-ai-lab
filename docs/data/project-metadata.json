@@ -1,1 +1,5 @@
-{"repository": null, "pages": null, "branch": "main"}
+{
+  "repository": "https://github.com/karinehei/kaupunkipolku-ai-lab",
+  "pages": "https://karinehei.github.io/kaupunkipolku-ai-lab/",
+  "branch": "main"
+}

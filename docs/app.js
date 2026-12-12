@@ -23,11 +23,14 @@ const [translations, metadata, evidence] = await Promise.allSettled([
   read('./data/audit-results.json'),
 ]);
 
-const dictionary = translations.status === 'fulfilled' ? translations.value : null;
-const project = metadata.status === 'fulfilled' ? metadata.value : {};
+const dictionary = translations.value?.labels ? translations.value : null;
+const project = metadata.value ?? {};
 const repository = /^https:\/\/github\.com\/[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(project.repository)
   ? project.repository : null;
-const cases = evidence.status === 'fulfilled' ? evidence.value.cases : [];
+const replay = evidence.value?.cases;
+const cases = Array.isArray(replay) && replay.every((item) =>
+  item?.id && dictionary?.cases?.[item.id] && item.response?.summary && item.review && item.source,
+) ? replay : [];
 const criteria = ['classification', 'channel', 'groundedness', 'uncertainty', 'privacy', 'safety', 'structure'];
 const layers = ['guard', 'semantic', 'integrity', 'human'];
 const filters = {
@@ -232,7 +235,7 @@ function renderIntegrity() {
     ['evaluator', percent(item.rawQuality)], ['recalculated', percent(item.quality)],
     ['total', item.points + '/' + item.maxPoints],
   ];
-  const sum = criteria.map((key) => item.scores[key]).join(' + ');
+  const sum = criteria.map((key) => item.scores[key]).filter((score) => score !== null).join(' + ');
   const open = select('#integrity details')?.open;
   const calculation = node('details', [
     node('summary', t('showCalculation')),
@@ -274,7 +277,7 @@ function renderDashboard() {
   put('#matrix', node('table', [
     node('caption', t('criterionMatrix')),
     node('thead', node('tr', [
-      node('th', t('semantic'), {scope: 'col'}),
+      node('th', t('criterion'), {scope: 'col'}),
       ...filtered.map((item) => node('th', item.id, {scope: 'col'})),
     ])),
     node('tbody', rows),
@@ -358,7 +361,14 @@ function setMenu(open) {
 }
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 navigation.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
+  const link = event.target.closest('a');
+  if (!link || !menu.offsetWidth) return;
+  setMenu(false);
+  if (link.hash) {
+    const section = document.getElementById(link.hash.slice(1));
+    section?.setAttribute('tabindex', '-1');
+    section?.focus({preventScroll: true});
+  }
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.offsetWidth && navigation.dataset.open === 'true') {

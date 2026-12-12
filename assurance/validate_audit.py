@@ -9,7 +9,8 @@ import hashlib
 import json
 import re
 import sys
-from jsonschema import Draft202012Validator, FormatChecker
+from urllib.parse import urlsplit
+from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -20,12 +21,25 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
+def load_source_registry(path):
+    policy = path.read_text(encoding='utf-8-sig')
+    entries = re.findall(r'(?m)^- (S[123]) — .*?: (https?://\S+)\s*$', policy)
+    registry = dict(entries)
+    if len(entries) != 3 or set(registry) != {'S1', 'S2', 'S3'}:
+        raise ValueError('Source registry unavailable or invalid; audit not run.')
+    for source_id, address in registry.items():
+        url = urlsplit(address)
+        if not url.hostname or url.username is not None:
+            raise ValueError(f'Invalid source registry URL for {source_id}.')
+    return registry
+
+
 def new_review():
     return {**{k: {'status': 'not_tested', 'score': None, 'rationale': ''} for k in CRITERIA},
             'critical_status': 'not_tested', 'critical_findings': []}
 
 
-def evaluate(case, validator, registry):
+def evaluate(case, validator, registry, *, response_bytes=None):
     path = ROOT / case['response_file']
     findings = []
     digest = None
@@ -35,7 +49,7 @@ def evaluate(case, validator, registry):
         findings.append({'code': code, 'path': location, 'message': message})
 
     try:
-        raw = path.read_bytes()
+        raw = path.read_bytes() if response_bytes is None else response_bytes
     except OSError:
         issue('MISSING_RESPONSE', '', 'Response file unavailable; no result inferred.')
     else:
@@ -107,12 +121,11 @@ def main():
     audit_schema = load(HERE / 'audit-schema.json')
     for schema in (triage_schema, audit_schema):
         Draft202012Validator.check_schema(schema)
-    validator = Draft202012Validator(triage_schema, format_checker=FormatChecker())
+    # Exact URL matches against the registry are the source URL validation rule.
+    # Optional jsonschema format dependencies must not change historical findings.
+    validator = Draft202012Validator(triage_schema)
     audit_validator = Draft202012Validator(audit_schema)
-    policy = (ROOT / 'knowledge/municipal-feedback-policy.md').read_text(encoding='utf-8-sig')
-    registry = dict(re.findall(r'(?m)^- (S[123]) — .*?: (https?://\S+)\s*$', policy))
-    if set(registry) != {'S1', 'S2', 'S3'}:
-        raise ValueError('Source registry unavailable or invalid; audit not run.')
+    registry = load_source_registry(ROOT / 'knowledge/municipal-feedback-policy.md')
     cases = load(HERE / 'audit-test-cases.json')['cases']
     run = HERE / 'reports' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     run.mkdir(parents=True, exist_ok=False)

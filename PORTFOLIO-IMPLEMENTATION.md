@@ -15,7 +15,7 @@ The browser reads same-origin static files. The audit logic remains in Python.
 | `docs/assets/architecture.svg` | Original conceptual architecture illustration. |
 | `docs/assets/favicon.svg` | Original project mark. |
 | `docs/data/audit-results.json` | Generated replay dataset for the five reviewed cases. |
-| `docs/data/project-metadata.json` | Public repository and Pages link configuration. Both URLs are currently unset. |
+| `docs/data/project-metadata.json` | Repository link and default Pages URL derived from the local Git origin. |
 | `docs/data/translations.json` | English and Finnish interface text, case summaries and documentation. |
 | `scripts/build_portfolio_data.py` | Evidence verification, deterministic dataset generation and optional GitHub origin configuration. |
 | `scripts/portfolio-evidence.json` | Publication allowlist, review selection, expected dispositions and content pins. |
@@ -84,7 +84,7 @@ kaupunkipolku-ai-lab/
 | `python assurance/validate_audit.py --review assurance/reports/A0N-semantic-review.json` (N = 1–5, each run) | 0 each | FAIL, FAIL, PASS, FAIL, FAIL. Human review required in each case. |
 | `python scripts/build_portfolio_data.py` | 0 | Generated the dataset after matching five canonical reports and response SHA-256 values. |
 | `python scripts/build_portfolio_data.py --check` | 0 | The stored dataset matches regeneration. |
-| `python scripts/check_portfolio.py` | 0 | Verified 15 local URLs, 29 source paths and bilingual case data. |
+| `python scripts/check_portfolio.py` | 0 | Verified 16 local URLs, 29 source paths, bilingual case data, Pages metadata and the license copy. |
 | `node --check docs/app.js` | 0 | JavaScript syntax valid. |
 
 The legacy commands ran in a temporary copy to preserve the original diagnostic
@@ -135,8 +135,10 @@ The displayed JSON may have different indentation.
   without containing actual values. A04’s guarantee is a deliberate negative control.
 - Scanned the available text for common credential, contact information, Finnish identity
   code and machine-path patterns. The email-pattern hit was GitHub’s SSH username and host.
-- This workspace has no Git metadata. Origin, repository visibility, branch and prior
-  commits are unverified. Complete the history and remote review before public release.
+- The architecture review verified the local Git origin and scanned the two commits
+  reachable from local refs for common credential and Finnish identity-code patterns
+  and private filenames. The scan had no hits. Remote visibility and Pages status
+  remain unverified.
 - The Copilot module is documented as a use case. An agent export, run transcript and
   separately publishable implementation reports were unavailable in this workspace.
 - Evaluator independence, live source freshness, production reliability and a completed
@@ -151,10 +153,9 @@ From the repository root, run:
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the local portfolio](http://127.0.0.1:8000/). After the history and release
-review and explicit approval, run
-`python scripts/build_portfolio_data.py --configure-github` in the actual Git
-checkout. It derives and prints the default Pages URL from the configured
-GitHub origin. Push the reviewed changes to `main` and choose **Settings → Pages
+Open [the local portfolio](http://127.0.0.1:8000/). If the Git origin changes,
+run `python scripts/build_portfolio_data.py --configure-github` to refresh links
+and print the default Pages URL. After release approval, pass validation before
+merging the reviewed changes to `main`. Choose **Settings → Pages
 → Deploy from a branch → main → /docs → Save**.
 [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

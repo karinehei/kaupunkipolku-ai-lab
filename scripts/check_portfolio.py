@@ -52,7 +52,7 @@ def main():
     keys = page.labels | set(re.findall(r"\b(?:t|heading)\('(\w+)'\)", script))
     if keys - dictionary["labels"].keys():
         raise ValueError(f"Unknown translation keys: {sorted(keys - dictionary['labels'].keys())}")
-    if any(len(pair) != 2 or not all(isinstance(value, str) for value in pair)
+    if any(not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(value, str) for value in pair)
            for pair in dictionary["labels"].values()):
         raise ValueError("Translation labels must contain English and Finnish")
     if set(dictionary["cases"]) != {case["id"] for case in data["cases"]}:
@@ -66,11 +66,20 @@ def main():
         path = (ROOT / name).resolve()
         if not path.is_relative_to(ROOT) or not path.is_file():
             raise ValueError(f"Missing source file: {name}")
-    if metadata["repository"] is not None and not re.fullmatch(
-            r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", metadata["repository"]):
-        raise ValueError("Invalid public GitHub repository URL")
+    expected_pages = None
+    if metadata["repository"] is not None:
+        match = re.fullmatch(r"https://github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)", metadata["repository"])
+        if match is None or match[2] in (".", ".."):
+            raise ValueError("Invalid public GitHub repository URL")
+        owner, repository = match.groups()
+        suffix = "" if repository.lower() == f"{owner.lower()}.github.io" else f"{repository}/"
+        expected_pages = f"https://{owner.lower()}.github.io/{suffix}"
+    if metadata["branch"] != "main" or metadata["pages"] != expected_pages:
+        raise ValueError("Pages metadata must match the repository URL and main branch")
     if not (DOCS / ".nojekyll").is_file():
         raise ValueError("Missing .nojekyll")
+    if (DOCS / "LICENSE.txt").read_text(encoding="utf-8") != (ROOT / "LICENSE").read_text(encoding="utf-8"):
+        raise ValueError("The published license differs from the repository license")
     print(f"Checked {len(page.references)} local URLs, {len(paths)} source paths and bilingual case data.")
 
 
