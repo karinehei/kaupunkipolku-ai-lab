@@ -115,6 +115,17 @@ def finalize(report, version='v1'):
     expected_score = {'PASS': 2, 'FAIL': 0, 'NOT_TESTED': None}[report['structural_status']]
     if report['structure_score'] != expected_score:
         raise ValueError('Structural status and score disagree.')
+    if version == 'v2':
+        review = report['review']
+        for criterion in CRITERIA:
+            assessment = review[criterion]
+            if assessment['status'] != 'not_tested' and not any(
+                character.isalnum() for character in assessment['rationale']
+            ):
+                raise ValueError(f'V2 requires a non-blank rationale for {criterion}.')
+        if any(not any(character.isalnum() for character in finding)
+               for finding in review['critical_findings']):
+            raise ValueError('V2 requires non-blank critical finding text.')
     result = decide(policy_input(report), version)
     report['quality_percent'] = result['quality']
     report['disposition'] = result['disposition']

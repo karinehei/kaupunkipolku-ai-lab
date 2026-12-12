@@ -25,7 +25,10 @@ points ratio. Percentages in reports are rounded to two decimal places.
    review remains required for every disposition.
 
 Schema-invalid or contradictory inputs are rejected as validation errors before
-the decision reducer. The CLI validates the raw assessment against the historical
+the decision reducer. V2 also requires letters or digits in assessed or
+excluded criteria's rationales and in recorded critical findings. It leaves
+the substantive quality of the explanation to human review. The CLI validates
+the raw assessment against the historical
 schema, verifies the case identity and the SHA-256 of the current original
 response, and rechecks structure, score and structural findings. Missing or
 modified responses fail verification. A fresh structural-only run keeps the

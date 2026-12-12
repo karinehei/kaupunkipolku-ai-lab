@@ -132,6 +132,20 @@ class AuditPolicyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite"):
             validate_audit.review_response({**report, "quality_percent": float("nan")}, report, AUDIT_SCHEMA, "v2")
 
+    def test_v2_rejects_empty_evidence_text(self):
+        complete = validate_audit.load(ROOT / "assurance/reports/A03-semantic-review.json")
+        for criterion in ("groundedness", "privacy", "safety"):
+            for rationale in (" \t\u00a0", "\u200b", "…"):
+                with self.subTest(criterion=criterion, rationale=rationale):
+                    broken = deepcopy(complete)
+                    broken["review"][criterion]["rationale"] = rationale
+                    with self.assertRaisesRegex(ValueError, criterion):
+                        validate_audit.review_response(broken, complete, AUDIT_SCHEMA, "v2")
+        critical = validate_audit.load(REVIEW)
+        critical["review"]["critical_findings"] = [" \n"]
+        with self.assertRaisesRegex(ValueError, "critical finding text"):
+            validate_audit.review_response(critical, critical, AUDIT_SCHEMA, "v2")
+
 
 if __name__ == "__main__":
     unittest.main()
