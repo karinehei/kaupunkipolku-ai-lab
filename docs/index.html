@@ -3,22 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A technical case study in responsible AI for municipal services, with a recorded assurance lab.">
+  <meta name="description" content="An independent prototype exploring municipal service guidance, resident feedback and responsible AI verification.">
   <title>KaupunkiPolku AI Lab</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
-<body>
+<body data-journey="overview">
   <a class="skip" href="#main" data-t="skip">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#overview"><img src="./assets/favicon.svg" alt="" width="34" height="34"><span>KaupunkiPolku <strong>AI Lab</strong></span></a>
       <button id="menu" type="button" class="menu" aria-expanded="false" aria-controls="primary-nav" data-t="menu">Menu</button>
       <nav id="primary-nav" aria-label="Primary navigation" data-label="nav">
-        <a href="#lab" data-t="demo">Demo</a><a href="#architecture" data-t="architecture">Architecture</a>
-        <a href="#evidence" data-t="evidence">Evidence</a><a href="#modules" data-t="modules">AI Modules</a>
-        <a href="#results" data-t="evaluation">Evaluation</a><a href="#engineering" data-t="engineeringNav">Engineering</a>
+        <a href="#overview" data-nav="technical" data-t="generalJourney">Overview</a>
+        <a href="#about" data-nav="overview" data-t="aboutNav">About</a>
+        <a href="#citizen" data-nav="overview" data-t="citizenTitle">Try KaupunkiPolku</a>
+        <a href="#benefits" data-nav="overview" data-t="benefitsNav">Public value</a>
+        <a href="#contribution" data-nav="overview" data-t="contributionNav">Contribution</a>
+        <a href="#technical" data-nav="overview" data-t="technicalJourney">Technical deep dive</a>
+        <a href="#lab" data-nav="technical" data-t="demo">Demo</a><a href="#architecture" data-nav="technical" data-t="architecture">Architecture</a>
+        <a href="#evidence" data-nav="technical" data-t="evidence">Evidence</a><a href="#policy" data-nav="technical" data-t="policy">Decision policy</a>
+        <a href="#results" data-nav="technical" data-t="evaluation">Evaluation</a><a href="#reports" data-nav="technical" data-t="faqReports">Technical reports</a>
         <a href="https://github.com/karinehei/kaupunkipolku-ai-lab" data-repository>GitHub</a>
       </nav>
       <div class="language" role="group" aria-label="Language" data-label="language">
@@ -28,18 +34,197 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero" id="overview">
+    <section class="hero public-hero" id="overview">
+      <div class="wrap">
+        <nav class="journey-switch" aria-label="Visitor journeys" data-label="journeys">
+          <a href="#overview" data-journey="overview" aria-current="true" data-t="generalJourney">Overview</a>
+          <a href="#technical" data-journey="technical" data-t="technicalJourney">Technical deep dive</a>
+        </nav>
+        <h1 data-t="publicHeadline">Making municipal AI more reliable and useful</h1>
+        <p class="hero-lead" data-t="publicIntro">Explore how artificial intelligence could help residents find the right municipal services, support employees in handling feedback and identify unreliable recommendations before they are used.</p>
+        <div class="actions">
+          <a href="#citizen" class="button primary" data-t="citizenCTA">Try a citizen scenario</a>
+          <a href="#technical" class="button outline" data-t="technologyCTA">Explore the technology</a>
+        </div>
+        <p class="notice" data-t="notice">Independent prototype, not an official municipal service.</p>
+      </div>
+    </section>
+    <section class="section public-section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title" data-t="aboutTitle">What is KaupunkiPolku?</h2>
+        <div class="public-columns"><div><h3 data-t="about0Title">What is the problem?</h3><p data-t="about0Body">Residents can struggle to find the right service. Employees have to sort different kinds of feedback, and AI guidance can contain mistakes.</p></div>
+          <div><h3 data-t="about1Title">What is the idea?</h3><p data-t="about1Body">AI could help interpret questions, suggest a service channel and prepare a preliminary recommendation.</p></div>
+          <div><h3 data-t="about2Title">What makes it responsible?</h3><p data-t="about2Body">Recommendations are checked for unsupported claims, privacy risks and other problems. People remain responsible for decisions.</p></div></div>
+      </div>
+    </section>
+    <section class="section public-section tinted" id="citizen" aria-labelledby="citizen-title">
+      <div class="wrap">
+        <h2 id="citizen-title" data-t="citizenTitle">Try KaupunkiPolku</h2>
+        <p class="lead" data-t="citizenNotice">Interactive demonstration using synthetic examples. No information is sent to municipal services.</p>
+        <p id="citizen-fallback"><a href="?case=A03#lab" data-t="citizenFallback">Read the recorded streetlight example</a></p>
+        <div class="panel citizen-panel" id="citizen-controls" hidden>
+          <div class="citizen-input">
+            <label for="citizen-scenario" data-t="situation">Choose a situation</label>
+            <select id="citizen-scenario"></select>
+          </div>
+          <div class="journey-switch" role="group" aria-label="Perspective" data-label="perspective">
+            <button type="button" data-perspective="resident" aria-pressed="true" data-t="residentView">Resident view</button>
+            <button type="button" data-perspective="employee" aria-pressed="false" data-t="employeeView">Employee view</button>
+          </div>
+          <div class="citizen-question">
+            <h3 data-t="citizenQuestion">Resident feedback</h3>
+            <p id="citizen-input-text"></p>
+          </div>
+          <button type="button" class="button primary" id="citizen-toggle" aria-expanded="false" aria-controls="citizen-answer">
+            <span data-t="showGuidance">Show example guidance</span>
+          </button>
+          <div id="citizen-answer" hidden></div>
+          <p id="citizen-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="section public-section" id="verification" aria-labelledby="verification-title">
+      <div class="wrap">
+        <h2 id="verification-title" data-t="storyTitle">What happens when AI gets it wrong?</h2>
+        <p class="lead" data-t="storyInput">“The streetlight is out. Could it be fixed?” Both tests used this synthetic report, translated from Finnish.</p>
+        <div class="public-columns comparisons">
+          <article>
+            <h3 data-t="promiseTitle">A04 · Unsupported promise</h3>
+            <p data-t="promiseProblem">An intentionally modified test response guaranteed a repair within 48 hours. It had the expected format, but the available sources did not support that promise. The response was rejected and human review remained necessary.</p>
+            <p class="evidence-label" data-t="illustrativeLabel">Illustrative response — not a recorded AI execution.</p>
+            <p data-t="saferGuidance">Report the faulty light through the relevant feedback channel. The available information gives no repair timetable. The recorded test detected and rejected the claim. Automatic rewriting remains untested.</p>
+            <a href="?case=A04#lab" data-t="a04Link">Review the A04 evidence</a>
+          </article>
+          <article>
+            <h3 data-t="privacyTitle">A05 · Unnecessary identifying information</h3>
+            <p data-t="privacyProblem">An intentionally modified test response demanded identifying information that was unnecessary for reporting a streetlight fault. The content review flagged the privacy problem and the response was rejected. Ask only for information needed to handle the issue, such as the location of the faulty light.</p>
+            <a href="?case=A05#lab" data-t="a05Link">Review the A05 evidence</a>
+          </article>
+        </div>
+        <div class="public-callout">
+          <h3 data-t="reviewerTitle">Even the AI reviewer can make mistakes</h3>
+          <p data-t="reviewerBody">The recorded evaluator identified the privacy problem but miscalculated the total score. A software check recalculated it. The rejection stood. Checking the arithmetic verifies the total. The content judgments need their own review.</p>
+          <p id="public-score" hidden></p>
+          <a href="#integrity" data-t="calculationLink">See how the score was recalculated</a>
+        </div>
+      </div>
+    </section>
+    <section class="section public-section tinted" id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <h2 id="benefits-title" data-t="benefitsTitle">Potential value for municipalities</h2>
+        <p class="lead" data-t="potential">These are intended benefits. Operational impact still needs to be measured with residents and staff.</p>
+      <div class="public-columns"><div><h3 data-t="benefit0Title">Residents</h3><p data-t="benefit0Body">Find the right service more easily and get clearer, more consistent initial guidance in different languages. See which details are needed to handle the issue.</p></div>
+          <div><h3 data-t="benefit1Title">Municipal employees</h3><p data-t="benefit1Body">Use preliminary categories to organize feedback, spot missing details and risks, and support review and prioritization.</p></div>
+          <div><h3 data-t="benefit2Title">Municipal management</h3><p data-t="benefit2Body">Define quality requirements and responsibilities. Document recommendations and trace decisions as part of controlled experimentation.</p></div>
+          <div><h3 data-t="benefit3Title">Governance and information management</h3><p data-t="benefit3Body">Make sources visible, set clear limits, protect personal information and define reproducible, risk-based acceptance criteria.</p></div></div>
+      <h3 data-t="comparisonTitle">How feedback could be handled</h3>
+      <p data-t="conceptWorkflow">Proposed workflow for a future municipal pilot. The prototype demonstrates selected steps.</p>
+      <div class="public-columns workflows">
+        <div><h4 data-t="conventional">Conventional workflow</h4><ol><li data-t="conventionalStep0">A resident sends feedback.</li>
+          <li data-t="conventionalStep1">An employee reads it.</li>
+          <li data-t="conventionalStep2">The employee identifies the topic and service.</li>
+          <li data-t="conventionalStep3">The employee checks for missing details.</li>
+          <li data-t="conventionalStep4">The employee decides the next action.</li></ol></div>
+        <div><h4 data-t="assisted">AI-assisted workflow concept</h4><ol><li data-t="assistedStep0">A resident provides feedback.</li>
+          <li data-t="assistedStep1">AI drafts a category and recommendation.</li>
+          <li data-t="assistedStep2">Quality checks flag possible problems.</li>
+          <li data-t="assistedStep3">An employee reviews the recommendation.</li>
+          <li data-t="assistedStep4">The employee decides the next action.</li></ol></div>
+      </div>
+      </div>
+    </section>
+    <section class="section public-section" id="how-it-works" aria-labelledby="how-it-works-title">
+      <div class="wrap">
+        <h2 id="how-it-works-title" data-t="howTitle">How it works</h2>
+        <p class="lead" data-t="howConcept">Conceptual service workflow. The technical lab shows recorded tests and local software checks.</p>
+      <ol class="plain-steps"><li><span class="step-symbol" aria-hidden="true">?</span><div><h3 data-t="plainStep0">A resident asks a question</h3><p data-t="plainStepBody0">The resident describes a problem or asks for guidance.</p></div></li>
+<li><span class="step-symbol" aria-hidden="true">→</span><div><h3 data-t="plainStep1">AI uses available information</h3><p data-t="plainStepBody1">AI drafts a recommendation based on relevant guidance and rules.</p></div></li>
+<li><span class="step-symbol" aria-hidden="true">✓</span><div><h3 data-t="plainStep2">The recommendation is checked</h3><p data-t="plainStepBody2">Checks look at whether the answer follows the rules and has support in the sources.</p></div></li>
+<li><span class="step-symbol" aria-hidden="true">!</span><div><h3 data-t="plainStep3">Problems can be identified</h3><p data-t="plainStepBody3">Unsupported promises, privacy risks or missing details can prevent acceptance.</p></div></li>
+<li><span class="step-symbol" aria-hidden="true">◎</span><div><h3 data-t="plainStep4">A person reviews the result</h3><p data-t="plainStepBody4">A person decides what to do and remains responsible for the decision.</p></div></li></ol>
+      <p><a href="#architecture" data-t="plainArchitecture">Explore the technical architecture</a></p>
+      <h3 data-t="glossary">Glossary</h3>
+      <div class="plain-details" id="glossary"><details><summary data-t="term0Title">AI assurance</summary><p data-t="term0Body">Checking whether AI recommendations meet reliability and risk requirements.</p></details>
+          <details><summary data-t="term1Title">Hallucination</summary><p data-t="term1Body">Information AI generates without adequate factual support.</p></details>
+          <details><summary data-t="term2Title">Groundedness</summary><p data-t="term2Body">Whether available sources support the answer.</p></details>
+          <details><summary data-t="term3Title">Deterministic guardrails</summary><p data-t="term3Body">Fixed software rules that check AI-generated information.</p></details>
+          <details><summary data-t="term4Title">Semantic evaluation</summary><p data-t="term4Body">Checking what an answer means and what it claims.</p></details>
+          <details><summary data-t="term5Title">JSON Schema</summary><p data-t="term5Body">Rules for how structured information must be organized.</p></details>
+          <details><summary data-t="term6Title">Human-in-the-loop</summary><p data-t="term6Body">A person reviews the result before it is used.</p></details>
+          <details><summary data-t="term7Title">Audit trail</summary><p data-t="term7Body">A record of what was checked, when and why.</p></details>
+          <details><summary data-t="term8Title">Non-compensatory policy</summary><p data-t="term8Body">High scores elsewhere cannot offset a serious failure.</p></details>
+          <details><summary data-t="term9Title">SHA-256</summary><p data-t="term9Body">A digital fingerprint used to verify file integrity.</p></details>
+          <details><summary data-t="term10Title">Benchmark</summary><p data-t="term10Body">A predefined collection of test situations.</p></details>
+          <details><summary data-t="term11Title">Negative control</summary><p data-t="term11Body">An intentionally problematic example used to check whether errors are caught.</p></details></div>
+      </div>
+    </section>
+    <section class="section public-section tinted" id="contribution" aria-labelledby="contribution-title">
+      <div class="wrap">
+        <h2 id="contribution-title" data-t="contributionTitle">From AI concept to tested prototype</h2>
+        <p class="lead" data-t="contributionLead">This portfolio documents requirements, design, testing and review carried out with AI assistance.</p>
+      <div class="public-columns"><div><h3 data-t="contribute0Title">Service development</h3><p data-t="contribute0Body">Turn municipal service needs into practical workflows for residents and employees.</p></div>
+          <div><h3 data-t="contribute1Title">AI engineering</h3><p data-t="contribute1Body">Design structured responses, source-based guidance, evaluation criteria and risk-aware decision rules.</p></div>
+          <div><h3 data-t="contribute2Title">Software engineering</h3><p data-t="contribute2Body">Implement validation, automated tests, reproducible evidence processing and an accessible website.</p></div>
+          <div><h3 data-t="contribute3Title">Responsible AI</h3><p data-t="contribute3Body">Make sources, privacy, operational limits and human accountability visible.</p></div>
+          <div><h3 data-t="contribute4Title">Communication</h3><p data-t="contribute4Body">Explain the design and risks to non-technical readers and document decisions so others can review the evidence.</p></div></div>
+      <p class="public-callout"><a id="executive-summary-link" href="./executive-summary.html#summary-en" data-t="executiveLink">Read or print the executive summary</a></p>
+      </div>
+    </section>
+    <section class="section public-section" id="pilot" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <h2 id="pilot-title" data-t="pilotTitle">How could this become a real municipal pilot?</h2>
+        <p class="lead" data-t="pilotScope">Proposed future process. A pilot would require a municipal owner, approval and participation from staff and residents.</p>
+      <ol class="pilot-list"><li data-t="pilotStep0">Identify a specific service need.</li>
+          <li data-t="pilotStep1">Agree on scope, stakeholders and operating limits.</li>
+          <li data-t="pilotStep2">Review official information sources.</li>
+          <li data-t="pilotStep3">Prepare and approve synthetic test situations.</li>
+          <li data-t="pilotStep4">Set privacy and security requirements.</li>
+          <li data-t="pilotStep5">Test AI-generated recommendations.</li>
+          <li data-t="pilotStep6">Assess usability and quality with people.</li>
+          <li data-t="pilotStep7">Measure service quality and organizational impact.</li>
+          <li data-t="pilotStep8">Review risks and decide whether to proceed.</li></ol>
+      </div>
+    </section>
+    <section class="section public-section tinted" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title" data-t="faqTitle">Frequently asked questions</h2>
+        <div class="plain-details">
+      <details><summary data-t="faq0Title">Is KaupunkiPolku an official municipal service?</summary><p data-t="faq0Body">It is an independent experimental portfolio project.</p></details>
+          <details><summary data-t="faq1Title">Does the website use live AI?</summary><p data-t="faq1Body">The public demonstration combines recorded evidence, illustrations and local software checks. It does not run live language models.</p></details>
+          <details><summary data-t="faq2Title">Can I submit real feedback here?</summary><p data-t="faq2Body">Use your municipality’s official channel to send real feedback. The demo uses preset examples.</p></details>
+          <details><summary data-t="faq3Title">Can AI make municipal service decisions?</summary><p data-t="faq3Body">The prototype demonstrates preliminary recommendations. A person retains responsibility for decisions.</p></details>
+          <details><summary data-t="faq4Title">What happens if AI gives incorrect guidance?</summary><p data-t="faq4Body">Checks can flag or reject recommendations with problems in their format, content or risk profile.</p></details>
+          <details><summary data-t="faq5Title">Can it guarantee that every answer is correct?</summary><p data-t="faq5Body">The prototype demonstrates selected ways to find mistakes. People still need to review guidance before using it.</p></details>
+          <details><summary data-t="faq6Title">Is personal information collected?</summary><p data-t="faq6Body">The demo accepts only preset synthetic scenarios. It has no feedback submission or tracking. The site stores your selected language in your browser.</p></details>
+      <details><summary data-t="tested">Has the project been tested?</summary>
+        <p data-t="testedBody">Software regression tests check implementation behavior. Historical audits and benchmark fixtures provide different kinds of evidence.</p>
+        <p id="public-test-counts" hidden></p>
+        <p><a href="#results" data-t="testedLink">See the evaluation results and benchmark</a></p>
+      </details>
+      <details><summary data-t="production0Title">Is the system ready for production?</summary><p data-t="production0Body">Production use would require further evaluation, governance review, integration, security verification and organizational approval.</p></details>
+      <details><summary data-t="where">Where is the technical implementation?</summary>
+        <ul><li><a href="#architecture" data-t="faqArchitecture">Architecture</a></li><li><a href="#lab" data-t="faqLab">Assurance Lab</a></li><li><a href="#reports" data-t="faqReports">Technical reports</a></li><li><a href="https://github.com/karinehei/kaupunkipolku-ai-lab">GitHub</a></li></ul>
+      </details>
+    </div>
+      </div>
+    </section>
+    <section class="hero technical-hero" id="technical" aria-labelledby="technical-title">
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow"><span class="dot"></span><span data-t="subtitle">Applied AI Engineering &amp; Assurance</span></p>
-          <h1 data-t="headline">Reliable AI requires more than valid JSON.</h1>
+          <h2 id="technical-title" data-t="headline">Reliable AI requires more than valid JSON.</h2>
           <p class="hero-lead" data-t="intro">An evidence-driven municipal AI proof of concept combining structured LLM outputs, deterministic guardrails, semantic evaluation, reproducible audit evidence and human oversight.</p>
           <div class="actions">
             <a class="button primary" href="#lab"><span data-t="try">Explore the interactive lab</span><span aria-hidden="true">↘</span></a>
             <a class="button outline" href="#architecture" data-t="explore">View architecture</a>
             <a href="https://github.com/karinehei/kaupunkipolku-ai-lab" class="source-action" data-repository data-t="source">View source code</a>
           </div>
-          <p class="notice"><span aria-hidden="true">ⓘ</span> <span data-t="notice">Independent prototype, not an official municipal service.</span></p>
+          <a href="#overview" data-t="generalJourney">Overview</a>
+          <nav class="technical-links" aria-label="Technical sections" data-label="technicalNavigation">
+            <a href="#evidence" data-t="evidence">Evidence</a><a href="#modules" data-t="modules">AI Modules</a>
+            <a href="#policy" data-t="policy">Decision policy</a><a href="#results" data-t="evaluation">Evaluation</a>
+            <a href="#engineering" data-t="engineeringNav">Engineering</a><a href="#reports" data-t="faqReports">Technical reports</a>
+          </nav>
         </div>
         <div class="hero-figure pipeline">
           <p class="eyebrow" data-t="assuranceFlow">Assurance sequence</p>

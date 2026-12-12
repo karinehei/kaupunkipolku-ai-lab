@@ -9,7 +9,7 @@ import {chromium, firefox, webkit} from 'playwright';
 const require = createRequire(import.meta.url);
 const bundle = path.resolve('docs');
 const prefix = '/kaupunkipolku-ai-lab/';
-const artifacts = '.portfolio-qa/v2.1';
+const artifacts = '.portfolio-qa/v2.2';
 const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json',
   '.svg':'image/svg+xml', '.txt':'text/plain'};
 const viewports = [[1440, 900], [1024, 768], [390, 844]];
@@ -61,6 +61,19 @@ async function accessibility(page) {
   assert.deepEqual(findings, []);
 }
 
+async function horizontalOverflow(page) {
+  return page.evaluate(() => {
+    if (document.documentElement.scrollWidth <= innerWidth) return [];
+    return [document.documentElement.scrollWidth, ...[...document.querySelectorAll('body *')].filter((element) =>
+      element.getBoundingClientRect().right > innerWidth + 1,
+    ).slice(0, 12).map((element) => ({
+      tag: element.tagName, parent: element.parentElement.className,
+      text: element.textContent.slice(0, 75),
+      right: Math.round(element.getBoundingClientRect().right),
+    }))];
+  });
+}
+
 for (const [width, height] of viewports) {
   test('portfolio workflow and accessibility at ' + width + '×' + height, {timeout: 60000}, async () => {
     const context = await browser.newContext({
@@ -82,8 +95,9 @@ for (const [width, height] of viewports) {
       await page.goto(url);
       await page.locator('#selected-case').waitFor();
       assert.match(await page.locator('#selected-case').innerText(), /^A04/);
-      assert.match(await page.locator('h1').innerText(), /valid JSON/);
-      assert.equal(await page.locator('#overview + .metric-band + section').getAttribute('id'), 'lab');
+      assert.match(await page.locator('h1').innerText(), /Making municipal AI more reliable and useful/);
+      assert.match(await page.locator('#technical h2').innerText(), /valid JSON/);
+      assert.equal(await page.locator('#technical + .metric-band + section').getAttribute('id'), 'lab');
       const metrics = await page.evaluate(() => ({
         decodedAssetBytes: performance.getEntriesByType('resource').reduce((n, item) => n + item.decodedBodySize, 0),
         domContentLoadedMs: Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd),
@@ -111,7 +125,7 @@ for (const [width, height] of viewports) {
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
         await page.locator('#menu').press('Enter');
-        await page.locator('nav a[href="#architecture"]').press('Enter');
+        await page.locator('#primary-nav a[href="#architecture"]').press('Enter');
         assert.equal(await page.evaluate(() => document.activeElement.id), 'architecture');
       }
       for (const component of await page.locator('[data-component]').all()) {
@@ -185,17 +199,7 @@ for (const [width, height] of viewports) {
         });
       }
       const enlarged = await page.addStyleTag({content: 'html {font-size: 200%}'});
-      const overflow = await page.evaluate(() => {
-        if (document.documentElement.scrollWidth <= innerWidth) return [];
-        return [document.documentElement.scrollWidth, ...[...document.querySelectorAll('body *')].filter((element) =>
-          element.getBoundingClientRect().right > innerWidth + 1,
-        ).slice(0, 12).map((element) => ({
-          tag: element.tagName, parent: element.parentElement.className,
-          text: element.textContent.slice(0, 75),
-          right: Math.round(element.getBoundingClientRect().right),
-        }))];
-      });
-      assert.deepEqual(overflow, [], 'The page overflows when text is enlarged to 200%');
+      assert.deepEqual(await horizontalOverflow(page), [], 'The page overflows when text is enlarged to 200%');
       if (width === 390) {
         const tableScroll = page.locator('.bench-table-scroll');
         assert.ok(await tableScroll.evaluate((region) =>
@@ -211,6 +215,125 @@ for (const [width, height] of viewports) {
     } finally { await context.close(); }
   });
 }
+
+for (const [width, height] of viewports) {
+  test('public journeys, citizen demo and accessibility at ' + width + '×' + height, {timeout: 90000}, async () => {
+    const page = await browser.newPage({viewport: {width, height}, reducedMotion: 'reduce'});
+    try {
+      const errors = recordErrors(page);
+      const external = [];
+      page.on('request', (request) => { if (!request.url().startsWith(url)) external.push(request.url()); });
+      await page.goto(url);
+      const body = page.locator('body');
+      const exercise = page.locator('#citizen-scenario');
+      const toggle = page.locator('#citizen-toggle');
+      const answer = page.locator('#citizen-answer');
+      const citizen = page.locator('#citizen');
+      await exercise.waitFor();
+      assert.equal(await body.getAttribute('data-journey'), 'overview');
+      assert.equal(await page.locator('a[data-journey=overview]').getAttribute('aria-current'), 'true');
+      await page.locator('a[data-journey=technical]').press('Enter');
+      await page.waitForURL('**/#technical');
+      await page.locator('body[data-journey=technical]').waitFor();
+      await page.screenshot({path: artifacts + '/technical-' + width + '.png'});
+      await page.locator('#technical a[href="#overview"]').press('Enter');
+      await page.waitForURL('**/#overview');
+      await page.locator('#overview a[href="#citizen"]').press('Enter');
+      await page.waitForURL('**/#citizen');
+      await page.locator('body[data-journey=overview]').waitFor();
+      assert.equal(await exercise.inputValue(), 'streetlight');
+      assert.equal(await exercise.locator('option').count(), 6);
+      assert.equal(await citizen.locator('input,textarea,form,[contenteditable]').count(), 0);
+      assert.match(await citizen.innerText(), /No information is sent to municipal services/);
+      assert.match(await page.locator('#citizen-input-text').innerText(), /streetlight.*original Finnish test input/i);
+      await toggle.press('Enter');
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+      assert.match(await answer.innerText(), /summary of recorded case A03/);
+      assert.match(await answer.innerText(), /exact location/);
+      assert.match(await answer.innerText(), /person still needs to review/);
+      assert.equal(await page.locator('#citizen-status').textContent(), 'Example guidance shown.');
+      await page.screenshot({path: artifacts + '/resident-' + width + '.png'});
+      await accessibility(page);
+      for (const id of ['library', 'transport', 'digital', 'park', 'ambiguous']) {
+        await exercise.selectOption(id);
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+        await toggle.press('Space');
+        assert.match(await answer.innerText(), /Illustrative response — not a recorded AI execution/);
+        assert.equal(await answer.locator('dt').count(), 5);
+        assert.equal(await answer.locator('a').count(), 2);
+      }
+      const employee = page.locator('[data-perspective=employee]');
+      await employee.press('Enter');
+      assert.equal(await employee.getAttribute('aria-pressed'), 'true');
+      assert.match(await answer.innerText(), /Conceptual staff workflow/);
+      assert.match(await answer.innerText(), /Potential risk/);
+      await page.locator('[data-lang=fi]').click();
+      assert.equal(await exercise.inputValue(), 'ambiguous');
+      assert.equal(await employee.getAttribute('aria-pressed'), 'true');
+      assert.match(await answer.innerText(), /Havainnollistava esimerkkivastaus/);
+      assert.match(await page.locator('#citizen-input-text').textContent(), /Asia pitäisi hoitaa/);
+      assert.match(await page.locator('#executive-summary-link').getAttribute('href'), /#summary-fi$/);
+      await citizen.scrollIntoViewIfNeeded();
+      await page.screenshot({path: artifacts + '/employee-fi-' + width + '.png'});
+      await accessibility(page);
+      const glossary = page.locator('#glossary summary').first();
+      await glossary.press('Enter');
+      assert.equal(await page.locator('#glossary details[open]').count(), 1);
+      await page.locator('#faq summary').filter({hasText: 'Onko projektia testattu?'}).press('Space');
+      assert.match(await page.locator('#public-test-counts').innerText(), /5 historiallista.*50 vertailutapausta.*20 eri tapausta.*40 tapausta/);
+      assert.match(await page.locator('#verification').innerText(), /48 tunnissa.*tietosuojaongelma/s);
+      assert.match(await page.locator('#public-score').innerText(), /50\s*% → 57,14\s*%/);
+      const enlarged = await page.addStyleTag({content: 'html {font-size: 200%}'});
+      for (const lang of ['fi', 'en']) {
+        await page.locator('[data-lang=' + lang + ']').click();
+        assert.deepEqual(await horizontalOverflow(page), [], 'Public reflow in ' + lang);
+      }
+      await enlarged.evaluate((style) => style.remove());
+      await page.locator('#verification a[href="?case=A05#lab"]').click();
+      await page.waitForURL('**/?case=A05#lab');
+      await page.locator('#selected-case').waitFor();
+      assert.match(await page.locator('#selected-case').innerText(), /^A05/);
+      assert.equal(await body.getAttribute('data-journey'), 'technical');
+      await page.locator('#technical a[href="#overview"]').click();
+      await page.locator('a[data-journey=technical]').click();
+      await page.reload();
+      await page.locator('#selected-case').waitFor();
+      assert.match(await page.locator('#selected-case').innerText(), /^A05/);
+      assert.equal(new URL(page.url()).searchParams.get('case'), 'A05');
+      assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['portfolio-language']);
+      assert.deepEqual(external, []);
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  });
+}
+
+test('executive summary is bilingual, linked and printable to one A4 page per language', {timeout: 30000}, async () => {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}});
+  try {
+    const errors = recordErrors(page);
+    await page.goto(url + 'executive-summary.html');
+    for (const lang of ['en', 'fi']) {
+      await page.locator('nav a[lang=' + lang + ']').press('Enter');
+      const chosen = page.locator('#summary-' + lang);
+      assert.ok(await chosen.isVisible());
+      assert.equal(await page.locator('article:visible').count(), 1);
+      assert.equal(await chosen.locator('section').count(), 7);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      for (const link of await chosen.locator('a').evaluateAll((anchors) => anchors.map((a) => a.href))) {
+        assert.ok((await page.request.get(link)).ok(), link);
+      }
+      await accessibility(page);
+      await page.emulateMedia({media: 'print'});
+      assert.equal(await page.locator('article:visible').count(), 1);
+      assert.ok(await page.locator('nav').isHidden());
+      const pdf = (await page.pdf({preferCSSPageSize: true, tagged: true, path: artifacts + '/executive-' + lang + '.pdf'})).toString('latin1');
+      assert.equal((pdf.match(/\/Type\s*\/Page\b/g) ?? []).length, 1);
+      assert.match(pdf, /\/StructTreeRoot/);
+      await page.emulateMedia({media: 'screen'});
+    }
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+});
 
 test('published policy fixtures match browser V1 and V2 reducers', {timeout: 20000}, async () => {
   const page = await browser.newPage();
@@ -237,6 +360,8 @@ test('data failures leave working navigation and independent sections', {timeout
     assert.ok(await page.locator('#lab-content').isHidden());
     assert.equal(await page.locator('[data-component]').count(), 17);
     assert.ok(await page.locator('#simulator').isVisible());
+    assert.equal(await page.locator('#citizen-scenario option').count(), 5);
+    assert.equal(await page.locator('#citizen-scenario option[value=streetlight]').count(), 0);
     assert.deepEqual(uncaught, []);
     await page.route('**/data/v2.json', (route) => route.fulfill({json: null}));
     await page.unroute('**/data/audit-results.json');
@@ -262,7 +387,9 @@ test('static fallback and linked local assets are available', {timeout: 20000}, 
 
 const sharingLinks = [
   ['', 'A04'], ['?case=A01#lab', 'A01'], ['?case=A04#lab', 'A04'], ['?case=A05#lab', 'A05'],
-  ['?case=unrecognized#lab', 'A04'], ['#policy', 'A04'], ['#evidence', 'A04'], ['#results', 'A04'], ['#reports', 'A04'],
+  ['?case=A02#lab', 'A02'], ['?case=A03#lab', 'A03'], ['?case=unrecognized#lab', 'A04'],
+  ['#architecture', 'A04'], ['#policy', 'A04'], ['#evidence', 'A04'], ['#results', 'A04'], ['#reports', 'A04'],
+  ['#overview', 'A04'], ['#citizen', 'A04'], ['#benefits', 'A04'], ['#technical', 'A04'],
 ];
 const extraBrowsers = (process.env.PORTFOLIO_CROSS_BROWSERS === '1' ? 'firefox,webkit' :
   process.env.PORTFOLIO_CROSS_BROWSERS ?? '').split(',');
@@ -286,6 +413,12 @@ for (const [engine, launcher] of [['chromium', chromium], ['firefox', firefox], 
             if (fragment) assert.ok(await page.locator('#' + fragment).isVisible());
           }
           await page.goto(url + '?case=A05#lab');
+          await page.locator('#selected-case').waitFor();
+          await page.waitForFunction(() => {
+            const heading = document.querySelector('#lab h2').getBoundingClientRect();
+            return heading.top >= 0 && heading.bottom < innerHeight;
+          });
+          assert.equal(await page.locator('body').getAttribute('data-journey'), 'technical');
           await page.locator('[data-lang=fi]').press('Enter');
           await page.reload();
           assert.match(await page.locator('#selected-case').innerText(), /^A05/);

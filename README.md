@@ -2,11 +2,20 @@
 
 **Applied AI Engineering & Assurance · Luotettava tekoäly vaatii muutakin kuin kelvollista JSONia.**
 
-[Portfolio](https://karinehei.github.io/kaupunkipolku-ai-lab/) · [Paikallinen esikatselu](#11-portfolio-ja-paikallinen-esikatselu) · [V2-toteutusraportti](V2-IMPLEMENTATION.md)
+[Portfolio](https://karinehei.github.io/kaupunkipolku-ai-lab/) · [Paikallinen esikatselu](#11-portfolio-ja-paikallinen-esikatselu) · [V2.2-toteutusraportti](V2.2-IMPLEMENTATION.md) · [V2.1](V2.1-IMPLEMENTATION.md) · [V2](V2-IMPLEMENTATION.md)
 
 Itsenäinen portfoliohanke · Proof of Concept · Joulukuu 2026
 
 > KaupunkiPolku AI Lab ei ole Lappeenrannan kaupungin virallinen palvelu. Prototyyppi ei lähetä palautetta, tee hallinnollisia päätöksiä tai käynnistä korjaustoimia. Testauksessa käytetään synteettistä asukaspalautetta.
+
+## V2.2 · Asukkaan ja kunnan näkökulmat
+
+- [Yleiskatsaus](https://karinehei.github.io/kaupunkipolku-ai-lab/#overview) kuvaa palvelukonseptin, mahdolliset hyödyt, ihmisen tarkistusvastuun, projektissa osoitetun osaamisen ja kunnan pilotin edellytykset. Vaikutuksia palvelun laatuun tai henkilöstön työmäärään ei ole mitattu.
+- [Asukasdemo](https://karinehei.github.io/kaupunkipolku-ai-lab/#citizen) tarjoaa kuusi valmista tilannetta asukkaan ja työntekijän näkökulmista. Katuvaloesimerkin asukasohje tiivistää tallennetun A03-vastauksen. Työntekijän käsittelyehdotukset ja muut vastaukset ovat havainnollistavia. Demo ei pyydä henkilötietoja, lähetä palautetta tai aja kielimalleja.
+- [Tekninen katsaus](https://karinehei.github.io/kaupunkipolku-ai-lab/#technical) johtaa laadunvarmistuslaboratorioon, arkkitehtuuriin, näyttöön, päätöspolitiikan simulaattoriin ja vertailutesteihin. Oletustapaus on A04. Jaettu osoite, kuten [A05](https://karinehei.github.io/kaupunkipolku-ai-lab/?case=A05#lab), avaa valitun tapauksen.
+- [Tiivistelmä johdolle](docs/executive-summary.html#summary-fi) toimii suomeksi ja englanniksi. Valittu kieli tulostuu yhdelle A4-sivulle. Molemmissa näkymissä käytetään näppäimistöllä toimivia linkkejä ja painikkeita. Sanasto ja usein kysytyt kysymykset avautuvat myös näppäimistöllä.
+
+Käynnistä paikallinen esikatselu komennolla `python -m http.server 8000 --bind 127.0.0.1 --directory docs` ja avaa `http://127.0.0.1:8000/`. Tarkista julkaisu komennolla `python scripts/check_portfolio.py`. Asenna selaintestien riippuvuudet komennoilla `npm ci` ja `npx playwright install chromium`, ja aja testit komennolla `npm test`. Testit ajavat sivustoa myös GitHub Pagesin projektipolun alla. Kaikki julkaisutarkistukset on lueteltu [V2.2-toteutusraportissa](V2.2-IMPLEMENTATION.md).
 
 ## 1. Tavoite
 

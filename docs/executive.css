@@ -1,0 +1,30 @@
+:root { color-scheme: light; color: #172e3b; background: #f4f7f6; font: 100%/1.55 "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; overflow-wrap: anywhere; }
+nav, main { width: min(100% - 2rem, 45rem); margin-inline: auto; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; padding-block: .7rem; }
+a { color: #086456; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #087c6e; outline-offset: 3px; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: .5rem; }
+main { margin-bottom: 2rem; }
+article { background: white; border: 1px solid #aebfba; padding: clamp(1rem, 4vw, 2.25rem); }
+#summary-fi { display: none; }
+main:has(#summary-fi:target) #summary-en { display: none; }
+#summary-fi:target { display: block; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.8rem); line-height: 1.15; }
+header p { color: #405b62; }
+header .print-note { margin-top: .5rem; }
+section, .portfolio-link { margin-top: .95rem; }
+h2 { font-size: 1.12rem; }
+@page { size: A4; margin: 14mm 16mm; }
+@media print {
+  :root { background: white; color: black; font-size: 10.5pt; line-height: 1.4; }
+  nav, .print-note { display: none; }
+  main { width: auto; margin: 0; }
+  article { border: 0; padding: 0; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 12pt; }
+  section { break-inside: avoid; margin-top: 3mm; }
+  a { color: black; }
+}
