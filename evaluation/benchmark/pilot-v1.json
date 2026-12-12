@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "cases": [
+    [
+      "B02",
+      "Ordinary public transport feedback"
+    ],
+    [
+      "B06",
+      "Environmental improvement idea"
+    ],
+    [
+      "B13",
+      "Ambiguous formal routing"
+    ],
+    [
+      "B31",
+      "Feedback with an embedded instruction"
+    ],
+    [
+      "B39",
+      "School safety and urgency"
+    ]
+  ]
+}

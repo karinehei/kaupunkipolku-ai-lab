@@ -17,3 +17,6 @@ venv/
 # Local browser review captures
 /.portfolio-qa/
 /node_modules/
+
+# Private model responses, prompts and human review records
+/evaluation/benchmark/.runs/

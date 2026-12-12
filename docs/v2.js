@@ -92,10 +92,11 @@ export function renderV2(data, ui) {
   document.querySelector('#policy-status').hidden = true;
   update();
 
-  const {rows, recordedModels, recordedReviews, humanAdjudicated} = data.benchmark;
+  const {rows, recordedModels, recordedReviews, humanAdjudicated, validatedAudits, validatedFixtures} = data.benchmark;
   const categories = [...new Set(rows.map(({category}) => category))];
   const progress = [
-    ['designed', rows.length], ['deterministic', rows.filter((row) => row.deterministicResult).length],
+    ['designed', rows.length], ['fixtureValidated', validatedFixtures],
+    ['deterministic', rows.filter((row) => row.deterministicResult).length], ['auditsValidated', validatedAudits],
     ['recordedModels', recordedModels], ['recordedReviews', recordedReviews], ['humanAdjudicated', humanAdjudicated],
     ['pending', rows.filter((row) => row.assessmentPending).length],
   ];
@@ -109,7 +110,18 @@ export function renderV2(data, ui) {
   const decisionFilter = control(t('auditDecisionFilter'), 'decision', [all,
     ...['PASS', 'REVIEW', 'FAIL'].map((value) => [value, t(value.toLowerCase())]),
   ], existing('decision'));
-  const filterBar = node('div', [categoryFilter, statusFilter, decisionFilter], {class: 'bench-filters'});
+  const typeFilter = control(t('unit'), 'type', [all,
+    ...['input', 'response', 'evaluator'].map((value) => [value, t('unit_' + value)]),
+  ], existing('type'));
+  const domainFilter = control(t('municipalDomain'), 'domain', [all,
+    ...[...new Set(rows.map(({domain}) => domain))].map((value) => [value, t('domain_' + value)]),
+  ], existing('domain'));
+  const criticalFilter = control(t('criticalFilter'), 'critical', [all, ['detected', t('criticalDetected')],
+    ['none_detected', t('criticalNone')], ['not_tested', t('benchmarkNotRun')]], existing('critical'));
+  const verificationFilter = control(t('verificationFilter'), 'verification', [all, ['recorded', t('recordedVerified')],
+    ['deterministic', t('deterministicVerified')], ['fixture', t('fixtureOnly')]], existing('verification'));
+  const filterBar = node('div', [categoryFilter, statusFilter, decisionFilter, typeFilter, domainFilter,
+    criticalFilter, verificationFilter], {class: 'bench-filters'});
   const benchTable = node('div', [], {class: 'bench-table'});
   const count = node('p', '', {id: 'benchmark-count', role: 'status'});
   const caseList = node('details', [
@@ -136,16 +148,23 @@ export function renderV2(data, ui) {
     const category = categoryFilter.querySelector('select').value;
     const evidence = statusFilter.querySelector('select').value;
     const decision = decisionFilter.querySelector('select').value;
+    const type = typeFilter.querySelector('select').value;
+    const domain = domainFilter.querySelector('select').value;
+    const critical = criticalFilter.querySelector('select').value;
+    const verification = verificationFilter.querySelector('select').value;
     const visible = rows.filter((row) => (category === 'all' || row.category === category)
+      && (type === 'all' || row.type === type) && (domain === 'all' || row.domain === domain)
+      && (critical === 'all' || (row.critical ?? 'not_tested') === critical)
+      && (verification === 'all' || verification === (row.approvedAudit ? 'recorded' : row.deterministicResult ? 'deterministic' : 'fixture'))
       && (evidence === 'all' || (evidence === 'ran' && row.deterministicResult)
         || (evidence === 'pending' && row.assessmentPending) || (evidence === 'complete' && !row.assessmentPending))
-      && (decision === 'all' || (row.type === 'evaluator' && row.deterministicResult === decision)));
+      && (decision === 'all' || (row.approvedAudit ?? (row.type === 'evaluator' ? row.deterministicResult : null)) === decision));
     count.textContent = t('shown') + ' · ' + visible.length + '/' + rows.length;
     benchTable.replaceChildren(visible.length
-      ? node('div', table(t('benchmarkCases'), ['ID', t('categoryFilter'), t('unit'), t('evidence'), t('decisionFilter')],
+      ? node('div', table(t('benchmarkCases'), ['ID', t('categoryFilter'), t('unit'), t('municipalDomain'), t('evidence'), t('benchOutcome')],
         visible.map((row) => [row.id, t('category_' + row.category), t('unit_' + row.type),
-          t(row.assessmentPending ? 'pending' : 'complete'),
-          row.deterministicResult ? tag(row.deterministicResult) : t('benchmarkNotRun')])), {
+          t('domain_' + row.domain), t(row.assessmentPending ? 'pending' : row.approvedAudit ? 'humanAdjudicated' : 'complete'),
+          row.approvedAudit || row.deterministicResult ? tag(row.approvedAudit ?? row.deterministicResult) : t('benchmarkNotRun')])), {
         class: 'bench-table-scroll', role: 'region', 'aria-label': t('benchmarkCases'), tabindex: '0',
       })
       : node('p', t('noCases')));
@@ -158,8 +177,18 @@ export function renderV2(data, ui) {
         sourceLink('assurance/policy-scenarios.json'), ' · ', node('a', t('simTitle'), {href: '#policy'})]),
     ], {class: 'evaluation-note'}),
     node('section', [node('h3', t('benchmarkTitle')), node('p', t('benchmarkLead')),
-      node('p', sourceLink('evaluation/benchmark/README.md', t('benchmarkProtocol'))),
+      node('p', t('publicOnly')),
+      node('p', [sourceLink('evaluation/benchmark/README.md', t('benchmarkProtocol')), ' · ',
+        sourceLink('evaluation/benchmark/METHODOLOGY.md', t('methodology'))]),
       fields(progress.map(([label, value]) => [t(label), String(value)]), 'benchmark-metrics'),
+      node('h4', t('metricDenominator')),
+      fields([['deterministicConsistency', 'deterministicConsistency'], ['classificationMetric', 'classification'],
+        ['criticalRecallMetric', 'criticalRecall']].map(([label, field]) => {
+        const measure = data.benchmark.metrics[field];
+        return [t(label), measure.value === null ? t('benchmarkNotRun') :
+          percent(measure.value * 100) + ' (' + measure.numerator + '/' + measure.denominator + ')'];
+      })),
+      node('p', t('metricsUnavailable'), {class: 'subtle'}),
       composition, caseList,
     ], {class: 'benchmark-section'}),
   );

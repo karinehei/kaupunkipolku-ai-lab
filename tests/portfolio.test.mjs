@@ -4,12 +4,12 @@ import {createServer} from 'node:http';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {after, before, test} from 'node:test';
-import {chromium} from 'playwright';
+import {chromium, firefox, webkit} from 'playwright';
 
 const require = createRequire(import.meta.url);
 const bundle = path.resolve('docs');
 const prefix = '/kaupunkipolku-ai-lab/';
-const artifacts = '.portfolio-qa/v2';
+const artifacts = '.portfolio-qa/v2.1';
 const mime = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json',
   '.svg':'image/svg+xml', '.txt':'text/plain'};
 const viewports = [[1440, 900], [1024, 768], [390, 844]];
@@ -259,3 +259,61 @@ test('static fallback and linked local assets are available', {timeout: 20000}, 
     }
   } finally { await page.close(); }
 });
+
+const sharingLinks = [
+  ['', 'A04'], ['?case=A01#lab', 'A01'], ['?case=A04#lab', 'A04'], ['?case=A05#lab', 'A05'],
+  ['?case=unrecognized#lab', 'A04'], ['#policy', 'A04'], ['#evidence', 'A04'], ['#results', 'A04'], ['#reports', 'A04'],
+];
+const extraBrowsers = (process.env.PORTFOLIO_CROSS_BROWSERS === '1' ? 'firefox,webkit' :
+  process.env.PORTFOLIO_CROSS_BROWSERS ?? '').split(',');
+
+for (const [engine, launcher] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]) {
+  test(engine + ' sharing links and portable interactions', {
+    timeout: 90000, skip: engine !== 'chromium' && !extraBrowsers.includes(engine),
+  }, async () => {
+    const active = engine === 'chromium' ? browser : await launcher.launch({timeout: 15000});
+    try {
+      for (const [width, height] of [viewports[0], viewports[2]]) {
+        const page = await active.newPage({viewport: {width, height}, reducedMotion: 'reduce'});
+        page.setDefaultTimeout(8000);
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        try {
+          for (const [route, expected] of sharingLinks) {
+            await page.goto(url + route);
+            await page.waitForFunction((id) => document.querySelector('#selected-case')?.textContent.startsWith(id), expected);
+            const fragment = new URL(url + route).hash.slice(1);
+            if (fragment) assert.ok(await page.locator('#' + fragment).isVisible());
+          }
+          await page.goto(url + '?case=A05#lab');
+          await page.locator('[data-lang=fi]').press('Enter');
+          await page.reload();
+          assert.match(await page.locator('#selected-case').innerText(), /^A05/);
+          assert.equal(await page.locator('html').getAttribute('lang'), 'fi');
+          await page.locator('[data-view=case-evidence] > summary').press('Enter');
+          await page.locator('[data-view=case-response] > summary').press('Enter');
+          const copy = page.locator('[data-view=case-response] button');
+          await copy.press('Enter');
+          await page.locator('[data-view=case-response] [role=status]').filter({hasText: /Kopioitu|Leikepöytä/}).waitFor();
+          assert.deepEqual(await page.locator('#sim-result .tag').allTextContents(), ['LÄPÄISSYT', 'HYLÄTTY']);
+          await page.locator('#sim-form select[name=preset]').press('End');
+          await page.locator('#sim-form select[name=preset]').press('Tab');
+          assert.ok(await page.locator('#sim-result').isVisible());
+          await page.locator('#benchmark-case-list > summary').press('Enter');
+          await page.locator('#benchmark select[name=type]').selectOption('response');
+          assert.equal(await page.locator('#benchmark tbody tr').count(), 15);
+          await page.locator('#benchmark select[name=domain]').selectOption('transport');
+          assert.equal(await page.locator('#benchmark tbody tr').count(), 0);
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+          assert.equal(await page.locator('#report-list a[href^="./reports/"]').count(), 3);
+          const report = page.locator('#report-list a[href$="#copilot"]');
+          await report.press('Enter');
+          await page.waitForURL('**/reports/index.html#copilot');
+          assert.match(await page.locator('#copilot h2').innerText(), /Copilot/);
+          await page.screenshot({path: artifacts + '/reports-' + engine + '-' + width + '.png'});
+          assert.deepEqual(errors, []);
+        } finally { await page.close(); }
+      }
+    } finally { if (engine !== 'chromium') await active.close(); }
+  });
+}
