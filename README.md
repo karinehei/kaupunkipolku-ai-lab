@@ -244,10 +244,10 @@ Portfolion [julkiset linkit](docs/data/project-metadata.json) perustuvat Gitin
 myös oletusarvoisen Pages-osoitteen. Julkaisun tila tarkistetaan GitHubin
 Pages-asetuksista.
 
-Tarkista Git-historia ja tiedostot ennen julkaisua. Julkaise vasta hyväksynnän jälkeen
-valitsemalla **Settings → Pages → Deploy from a branch → main → /docs → Save**.
-`.nojekyll` ohittaa Jekyllin. Haarapohjainen Pages-julkaisu ja validointityönkulku
-ajetaan erikseen. Tarkista validointi ennen muutosten yhdistämistä `main`-haaraan.
+Valitse GitHubissa **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+Työnkulku julkaisee `docs/`-hakemiston, kun validointi läpäisee tarkistukset
+`main`-haaran push-tapahtumassa tai käsin käynnistetyssä ajossa. Pull requestit
+ajavat validoinnin. Julkaisun tulos ja osoite näkyvät työnkulun ajossa.
 [GitHub Pagesin julkaisuohje](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 Katso myös [portfolion toteutusraportti](PORTFOLIO-IMPLEMENTATION.md).

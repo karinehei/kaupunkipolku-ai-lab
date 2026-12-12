@@ -20,7 +20,7 @@ The browser reads same-origin static files. The audit logic remains in Python.
 | `scripts/build_portfolio_data.py` | Evidence verification, deterministic dataset generation and optional GitHub origin configuration. |
 | `scripts/portfolio-evidence.json` | Publication allowlist, review selection, expected dispositions and content pins. |
 | `scripts/check_portfolio.py` | Static asset, anchor, source path and translation checks. |
-| `.github/workflows/validation.yml` | Existing validation workflow extended with portfolio checks. |
+| `.github/workflows/validation.yml` | Validates audit evidence and the static site, then deploys `docs/` from `main` on successful push or manual runs. |
 | `.gitattributes` | Preserves original line endings and response bytes for five SHA-256-pinned files. |
 | `.gitignore` | Excludes local browser review artifacts. |
 | `README.md` | Adds setup, evidence selection, case onboarding and Pages configuration. |
@@ -155,7 +155,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Open [the local portfolio](http://127.0.0.1:8000/). If the Git origin changes,
 run `python scripts/build_portfolio_data.py --configure-github` to refresh links
-and print the default Pages URL. After release approval, pass validation before
-merging the reviewed changes to `main`. Choose **Settings → Pages
-→ Deploy from a branch → main → /docs → Save**.
+and print the default Pages URL. Set the publishing source in **Settings → Pages
+→ Build and deployment → Source → GitHub Actions**. The workflow deploys
+`docs/` after validation passes on a push or manual run from `main`.
 [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
