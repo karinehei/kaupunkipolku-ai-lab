@@ -142,10 +142,12 @@ export function renderV2(data, ui) {
       && (decision === 'all' || (row.type === 'evaluator' && row.deterministicResult === decision)));
     count.textContent = t('shown') + ' · ' + visible.length + '/' + rows.length;
     benchTable.replaceChildren(visible.length
-      ? table(t('benchmarkCases'), ['ID', t('categoryFilter'), t('unit'), t('evidence'), t('decisionFilter')],
+      ? node('div', table(t('benchmarkCases'), ['ID', t('categoryFilter'), t('unit'), t('evidence'), t('decisionFilter')],
         visible.map((row) => [row.id, t('category_' + row.category), t('unit_' + row.type),
           t(row.assessmentPending ? 'pending' : 'complete'),
-          row.deterministicResult ? tag(row.deterministicResult) : t('benchmarkNotRun')]))
+          row.deterministicResult ? tag(row.deterministicResult) : t('benchmarkNotRun')])), {
+        class: 'bench-table-scroll', role: 'region', 'aria-label': t('benchmarkCases'), tabindex: '0',
+      })
       : node('p', t('noCases')));
   }
   filterBar.addEventListener('change', filteredRows);

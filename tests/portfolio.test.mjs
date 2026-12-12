@@ -196,6 +196,14 @@ for (const [width, height] of viewports) {
         }))];
       });
       assert.deepEqual(overflow, [], 'The page overflows when text is enlarged to 200%');
+      if (width === 390) {
+        const tableScroll = page.locator('.bench-table-scroll');
+        assert.ok(await tableScroll.evaluate((region) =>
+          region.scrollWidth > region.clientWidth && region.getBoundingClientRect().right <= innerWidth,
+        ), 'The enlarged benchmark table must scroll within the viewport');
+        await tableScroll.press('ArrowRight');
+        await page.waitForFunction(() => document.querySelector('.bench-table-scroll').scrollLeft > 0);
+      }
       await enlarged.evaluate((style) => style.remove());
       await page.reload();
       assert.match(await page.locator('#selected-case').innerText(), /^A05/);
