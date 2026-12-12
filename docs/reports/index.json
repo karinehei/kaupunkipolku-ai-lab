@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "reports": [
+    {
+      "id": "copilot",
+      "originalStatus": "unavailable",
+      "summary": "./reports/index.html#copilot",
+      "coverage": "copilotCoverage"
+    },
+    {
+      "id": "gemini",
+      "originalStatus": "unavailable",
+      "summary": "./reports/index.html#gemini",
+      "coverage": "geminiCoverage"
+    },
+    {
+      "id": "assurance",
+      "originalStatus": "unavailable",
+      "summary": "./reports/index.html#assurance",
+      "coverage": "assuranceCoverage"
+    }
+  ]
+}

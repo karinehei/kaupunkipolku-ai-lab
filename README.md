@@ -293,6 +293,38 @@ Ehdotetut GitHub-aiheet ovat `ai-assurance`, `llm-evaluation`,
 `responsible-ai`, `ai-engineering`, `json-schema`, `govtech`, `python`,
 `human-in-the-loop`, `ai-governance` ja `github-pages`.
 
+## 13. V2.1 näyttö ja kokeellinen arviointi
+
+[V2.1-toteutusraportti](V2.1-IMPLEMENTATION.md) kuvaa uuden koeajopolun ja
+[näyttöluettelo](evidence/evidence-inventory.json) erottaa tiedostojen
+eheyden arvioijamallin alkuperästä. [Tekniset yhteenvedot](docs/reports/index.html)
+perustuvat repositorion näyttöön. Alkuperäisten kolmen moduuliraportin
+saatavuus on merkitty erikseen.
+
+Käynnistä pilotti komennolla `python scripts/run_benchmark.py --prepare-batch --limit 5`.
+Tarkista paikallinen eteneminen komennolla `python scripts/run_benchmark.py --status`.
+[Kokeen työnkulku](evaluation/benchmark/README.md) kuvaa raakatulosten tuonnin,
+rakennetarkistuksen, sokkoutetun semanttisen arvion, V2-auditoinnin ja ihmisen
+arvioinnin. [Menetelmäkuvaus](evaluation/benchmark/METHODOLOGY.md) määrittelee
+mittarit, nimittäjät ja puuttuvan näytön käsittelyn.
+
+Paikalliset koeajot säilyvät versiohallinnasta poissuljetussa hakemistossa.
+Portfolion luvut käyttävät deterministisiä kontrolleja ja vain erikseen
+hyväksyttyjä, tarkistussummalla kiinnitettyjä kuitteja. Raakavasteita ei
+julkaista automaattisesti. A01–A05-historia säilyy omana V1-toistona.
+
+```text
+python -m unittest discover -s tests -p "test_*.py" -v
+python scripts/build_evidence_inventory.py --check
+python scripts/build_v2_data.py --check
+npm test
+```
+
+Firefoxin ja WebKitin lisätarkistuksiin asenna selaimet komennolla
+`npx playwright install firefox webkit`, aseta ympäristömuuttuja
+`PORTFOLIO_CROSS_BROWSERS=1` ja aja `npm test`. Valitse yksittäinen
+lisäselain arvolla `firefox` tai `webkit`.
+
 ## Lisenssi
 
 Copyright © 2026 Karine Heinonen. [Apache License 2.0](LICENSE).

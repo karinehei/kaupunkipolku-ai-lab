@@ -8,6 +8,11 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
+PUBLIC_FILES = {
+    ".nojekyll", "LICENSE.txt", "index.html", "styles.css", "app.js", "policy.js", "v2.js",
+    "assets/architecture.svg", "assets/favicon.svg", "data/audit-results.json", "data/project-metadata.json",
+    "data/translations.json", "data/v2.json", "reports/index.html", "reports/index.json",
+}
 
 
 class Page(HTMLParser):
@@ -30,6 +35,9 @@ class Page(HTMLParser):
 
 
 def main():
+    actual = {path.relative_to(DOCS).as_posix() for path in DOCS.rglob("*") if path.is_file()}
+    if actual != PUBLIC_FILES or any(path.is_symlink() for path in DOCS.rglob("*")):
+        raise ValueError(f"Unexpected public bundle contents: {sorted(actual ^ PUBLIC_FILES)}")
     page = Page()
     page.feed((DOCS / "index.html").read_text(encoding="utf-8"))
     scripts = [path.read_text(encoding="utf-8") for path in DOCS.glob("*.js")]
@@ -52,6 +60,12 @@ def main():
     dictionary = json.loads((DOCS / "data/translations.json").read_text(encoding="utf-8"))
     data = json.loads((DOCS / "data/audit-results.json").read_text(encoding="utf-8"))
     supplement = json.loads((DOCS / "data/v2.json").read_text(encoding="utf-8"))
+    reports = Page()
+    reports.feed((DOCS / "reports/index.html").read_text(encoding="utf-8"))
+    for entry in supplement["documentation"]:
+        reference = urlsplit(entry["summary"])
+        if reference.path != "./reports/index.html" or reference.fragment not in reports.ids:
+            raise ValueError(f"Missing report section: {entry['id']}")
     metadata = json.loads((DOCS / "data/project-metadata.json").read_text(encoding="utf-8"))
     keys = page.labels | set(re.findall(r"\b(?:t|heading)\('(\w+)'\)", script))
     if keys - dictionary["labels"].keys():

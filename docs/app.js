@@ -186,11 +186,23 @@ function jsonViewer(title, value, key) {
 }
 
 function evidenceLinks(item) {
+  const provenance = v2?.provenance?.[item.id];
   return fields([
     [t('responseFile'), sourceLink(item.source.response, item.source.response, evidenceRef)],
     [t('rawFile'), sourceLink(item.source.raw, item.source.raw, evidenceRef)],
     [t('reviewedFile'), sourceLink(item.source.reviewed, item.source.reviewed, evidenceRef)],
     [t('verified'), node('code', item.source.sha256)],
+    [t('historicalPolicy'), 'V1'],
+    [t('evidenceInventory'), sourceLink('evidence/evidence-inventory.json', t('evidenceInventory'))],
+    ...(provenance ? [
+      [t('sourceCommit'), node('code', provenance.source_commit)],
+      [t('provenanceStatus'), t('provenanceUnverified')],
+      [t('modelIdentifier'), provenance.model_identifier ?? t('executionUnknown')],
+      [t('promptVersion'), provenance.prompt_version ?? t('executionUnknown')],
+      [t('knowledgeVersion'), provenance.knowledge_version ?? t('executionUnknown')],
+      [t('executionDate'), provenance.execution_date ?? t('executionUnknown')],
+      [t('executionEnvironment'), provenance.execution_environment ?? t('executionUnknown')],
+    ] : []),
   ]);
 }
 
@@ -347,11 +359,16 @@ function renderSupportingContent() {
   put('#metrics', metrics.map(([label, value]) => node('div', [
     node('dt', label), node('dd', String(value)),
   ], {class: 'metric'})));
-  put('#report-list', dictionary.reports.map(([label, key]) => node('article', [
-    node('h3', label === 'AI Assurance' ? t('assurance') : label),
-    node('p', t('unavailable'), {class: 'availability'}),
-    sourceList(dictionary.architecture[key][6]),
-  ], {class: 'card'})));
+  put('#report-list', dictionary.reports.map(([label, key]) => {
+    const report = v2?.documentation?.find(({id}) => id === (key === 'semantic' ? 'assurance' : key));
+    return node('article', [
+      node('h3', label === 'AI Assurance' ? t('assurance') : label),
+      node('p', t('unavailable'), {class: 'availability'}),
+      report ? node('p', t(report.coverage)) : null,
+      report ? node('p', node('a', t('reportSummary') + ' · ' + label, {href: report.summary})) : null,
+      sourceList(dictionary.architecture[key][6]),
+    ], {class: 'card'});
+  }));
   put('#governance-content', dictionary.governance.map((items, index) => node('article', [
     node('h3', t(index === 0 ? 'govControls' : 'govLimits')), list(items.map(translated)),
   ], {class: 'card'})));

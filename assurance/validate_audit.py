@@ -43,7 +43,10 @@ def load(path):
 
 
 def load_source_registry(path):
-    policy = path.read_text(encoding='utf-8-sig')
+    return source_registry(path.read_text(encoding='utf-8-sig'))
+
+
+def source_registry(policy):
     entries = re.findall(r'(?m)^- (S[123]) — .*?: (https?://\S+)\s*$', policy)
     registry = dict(entries)
     if len(entries) != 3 or set(registry) != {'S1', 'S2', 'S3'}:

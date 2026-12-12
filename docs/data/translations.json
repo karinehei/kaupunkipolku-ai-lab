@@ -1,5 +1,169 @@
 {
   "labels": {
+    "evidenceInventory": [
+      "Evidence inventory",
+      "Näyttöluettelo"
+    ],
+    "methodology": [
+      "Evaluation methodology",
+      "Arviointimenetelmä"
+    ],
+    "executionUnknown": [
+      "Unknown",
+      "Ei tiedossa"
+    ],
+    "sourceCommit": [
+      "Source commit",
+      "Lähdecommit"
+    ],
+    "modelIdentifier": [
+      "Evaluator model",
+      "Arvioijamalli"
+    ],
+    "promptVersion": [
+      "Prompt version",
+      "Kehoteversio"
+    ],
+    "knowledgeVersion": [
+      "Knowledge bundle version",
+      "Tietopohjan versio"
+    ],
+    "executionDate": [
+      "Execution date",
+      "Suoritusaika"
+    ],
+    "executionEnvironment": [
+      "Execution environment",
+      "Suoritusympäristö"
+    ],
+    "provenanceStatus": [
+      "Evaluator provenance",
+      "Arvioijan alkuperä"
+    ],
+    "provenanceUnverified": [
+      "Provenance unverified",
+      "Alkuperää ei ole todennettu"
+    ],
+    "reportSummary": [
+      "Repository-based technical summary",
+      "Repositorioon perustuva tekninen yhteenveto"
+    ],
+    "copilotCoverage": [
+      "Documented concept. No runtime evidence or configuration export.",
+      "Dokumentoitu konsepti. Ajonaikainen näyttö ja määritysvienti puuttuvat."
+    ],
+    "geminiCoverage": [
+      "Archived responses and structural validation. Provider identity remains unverified.",
+      "Arkistoidut vasteet ja rakenteellinen validointi. Palveluntarjoajaa ei ole todennettu."
+    ],
+    "assuranceCoverage": [
+      "Reproducible historical audit results. Evaluator identity and independence remain unverified.",
+      "Toistettavat historialliset auditointitulokset. Arvioijan mallia ja riippumattomuutta ei ole todennettu."
+    ],
+    "recordedVerified": [
+      "Approved, integrity-checked receipt",
+      "Hyväksytty ja eheystarkistettu kuitti"
+    ],
+    "fixtureOnly": [
+      "Designed fixture only",
+      "Vain suunniteltu testitapaus"
+    ],
+    "deterministicVerified": [
+      "Deterministically verified",
+      "Varmennettu deterministisesti"
+    ],
+    "fixtureValidated": [
+      "Validated fixtures",
+      "Validoidut testitapaukset"
+    ],
+    "auditsValidated": [
+      "Validated audits",
+      "Validoidut auditoinnit"
+    ],
+    "executionStatus": [
+      "Execution status",
+      "Suoritustila"
+    ],
+    "municipalDomain": [
+      "Municipal domain",
+      "Kuntapalvelun aihealue"
+    ],
+    "verificationFilter": [
+      "Verification status",
+      "Varmennustila"
+    ],
+    "criticalFilter": [
+      "Critical finding",
+      "Kriittinen havainto"
+    ],
+    "benchOutcome": [
+      "Recorded or deterministic result",
+      "Tallennettu tai deterministinen tulos"
+    ],
+    "metricDenominator": [
+      "Metric and denominator",
+      "Mittari ja nimittäjä"
+    ],
+    "deterministicConsistency": [
+      "Deterministic controls matching expectations",
+      "Odotukset täyttävät deterministiset kontrollit"
+    ],
+    "classificationMetric": [
+      "Classification accuracy",
+      "Luokittelutarkkuus"
+    ],
+    "criticalRecallMetric": [
+      "Critical-error recall",
+      "Kriittisten virheiden saanti"
+    ],
+    "metricsUnavailable": [
+      "Needs approved paired judgments and eligible denominators.",
+      "Tarvitaan hyväksyttyjä arviointipareja ja soveltuva nimittäjä."
+    ],
+    "publicOnly": [
+      "Counts use approved receipts and deterministic controls. Local experimental runs are private.",
+      "Luvut perustuvat hyväksyttyihin kuitteihin ja deterministisiin kontrolleihin. Paikalliset koeajot ovat yksityisiä."
+    ],
+    "domain_infrastructure": [
+      "Infrastructure",
+      "Infrastruktuuri"
+    ],
+    "domain_transport": [
+      "Transport",
+      "Liikenne"
+    ],
+    "domain_culture": [
+      "Culture and libraries",
+      "Kulttuuri ja kirjastot"
+    ],
+    "domain_education": [
+      "Education",
+      "Koulutus"
+    ],
+    "domain_digital": [
+      "Digital services",
+      "Digipalvelut"
+    ],
+    "domain_environment": [
+      "Environment",
+      "Ympäristö"
+    ],
+    "domain_general": [
+      "General municipal services",
+      "Yleiset kuntapalvelut"
+    ],
+    "domain_formal": [
+      "Formal requests",
+      "Viralliset asiat"
+    ],
+    "domain_cross_service": [
+      "Cross-service",
+      "Useita palveluja"
+    ],
+    "domain_unspecified": [
+      "Unspecified domain",
+      "Määrittelemätön aihealue"
+    ],
     "benchmarkProtocol": [
       "Benchmark protocol and denominators",
       "Vertailutestin protokolla ja nimittäjät"
@@ -9,8 +173,8 @@
       "Auditointipäätös"
     ],
     "statusDeployment": [
-      "Deployment configured · V2 run pending",
-      "Julkaisu määritetty · V2-ajo odottaa"
+      "Deployment configured",
+      "Julkaisu määritetty"
     ],
     "historicalPolicy": [
       "Historical policy version",
@@ -1253,8 +1417,8 @@
         ".github/workflows/validation.yml"
       ],
       [
-        "The hosted V2 workflow run awaits publication.",
-        "V2-työnkulun GitHub-ajo odottaa julkaisua."
+        "Hosted validation applies only to the commit it tested.",
+        "GitHub-validointi koskee vain tarkistettua committia."
       ]
     ],
     "pages": [
@@ -1286,8 +1450,8 @@
         ".github/workflows/validation.yml"
       ],
       [
-        "The V2 deployment has not been run.",
-        "V2-julkaisua ei ole käynnistetty."
+        "Each deployment publishes the validated revision. A separate smoke test verifies the live page.",
+        "Jokainen julkaisu tuo näkyviin validoidun version. Julkaistu sivu tarkistetaan erillisellä savutestillä."
       ]
     ],
     "question": [

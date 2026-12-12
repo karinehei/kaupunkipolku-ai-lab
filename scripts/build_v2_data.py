@@ -8,12 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from assurance.audit_policy import decide, policy_input
+from scripts.build_evidence_inventory import EVIDENCE_COMMIT, inventory, report_index
 from scripts.build_portfolio_data import MANIFEST, build, json_bytes, load, write_output
-from scripts.run_benchmark import policy_examples, run
-
-# All pinned evidence paths are present at this public repository commit.
-EVIDENCE_COMMIT = "ae336aeaaf62736df7f83a6b23b6ccaa3250d452"
-
+from scripts.run_benchmark import policy_examples, public_status, run
 
 def supplement():
     legacy = build()["cases"]
@@ -26,12 +23,17 @@ def supplement():
         "historicalMatched": len(legacy),
         "showcaseCorrection": "A05",
         "a05Manifest": a05,
+        "documentation": report_index(),
+        "provenance": {record["evidence_id"].split("-")[0]: {
+            key: record[key] for key in ("source_commit", "model_identifier", "prompt_version", "knowledge_version",
+                                         "execution_date", "execution_environment", "provenance_status")
+        } for record in inventory(legacy)["records"] if record["evidence_type"] == "raw_assessment"},
         "recomputed": {
             item["id"]: decide(policy_input({"review": item["review"], "structure_score": item["scores"]["structure"]}))
             for item in legacy
         },
         "policy": policy,
-        "benchmark": run(policy["examples"], positive["response"]),
+        "benchmark": public_status(run(policy["examples"], positive["response"])),
     }
 
 
