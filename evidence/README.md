@@ -7,9 +7,13 @@ Git commit links locate the archived files. A timestamp in a report directory
 identifies the archive path and does not establish a provider execution date.
 No provider, exact model, version, prompt digest, knowledge version,
 execution timestamp, platform context, or independent reviewer attribution
-has been recovered for the five historical semantic assessments. The Gemini
-association is the repository's module context, not a confirmed model identity.
-The current technical summaries explicitly identify missing originals.
+has been recovered for the five historical semantic assessments. Owners' reports
+of Microsoft Copilot, Google Gemini and Claude Projects use are recorded at
+platform level in the same inventory. Archived responses and deterministic
+validation remain distinct record types. The Claude configuration described by
+the owner on 12 December 2026 has no supplied screenshot file or digest.
+It does not fill the historical model metadata. See the [platform assessment](../PLATFORM-PROVENANCE.md)
+and [technical summaries](../docs/reports/index.html) for the available evidence.
 
 Future executions bind the imported output to a prepared package with its
 prompt identifier and SHA-256, input identifier (the private run's case ID) and
@@ -31,8 +35,8 @@ provider metadata.
   deterministic validation outcome. Keep any screenshots or transcripts
   private until independently reviewed for identifying information.
 - Identify the source, collection method, reviewer and explicit publication
-  decision for every retained artifact. Current evidence supports a concept
-  only; no runtime export or independently verified execution is available.
+  decision for every retained artifact. The owner reports developing a Copilot
+  prototype. Runtime exports and independently verified executions are unavailable.
 
 ## Release control
 

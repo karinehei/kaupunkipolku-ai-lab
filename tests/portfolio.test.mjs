@@ -110,7 +110,8 @@ for (const [width, height] of viewports) {
       await page.keyboard.press('Enter');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
       await page.locator('.hero a[href="#lab"]').click();
-      assert.equal(new URL(page.url()).hash, '#lab');
+      await page.waitForURL('**/#lab');
+      await page.locator('body[data-journey=technical]').waitFor();
       assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
       if (width === 1440) {
         await page.locator('#lab').screenshot({
@@ -125,7 +126,9 @@ for (const [width, height] of viewports) {
         await page.keyboard.press('Escape');
         assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
         await page.locator('#menu').press('Enter');
-        await page.locator('#primary-nav a[href="#architecture"]').press('Enter');
+        const architecture = page.locator('#primary-nav a[href="#architecture"]');
+        await architecture.waitFor();
+        await architecture.press('Enter');
         assert.equal(await page.evaluate(() => document.activeElement.id), 'architecture');
       }
       for (const component of await page.locator('[data-component]').all()) {
@@ -331,6 +334,42 @@ test('executive summary is bilingual, linked and printable to one A4 page per la
       assert.match(pdf, /\/StructTreeRoot/);
       await page.emulateMedia({media: 'screen'});
     }
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+});
+
+test('bilingual platform evidence separates archived assessments from current configuration', {timeout: 20000}, async () => {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}});
+  try {
+    const errors = recordErrors(page);
+    await page.goto(url + '?case=A05#lab');
+    await page.locator('#selected-case').waitFor();
+    const overview = page.locator('[data-t=platformDetails]');
+    await overview.press('Enter');
+    for (const [module, name, report] of [
+      ['copilot', 'Microsoft Copilot', 'copilot'],
+      ['gemini', 'Google Gemini', 'gemini'],
+      ['semantic', 'Anthropic Claude', 'assurance'],
+    ]) {
+      assert.match(await overview.locator('..').innerText(), new RegExp(name));
+      const section = page.locator('#module-list [data-module=' + module + ']');
+      await section.locator('summary').press('Enter');
+      assert.match(await section.innerText(), new RegExp(name));
+      assert.equal(await section.locator('a[href$="#' + report + '"]').getAttribute('href'), './reports/index.html#' + report);
+    }
+    const claude = page.locator('[data-module=semantic]');
+    assert.match(await claude.innerText(), /Sonnet 5\.5.*Moderate.*screenshot file was unavailable.*assessment remains unknown/s);
+    assert.doesNotMatch(await page.locator('#case-panel').innerText(), /Sonnet 5\.5/);
+    await page.locator('[data-lang=fi]').click();
+    assert.match(await claude.innerText(), /12\.12\.2026.*Sonnet 5\.5.*mallikohtainen alkuperä ei ole tiedossa/s);
+    await page.locator('[data-component=guard]').press('Enter');
+    assert.match(await page.locator('#architecture-detail h3').innerText(), /Python/);
+    await page.locator('[data-component=copilot]').press('Enter');
+    assert.match(await page.locator('#architecture-detail').innerText(), /projektin omistajan mukaan/);
+    await claude.locator('a[href$="#assurance"]').press('Enter');
+    await page.waitForURL('**/reports/index.html#assurance');
+    await page.locator('#assurance summary').press('Enter');
+    assert.match(await page.locator('#assurance details p[lang=fi]').innerText(), /Historiallisten A01–A05-arviointien malliversiot eivät ole tiedossa/);
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
 });

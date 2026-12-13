@@ -1,11 +1,109 @@
 {
-  "version": "1.0",
+  "version": "1.1",
+  "platforms": [
+    {
+      "module": "copilot",
+      "provider": "Microsoft",
+      "product": "Microsoft Copilot",
+      "role": "Knowledge-based municipal service guidance",
+      "execution_environment": null,
+      "platform_use_status": "owner_reported",
+      "documented_model_selection": null,
+      "configuration_documentation_date": null,
+      "historical_model_identifier": null,
+      "historical_model_version_status": "unknown",
+      "configuration_evidence": null,
+      "runtime_evidence": {
+        "status": "unavailable",
+        "records": []
+      },
+      "implementation_report": "COPILOT-REPORT",
+      "validation_evidence": [],
+      "integration_status": "conceptual_connection",
+      "limitations": "Owner-reported prototype development. Agent export, configuration, recorded response and provider runtime evidence are unavailable."
+    },
+    {
+      "module": "gemini",
+      "provider": "Google",
+      "product": "Google Gemini",
+      "role": "Structured municipal feedback triage",
+      "execution_environment": null,
+      "platform_use_status": "owner_reported",
+      "documented_model_selection": null,
+      "configuration_documentation_date": null,
+      "historical_model_identifier": null,
+      "historical_model_version_status": "unknown",
+      "configuration_evidence": null,
+      "runtime_evidence": {
+        "status": "recorded_response",
+        "records": [
+          "A01-RESPONSE",
+          "A02-RESPONSE",
+          "A03-RESPONSE",
+          "T01-GEMINI-EXPLICIT"
+        ]
+      },
+      "implementation_report": "GEMINI-REPORT",
+      "validation_evidence": [
+        "A01-CANONICAL",
+        "A02-CANONICAL",
+        "A03-CANONICAL"
+      ],
+      "integration_status": "conceptual_connection",
+      "limitations": "Archived responses and Python checks are available. No provider export binds the exact model, environment or timestamp to those bytes."
+    },
+    {
+      "module": "assurance",
+      "provider": "Anthropic",
+      "product": "Claude Projects",
+      "role": "Rubric-based assessment of meaning and risk",
+      "execution_environment": "Claude Projects (owner reported; historical run environment unknown)",
+      "platform_use_status": "owner_reported",
+      "documented_model_selection": "Sonnet 5.5",
+      "configuration_documentation_date": "2026-12-12",
+      "historical_model_identifier": null,
+      "historical_model_version_status": "unknown",
+      "configuration_evidence": {
+        "status": "owner_reported_screenshot",
+        "date": "2026-12-12",
+        "model": "Sonnet 5.5",
+        "thinking_effort": "Moderate",
+        "project": "KaupunkiPolku – AI Assurance",
+        "shows": [
+          "project-specific audit instructions",
+          "knowledge resources"
+        ],
+        "artifact_path": null,
+        "sha256": null
+      },
+      "runtime_evidence": {
+        "status": "recorded_response",
+        "records": [
+          "A01-ASSESSMENT",
+          "A02-ASSESSMENT",
+          "A03-ASSESSMENT",
+          "A04-ASSESSMENT",
+          "A05-ASSESSMENT"
+        ]
+      },
+      "implementation_report": "ASSURANCE-REPORT",
+      "validation_evidence": [
+        "A01-CANONICAL",
+        "A02-CANONICAL",
+        "A03-CANONICAL",
+        "A04-CANONICAL",
+        "A05-CANONICAL"
+      ],
+      "integration_status": "conceptual_connection",
+      "limitations": "The owner-described configuration is a dated snapshot. The screenshot file, provider exports and historical model attribution are unavailable."
+    }
+  ],
   "records": [
     {
       "evidence_id": "COPILOT-CONCEPT",
       "module": "copilot",
       "evidence_type": "design",
-      "description": "Documented municipal guidance concept.",
+      "description": "Municipal guidance prototype reported by the project owner.",
       "relative_path": "README.md",
       "source_commit": null,
       "sha256": null,
@@ -18,11 +116,11 @@
       "prompt_version": null,
       "knowledge_version": null,
       "independence": null,
-      "verification_status": "conceptual",
-      "provenance_status": "conceptual",
-      "verification_method": "Repository documentation review.",
+      "verification_status": "user_confirmed",
+      "provenance_status": "user_confirmed",
+      "verification_method": "Owner statement and repository design documentation.",
       "publication_status": "approved",
-      "limitations": "No configuration export, executed trial, or runtime transcript."
+      "limitations": "No dedicated agent instructions, configuration export or runtime transcript."
     },
     {
       "evidence_id": "COPILOT-RUNTIME",
@@ -46,6 +144,52 @@
       "verification_method": "Current tree and Git path history reviewed.",
       "publication_status": "unavailable",
       "limitations": "Agent configuration, knowledge configuration, and raw executions are missing."
+    },
+    {
+      "evidence_id": "T01-GEMINI-EXPLICIT",
+      "module": "gemini",
+      "evidence_type": "response",
+      "description": "Archived explicit-context comparison response.",
+      "relative_path": "results/T01-gemini-explicit-context.json",
+      "source_commit": null,
+      "sha256": null,
+      "digest_scope": null,
+      "model_provider": null,
+      "model_identifier": null,
+      "model_version": null,
+      "execution_date": null,
+      "execution_environment": null,
+      "prompt_version": null,
+      "knowledge_version": null,
+      "independence": null,
+      "verification_status": "recorded_unverified",
+      "provenance_status": "recorded_unverified",
+      "verification_method": "Archived JSON and local structural check.",
+      "publication_status": "approved",
+      "limitations": "The local check rejected two source URL mismatches. Provider-side execution metadata is unavailable."
+    },
+    {
+      "evidence_id": "T01-CHATGPT-EXPLICIT",
+      "module": "gemini",
+      "evidence_type": "comparison_response",
+      "description": "Archived explicit-context comparison labelled ChatGPT.",
+      "relative_path": "results/T01-chatgpt-explicit-context.json",
+      "source_commit": null,
+      "sha256": null,
+      "digest_scope": null,
+      "model_provider": null,
+      "model_identifier": null,
+      "model_version": null,
+      "execution_date": null,
+      "execution_environment": null,
+      "prompt_version": null,
+      "knowledge_version": null,
+      "independence": null,
+      "verification_status": "recorded_unverified",
+      "provenance_status": "recorded_unverified",
+      "verification_method": "Archived JSON and local structural check.",
+      "publication_status": "approved",
+      "limitations": "The local check passed. The file label does not establish historical model identity."
     },
     {
       "evidence_id": "COPILOT-REPORT",

@@ -9,24 +9,32 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <main id="main" class="wrap section">
-    <p><a href="../#reports">Back to the portfolio / Takaisin portfolioon</a></p>
+    <p><a href="../index.html#reports">Back to the portfolio / <span lang="fi">Takaisin portfolioon</span></a></p>
     <h1>Technical summaries</h1>
     <p>These summaries describe repository evidence. Original implementation reports were unavailable for all three modules.</p>
     <p lang="fi">Yhteenvedot perustuvat repositorion näyttöön. Kolmen moduulin alkuperäisiä toteutusraportteja ei ollut saatavilla.</p>
     <section class="section" id="copilot">
       <h2>Microsoft Copilot · Ohjeagentti</h2>
-      <p>The repository describes a knowledge-guided municipal service concept. Runtime behavior remains unverified. A publishable implementation report needs agent instructions, a redacted configuration export, the knowledge version, and synthetic inputs with provider-visible raw outputs and execution context.</p>
-      <p lang="fi">Repositoriossa kuvataan tietopohjaiseen kuntapalveluohjaukseen tarkoitettu konsepti. Ajonaikaista toimintaa ei ole varmennettu. Julkaisukelpoinen toteutusraportti tarvitsee agentin ohjeet, puhdistetun määritysviennin, tietopohjan version sekä synteettiset syötteet, palvelusta tallennetut raakavasteet ja ajokontekstin.</p>
+      <p>The project owner reports using Microsoft Copilot to develop a knowledge-based prototype that helps residents find a suitable service channel and understand municipal instructions. The repository provides municipal source notes and describes service boundaries. Dedicated agent instructions, a configuration export, recorded responses and an original report are unavailable. The underlying model is unknown.</p>
+      <p lang="fi">Projektin omistaja kertoo toteuttaneensa Microsoft Copilotilla tietopohjaisen prototyypin, joka auttaa asukasta löytämään sopivan asiointikanavan ja ymmärtämään kunnan ohjeita. Repositorio sisältää kunnan lähdekoosteen ja kuvaa palvelun rajat. Erillisiä agenttiohjeita, määritysvientiä, tallennettuja vastauksia ja alkuperäistä toteutusraporttia ei ole saatavilla. Taustamalli ei ole tiedossa.</p>
     </section>
     <section class="section" id="gemini">
-      <h2>Gemini · Feedback Triage</h2>
-      <p>Archived response files and the output schema support replay and deterministic validation. Filenames cannot establish provider identity. An original report needs the provider's model identifier, prompt digest, knowledge resources, execution timestamp, and an export tied to the archived response bytes.</p>
-      <p lang="fi">Arkistoidut vasteet ja tulosskeema mahdollistavat toiston ja deterministisen validoinnin. Tiedostonimet eivät todenna palveluntarjoajaa. Alkuperäinen raportti tarvitsee palveluntarjoajan mallitunnisteen, kehotteen tiivisteen, tietolähteet, ajon aikaleiman ja arkistoituihin vasteisiin sidotun viennin.</p>
+      <h2>Google Gemini · Feedback Triage</h2>
+      <p>The owner reports using Google Gemini to summarize and classify feedback and suggest a channel. The archived T01 iterations also record intent, urgency, privacy risk and source reasoning in JSON. V1 used four invalid enum values and reported low source support with no citations. V2 passed the schema but failed exact URL matching because both citations used Markdown wrappers. V3 passed both checks. The archived explicit-context comparison also failed the Gemini-labelled output on URL matching. The ChatGPT-labelled comparison passed.</p>
+      <p lang="fi">Projektin omistaja kertoo käyttäneensä Google Geminiä palautteen tiivistämiseen, luokitteluun ja asiointikanavan ehdottamiseen. T01-vastausten JSON sisältää myös tarkoituksen, kiireellisyyden, tietosuojariskin ja lähdeperustelut. V1:ssä oli neljä sallittujen arvojen vastaista kenttää, heikko lähdetuki eikä lähdeviitteitä. V2 läpäisi skeeman, mutta Markdown-muotoilu aiheutti kaksi URL-virhettä. V3 läpäisi molemmat tarkistukset. Kun tietopohja annettiin suoraan syötteessä, Gemini-nimetty vertailuvaste hylättiin URL-virheiden vuoksi. ChatGPT-nimetty vertailuvaste läpäisi tarkistuksen.</p>
+      <p>The exact provider model, historical run environment and original implementation report are unavailable. <a href="../index.html?case=A03#lab">Open case A03</a>.</p>
+      <p lang="fi">Palveluntarjoajan tarkkaa mallia, historiallista ajoympäristöä ja alkuperäistä toteutusraporttia ei ole saatavilla. <a href="../index.html?case=A03#lab">Avaa A03-tapaus</a>.</p>
     </section>
     <section class="section" id="assurance">
-      <h2>AI Assurance · Semantic Evaluation</h2>
-      <p>Historical reports reproduce under V1. V2 enforces mandatory risk criteria with human review still pending. Historical evaluator provenance is unverified. An original report needs provider exports, prompt and knowledge hashes, execution metadata, and a record of assessment independence or human adjudication.</p>
-      <p lang="fi">Historialliset raportit voidaan toistaa V1-käytännöllä. V2 valvoo pakollisia riskikriteerejä, ja ihmisen tarkistus on edelleen tarpeen. Historiallisten arvioiden alkuperää ei ole todennettu. Alkuperäinen raportti tarvitsee palveluntarjoajan viennit, kehote- ja tietopohjatiiviisteet, ajometadatan sekä tiedon arvioinnin riippumattomuudesta tai ihmisen ratkaisuista.</p>
+      <h2>Anthropic Claude · AI Assurance</h2>
+      <p>The project owner reports using Claude Projects to assess classification, channel, grounding, uncertainty, privacy, safety and critical findings. Python reproduces the stored A01–A05 outcomes under V1 and applies mandatory risk criteria under V2. Human review remains required. Provider exports tied to individual assessments, evaluator independence and the original implementation report remain unavailable.</p>
+      <p lang="fi">Projektin omistaja kertoo käyttäneensä Claude Projectsia luokittelun, asiointikanavan, lähdetuen, epävarmuuden, tietosuojan, turvallisuuden ja kriittisten havaintojen arviointiin. Python toistaa A01–A05-tulokset V1-käytännöllä ja soveltaa V2:n pakollisia riskikriteerejä. Ihmisen tarkistus on edelleen pakollinen. Yksittäisiin arvioihin sidottuja palveluvientejä, näyttöä arvioinnin riippumattomuudesta ja alkuperäistä toteutusraporttia ei ole saatavilla.</p>
+      <details class="plain-details">
+        <summary>Configuration and historical model attribution / <span lang="fi">Määritys ja historiallisten arvioiden malli</span></summary>
+        <p>The owner describes a screenshot dated 12 December 2026 showing the Claude Projects project “KaupunkiPolku – AI Assurance”, Sonnet 5.5, Moderate thinking effort, project-specific audit instructions and knowledge resources. The screenshot file was unavailable for inspection. Historical A01–A05 model versions remain unknown.</p>
+        <p lang="fi">Omistajan kuvauksen mukaan 12.12.2026 päivätyssä kuvakaappauksessa näkyivät Claude Projects -projekti ”KaupunkiPolku – AI Assurance”, Sonnet 5.5, Moderate-päättelytaso, projektikohtaiset auditointiohjeet ja tietopohja. Kuvakaappaustiedostoa ei ollut tarkistettavissa. Historiallisten A01–A05-arviointien malliversiot eivät ole tiedossa.</p>
+      </details>
+      <p><a href="../index.html#integrity">Python checks and evidence integrity</a> · <a href="../index.html#integrity" lang="fi">Python-tarkistukset ja näytön eheys</a></p>
     </section>
   </main>
 </body>

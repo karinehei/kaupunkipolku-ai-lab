@@ -83,8 +83,8 @@ def main():
     script = "\n".join(scripts)
     page.references.update(re.findall(r"['\"](\./[^'\"]+\.(?:js|json|svg|html))['\"]", script))
     local_urls = 0
-    for source in (DOCS / "index.html", DOCS / "executive-summary.html"):
-        for value in pages[source].references:
+    for source, parsed in pages.items():
+        for value in parsed.references:
             if re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", value):
                 continue
             reference = urlsplit(value)
@@ -109,6 +109,7 @@ def main():
             raise ValueError(f"Missing report section: {entry['id']}")
     metadata = json.loads((DOCS / "data/project-metadata.json").read_text(encoding="utf-8"))
     keys = page.labels | set(re.findall(r"\b(?:t|heading)\('(\w+)'\)", script))
+    keys.update(key + "Provenance" for key, *_ in dictionary["modules"])
     keys.update(("hideGuidance", "showGuidance", "employeeTitle", "guidanceTitle", "recordedLabel",
                  "illustrativeLabel", "benchmarkLink", "syntheticLink", "guidanceShown", "guidanceHidden",
                  "nextAction", "identified", "serviceChannel", "missingDetails", "possibleRisks", "humanReview"))

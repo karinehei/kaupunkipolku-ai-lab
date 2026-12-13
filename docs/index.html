@@ -55,6 +55,19 @@
         <div class="public-columns"><div><h3 data-t="about0Title">What is the problem?</h3><p data-t="about0Body">Residents can struggle to find the right service. Employees have to sort different kinds of feedback, and AI guidance can contain mistakes.</p></div>
           <div><h3 data-t="about1Title">What is the idea?</h3><p data-t="about1Body">AI could help interpret questions, suggest a service channel and prepare a preliminary recommendation.</p></div>
           <div><h3 data-t="about2Title">What makes it responsible?</h3><p data-t="about2Body">Recommendations are checked for unsupported claims, privacy risks and other problems. People remain responsible for decisions.</p></div></div>
+        <div class="plain-details">
+          <details>
+            <summary data-t="platformDetails">Platform roles in this project</summary>
+            <ul>
++              <li data-t="roleCopilot">Microsoft Copilot · Helps residents find the appropriate service channel and understand municipal guidance.</li>
+              <li data-t="roleGemini">Google Gemini · Drafts a category and routing recommendation for resident feedback.</li>
+              <li data-t="roleClaude">Anthropic Claude · Reviews recommendations for unsupported claims and other risks.</li>
+              <li data-t="rolePython">Python · Checks defined rules, evaluation calculations and file integrity.</li>
+              <li data-t="roleHuman">Human review · People make decisions and remain accountable for them.</li>
+            </ul>
+            <p><a href="#modules" data-t="platformRolesLink">See the modules and their evidence</a></p>
+          </details>
+        </div>
       </div>
     </section>
     <section class="section public-section tinted" id="citizen" aria-labelledby="citizen-title">
@@ -190,7 +203,7 @@
         <h2 id="faq-title" data-t="faqTitle">Frequently asked questions</h2>
         <div class="plain-details">
       <details><summary data-t="faq0Title">Is KaupunkiPolku an official municipal service?</summary><p data-t="faq0Body">It is an independent experimental portfolio project.</p></details>
-          <details><summary data-t="faq1Title">Does the website use live AI?</summary><p data-t="faq1Body">The public demonstration combines recorded evidence, illustrations and local software checks. It does not run live language models.</p></details>
+          <details><summary data-t="faq1Title">Does the website use live AI?</summary><p data-t="faq1Body">The project owner reports using Microsoft Copilot, Google Gemini and Claude Projects during development. The public website uses archived examples, illustrations and local software checks. It runs no live language models.</p></details>
           <details><summary data-t="faq2Title">Can I submit real feedback here?</summary><p data-t="faq2Body">Use your municipality’s official channel to send real feedback. The demo uses preset examples.</p></details>
           <details><summary data-t="faq3Title">Can AI make municipal service decisions?</summary><p data-t="faq3Body">The prototype demonstrates preliminary recommendations. A person retains responsibility for decisions.</p></details>
           <details><summary data-t="faq4Title">What happens if AI gives incorrect guidance?</summary><p data-t="faq4Body">Checks can flag or reject recommendations with problems in their format, content or risk profile.</p></details>
@@ -246,7 +259,7 @@
       <div class="wrap">
         <p class="eyebrow" data-t="lab">Interactive Lab</p><h2 data-t="labTitle">Replay the assurance cases</h2>
         <p class="lead" data-t="replay">Recorded test replay — no live AI calls.</p>
-        <p class="lead" data-t="evaluatorProvenance">Anthropic Claude was considered for semantic evaluation. The model behind the recorded A01–A05 assessments is unverified.</p>
+        <p class="lead" data-t="evaluatorProvenance">The project owner reports using Claude Projects for semantic evaluation. Explore the archived assessments and platform documentation below.</p>
         <p id="load-status" role="status" hidden></p>
         <div id="static-replay">
           <p data-t="staticReplay">A04 passed structural validation. The recorded audit rejected an unsupported repair guarantee. Human review remained required.</p>
@@ -261,7 +274,7 @@
     </section>
     <section class="wrap section" id="architecture">
       <p class="eyebrow" data-t="architecture">Architecture</p><h2 data-t="archTitle">A guided path from input to oversight</h2>
-      <p class="lead" data-t="archIntro">Explore each component. Dashed connectors show conceptual handoffs. The prototype combines local checks, recorded assessments and a manual review boundary.</p>
+      <p class="lead" data-t="archIntro">Explore the three AI modules, independent Python checks and mandatory human review. Dashed connectors show conceptual relationships or manual handoffs. The portfolio replays archived evidence.</p>
       <div id="architecture-legend" class="resource-strip"></div>
       <div class="arch-layout"><div id="architecture-flow" class="panel flow"></div><article id="architecture-detail" class="panel detail"></article></div>
       <div id="resources" class="resource-strip"></div>
@@ -280,7 +293,7 @@
       </div>
     </section>
     <section class="wrap section" id="modules">
-      <p class="eyebrow" data-t="modules">AI Modules</p><h2 data-t="moduleTitle">Three components, distinct responsibilities</h2>
+      <p class="eyebrow" data-t="modules">AI Modules</p><h2 data-t="moduleTitle">Three AI platforms, distinct responsibilities</h2>
       <div id="module-list" class="accordion"></div>
     </section>
     <section class="section tinted" id="policy">

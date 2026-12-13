@@ -1,5 +1,18 @@
 {
   "labels": {
+    "statusManual": ["Manual handoff between project artifacts","Aineisto siirretään käsin vaiheiden välillä"],
+    "statusOwner": ["Prototype development reported by the project owner","Prototyypin toteutus projektin omistajan mukaan"],
+    "platformDetails": ["Platform roles in this project","Alustojen roolit projektissa"],
+    "roleCopilot": ["Microsoft Copilot · Helps residents find the appropriate service channel and understand municipal guidance.","Microsoft Copilot · Auttaa asukkaita löytämään oikean asiointikanavan ja ymmärtämään kunnan ohjeita."],
+    "roleGemini": ["Google Gemini · Drafts a category and routing recommendation for resident feedback.","Google Gemini · Ehdottaa asukaspalautteelle luokkaa ja asiointikanavaa."],
+    "roleClaude": ["Anthropic Claude · Reviews recommendations for unsupported claims and other risks.","Anthropic Claude · Arvioi suosituksia ja etsii esimerkiksi perusteettomia väitteitä ja muita riskejä."],
+    "rolePython": ["Python · Checks defined rules, evaluation calculations and file integrity.","Python · Tarkistaa ennalta määritetyt säännöt, arviointilaskennan ja tiedostojen eheyden."],
+    "roleHuman": ["Human review · People make decisions and remain accountable for them.","Ihmisen tekemä tarkistus · Ihmiset tekevät päätökset ja vastaavat niistä."],
+    "platformRolesLink": ["See the modules and their evidence","Tutustu moduuleihin ja niiden näyttöön"],
+    "platformProvenance": ["Platform use and evidence","Alustan käyttö ja näyttö"],
+    "copilotProvenance": ["The project owner reports using Microsoft Copilot to develop this guidance prototype. Project knowledge resources are available. An agent export, dedicated instructions and provider run transcript are unavailable. The underlying model is unknown.","Projektin omistaja kertoo toteuttaneensa palveluohjauksen prototyypin Microsoft Copilotilla. Projektin tietopohja on saatavilla. Agenttivientiä, erillisiä agenttiohjeita ja palvelussa tallennettua ajotallennetta ei ole saatavilla. Taustamalli ei ole tiedossa."],
+    "geminiProvenance": ["The owner reports using Google Gemini for feedback triage. Archived responses reproduce the Python checks. The exact model, historical execution environment and provider-bound timestamps are unknown.","Projektin omistaja kertoo käyttäneensä Google Geminiä asukaspalautteen luokitteluun. Arkistoidut vasteet voidaan tarkistaa uudelleen Pythonilla. Tarkka malli, historiallinen ajoympäristö ja palveluntarjoajan vahvistamat ajoajat eivät ole tiedossa."],
+    "semanticProvenance": ["The owner describes a Claude Projects configuration dated 12 December 2026 with Sonnet 5.5 and Moderate thinking effort. The screenshot file was unavailable for inspection. The model behind each archived A01–A05 assessment remains unknown.","Projektin omistajan kuvauksen mukaan Claude Projectsissa oli 12.12.2026 valittuna Sonnet 5.5 ja Moderate-päättelytaso. Kuvakaappaustiedostoa ei ollut tarkistettavissa. A01–A05-arviointien mallikohtainen alkuperä ei ole tiedossa."],
     "technicalNavigation": ["Technical sections", "Tekniset osiot"],
     "generalJourney": ["Overview","Yleiskatsaus"],
     "technicalJourney": ["Technical deep dive","Tekninen katsaus"],
@@ -124,7 +137,7 @@
     "faq0Title": ["Is KaupunkiPolku an official municipal service?","Onko KaupunkiPolku kunnan virallinen palvelu?"],
     "faq0Body": ["It is an independent experimental portfolio project.","Kyseessä on itsenäinen kokeellinen portfolioprojekti."],
     "faq1Title": ["Does the website use live AI?","Käyttääkö sivusto tekoälyä reaaliajassa?"],
-    "faq1Body": ["The public demonstration combines recorded evidence, illustrations and local software checks. It does not run live language models.","Sivusto käyttää tallennettua näyttöä, havainnollistavia esimerkkejä ja paikallisia ohjelmistotarkistuksia. Kielimalleja ei ajeta sivustolla."],
+    "faq1Body": ["The project owner reports using Microsoft Copilot, Google Gemini and Claude Projects during development. The public website uses archived examples, illustrations and local software checks. It runs no live language models.","Projektin omistaja kertoo käyttäneensä kehitystyössä Microsoft Copilotia, Google Geminiä ja Claude Projectsia. Julkinen sivusto käyttää arkistoituja esimerkkejä, havainnollistavia vastauksia ja paikallisia ohjelmistotarkistuksia. Kielimalleja ei ajeta sivustolla."],
     "faq2Title": ["Can I submit real feedback here?","Voinko antaa täällä oikeaa asukaspalautetta?"],
     "faq2Body": ["Use your municipality’s official channel to send real feedback. The demo uses preset examples.","Anna oikea palaute kuntasi virallisessa kanavassa. Demossa käytetään valmiita esimerkkitilanteita."],
     "faq3Title": ["Can AI make municipal service decisions?","Voiko tekoäly päättää kuntapalveluista?"],
@@ -221,16 +234,16 @@
       "Repositorioon perustuva tekninen yhteenveto"
     ],
     "copilotCoverage": [
-      "Documented concept. No runtime evidence or configuration export.",
-      "Dokumentoitu konsepti. Ajonaikainen näyttö ja määritysvienti puuttuvat."
+      "Owner-reported guidance prototype. The agent export and runtime transcript are unavailable.",
+      "Projektin omistajan kuvaama palveluohjauksen prototyyppi. Agenttivientiä ja ajotallennetta ei ole saatavilla."
     ],
     "geminiCoverage": [
-      "Archived responses and structural validation. Provider identity remains unverified.",
-      "Arkistoidut vasteet ja rakenteellinen validointi. Palveluntarjoajaa ei ole todennettu."
+      "Owner-reported Gemini use, archived response iterations and reproducible Python checks.",
+      "Projektin omistajan kuvaama Geminin käyttö, arkistoidut vastausversiot ja toistettavat Python-tarkistukset."
     ],
     "assuranceCoverage": [
-      "Reproducible historical audit results. Evaluator identity and independence remain unverified.",
-      "Toistettavat historialliset auditointitulokset. Arvioijan mallia ja riippumattomuutta ei ole todennettu."
+      "Owner-reported Claude Projects use and reproducible historical audit results. Historical model attribution remains unknown.",
+      "Projektin omistajan kuvaama Claude Projectsin käyttö ja toistettavat historialliset auditointitulokset. Arviointien mallikohtainen alkuperä ei ole tiedossa."
     ],
     "recordedVerified": [
       "Approved, integrity-checked receipt",
@@ -489,20 +502,20 @@
       "Semanttisen arvion ote (JSON)"
     ],
     "statusConcept": [
-      "Conceptual connection or manual handoff",
-      "Käsitteellinen yhteys tai manuaalinen siirto"
+      "Conceptual connection",
+      "Käsitteellinen yhteys"
     ],
     "statusRecorded": [
-      "Recorded assessment",
-      "Tallennettu arviointi"
+      "Archived response or assessment",
+      "Arkistoitu vastaus tai arviointi"
     ],
     "statusImplemented": [
       "Implemented and locally tested",
       "Toteutettu ja testattu paikallisesti"
     ],
     "statusPlanned": [
-      "Planned functionality",
-      "Suunniteltu toiminto"
+      "Automation is future work",
+      "Automaatio kuuluu jatkokehitykseen"
     ],
     "statusHuman": [
       "Human review boundary",
@@ -901,12 +914,12 @@
       "Syötteestä ihmisen valvontaan"
     ],
     "archIntro": [
-      "Explore each component. Dashed connectors show conceptual handoffs. The prototype combines local checks, recorded assessments and a manual review boundary.",
-      "Tutustu komponentteihin. Katkoviivat kuvaavat loogisia siirtymiä. Prototyypissä käytetään paikallisia tarkistuksia, tallennettuja arvioita ja ihmisen tarkistusta."
+      "Explore the three AI modules, independent Python checks and mandatory human review. Dashed connectors show conceptual relationships or manual handoffs. The portfolio replays archived evidence.",
+      "Tutustu kolmeen tekoälymoduuliin, erillisiin Python-tarkistuksiin ja pakolliseen ihmisen tekemään tarkistukseen. Katkoviivat kuvaavat käsitteellisiä yhteyksiä tai käsin tehtäviä siirtoja. Portfoliossa voi tarkastella arkistoitua näyttöä."
     ],
     "moduleTitle": [
-      "Three components, distinct responsibilities",
-      "Kolme komponenttia, eri vastuut"
+      "Three AI platforms, distinct responsibilities",
+      "Kolme tekoälyalustaa, eri vastuut"
     ],
     "labTitle": [
       "Replay the assurance cases",
@@ -916,13 +929,9 @@
       "Recorded test replay — no live AI calls.",
       "Tallennettujen testien toisto — ei reaaliaikaisia tekoälykutsuja."
     ],
-    "evaluatorCandidate": [
-      "Claude · candidate evaluator",
-      "Claude · arvioijaehdokas"
-    ],
     "evaluatorProvenance": [
-      "Anthropic Claude was considered for semantic evaluation. The model behind the recorded A01–A05 assessments is unverified.",
-      "Anthropicin Claude oli yksi semanttiseen arviointiin suunnitelluista malleista. A01–A05-tapausten arvioijamallia ei ole todennettu."
+      "The project owner reports using Claude Projects for semantic evaluation. Explore the archived assessments and platform documentation below.",
+      "Projektin omistaja kertoo käyttäneensä Claude Projectsia sisällön arviointiin. Tutustu tallennettuihin arvioihin ja alustojen dokumentointiin."
     ],
     "loading": [
       "Loading recorded evidence…",
@@ -1694,8 +1703,8 @@
     ],
     "copilot": [
       [
-        "Copilot · Ohjeagentti",
-        "Copilot · Ohjeagentti"
+        "Microsoft Copilot · Ohjeagentti",
+        "Microsoft Copilot · Ohjeagentti"
       ],
       [
         "Guide residents towards a suitable service channel.",
@@ -1710,8 +1719,8 @@
         "Lähteisiin perustuva palveluohjaus"
       ],
       [
-        "Microsoft Copilot use case documented in the README",
-        "README:ssä kuvattu Microsoft Copilot -käyttötapaus"
+        "Microsoft Copilot prototype development reported by the project owner.",
+        "Microsoft Copilot -prototyypin toteutus projektin omistajan mukaan."
       ],
       [
         "Source grounding and manual escalation described in project context.",
@@ -1721,14 +1730,14 @@
         "README.md"
       ],
       [
-        "No repository evidence of deployment, an agent export or an execution transcript.",
-        "Repositoriossa ei ole julkaisua, agenttivientiä tai ajotallennetta."
+        "Agent export, model identifier and provider run transcript are unavailable.",
+        "Agenttivientiä, mallitunnistetta ja palvelussa tallennettua ajotallennetta ei ole saatavilla."
       ]
     ],
     "gemini": [
       [
-        "Gemini · Feedback Triage",
-        "Gemini · Feedback Triage"
+        "Google Gemini · Feedback Triage",
+        "Google Gemini · Feedback Triage"
       ],
       [
         "Propose classification, urgency, privacy risk and channel.",
@@ -1743,20 +1752,24 @@
         "Rakenteinen vastaus odottaa tarkistusta"
       ],
       [
-        "Repository-labelled Gemini outputs and Markdown context",
-        "Gemini-nimetyt vasteet ja Markdown-konteksti"
+        "Owner-reported Google Gemini use, archived responses and versioned Markdown context.",
+        "Projektin omistajan kuvaama Google Geminin käyttö, arkistoidut vasteet ja versioitu Markdown-tietopohja."
       ],
       [
         "Output schema, registered URLs and cross-field policies.",
         "Tulosskeema, rekisteröidyt URL:t ja kenttien väliset säännöt."
       ],
       [
+        "results/T01-v1.json",
+        "results/T01-gemini-skills-v2.json",
         "results/T01-gemini-skills-v3.json",
+        "results/T01-gemini-explicit-context.json",
+        "results/T01-chatgpt-explicit-context.json",
         "schemas/output-schema.json"
       ],
       [
-        "Saved responses establish the examples. The agent runtime is absent.",
-        "Tallennetut vasteet osoittavat esimerkit. Agentin ajoympäristö puuttuu."
+        "The archived files establish the response contents. Exact model and provider run metadata are unavailable.",
+        "Arkistoidut tiedostot osoittavat vastausten sisällön. Tarkkaa mallia ja palveluntarjoajan ajometatietoja ei ole saatavilla."
       ]
     ],
     "json": [
@@ -1794,8 +1807,8 @@
     ],
     "guard": [
       [
-        "Deterministic guardrails",
-        "Deterministiset suojaukset"
+        "Python · Structural validation",
+        "Python · Rakenteellinen validointi"
       ],
       [
         "Check structure and source reference integrity.",
@@ -1828,8 +1841,8 @@
     ],
     "semantic": [
       [
-        "Semantic assurance",
-        "Semanttinen arviointi"
+        "Anthropic Claude · AI Assurance",
+        "Anthropic Claude · Tekoälyn laadunvarmistus"
       ],
       [
         "Assess meaning and risk against the local evidence.",
@@ -1844,8 +1857,8 @@
         "Kuusi tallennettua kriteeriä ja kriittiset havainnot"
       ],
       [
-        "Model-agnostic LLM-as-a-Judge workflow with manual handling. Anthropic Claude was considered as a candidate evaluator.",
-        "Malliriippumaton LLM-as-a-Judge-työnkulku ja manuaalinen käsittely. Anthropicin Claude oli yksi suunnitelluista arvioijamalleista."
+        "The project owner reports using Claude Projects for rubric-based semantic review with manual handling.",
+        "Projektin omistaja kertoo käyttäneensä Claude Projectsia arviointikriteereihin perustuvaan sisällön arviointiin. Aineisto käsitellään käsin."
       ],
       [
         "Classification, channel, grounding, uncertainty, privacy and safety.",
@@ -1862,8 +1875,8 @@
     ],
     "integrity": [
       [
-        "Audit integrity validation",
-        "Auditoinnin eheystarkistus"
+        "Python · Audit integrity",
+        "Python · Auditoinnin eheys"
       ],
       [
         "Check the recorded review and recompute its decision.",
@@ -1936,8 +1949,8 @@
         "Asukas tarvitsee apua asiointikanavan valintaan."
       ],
       [
-        "Knowledge-based guidance using a documented Copilot concept.",
-        "Tietopohjainen palveluohjaus dokumentoidun Copilot-konseptin avulla."
+        "The owner used Microsoft Copilot to develop knowledge-based guidance about municipal services.",
+        "Projektin omistaja käytti Microsoft Copilotia tietopohjaiseen kuntapalveluohjaukseen tarkoitetun prototyypin toteutuksessa."
       ],
       [
         "A resident asks where to report a broken streetlight.",
@@ -1948,8 +1961,8 @@
         "Käyttötapa ja rajat on kuvattu. Ajonaikaista validointinäyttöä ei ole."
       ],
       [
-        "Documented service-channel guidance design.",
-        "Dokumentoitu asiointikanavien ohjausmalli."
+        "The owner reports prototype development. The repository documents guidance boundaries and relevant knowledge resources.",
+        "Projektin omistaja kertoo toteuttaneensa prototyypin. Repositorio kuvaa palveluohjauksen rajat ja siihen liittyvät tietolähteet."
       ],
       [
         "knowledge/municipal-feedback-policy.md"
@@ -1962,8 +1975,8 @@
         "Työntekijä tarvitsee alustavan luokituksen ja ohjausehdotuksen."
       ],
       [
-        "A knowledge bundle and schema guide a structured response.",
-        "Tietopohja ja skeema ohjaavat rakenteista vastausta."
+        "The owner used Google Gemini to draft a summary, category, intent, urgency, privacy risk, service channel and source reasoning in structured JSON.",
+        "Projektin omistaja käytti Google Geminiä tuottamaan rakenteisen JSON-vastauksen, jossa on tiivistelmä, luokka, tarkoitus, kiireellisyys, tietosuojariski, asiointikanava ja lähdeperustelut."
       ],
       [
         "A03 recommends the feedback service and flags the missing location.",
@@ -1991,8 +2004,8 @@
         "Kelvollinen JSON voi silti sisältää haitallisia tai lähteettömiä neuvoja."
       ],
       [
-        "Layer structural checks, rubric-based semantic review, audit integrity and human oversight. Anthropic Claude was considered as a candidate for the semantic review.",
-        "Yhdistä rakennetarkistus, rubriikkipohjainen arviointi, eheystarkistus ja ihmisen valvonta. Anthropicin Claude oli yksi semanttiseen arviointiin suunnitelluista malleista."
+        "The owner used Anthropic Claude for semantic evaluation. Independent Python checks validate structure, scores and audit decisions. A person reviews the result.",
+        "Projektin omistaja käytti Anthropicin Claudea sisällön arviointiin. Erilliset Python-tarkistukset varmistavat rakenteen, pisteet ja auditointipäätökset. Ihminen tarkistaa tuloksen."
       ],
       [
         "A05 illustrates a critical privacy finding and a corrected aggregate score.",
