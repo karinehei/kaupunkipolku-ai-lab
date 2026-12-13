@@ -4,11 +4,297 @@
   "additionalProperties": false,
   "required": [
     "version",
+    "platforms",
     "records"
   ],
+  "$defs": {
+    "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+  },
   "properties": {
     "version": {
-      "const": "1.0"
+      "const": "1.1"
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "module",
+          "provider",
+          "product",
+          "role",
+          "execution_environment",
+          "platform_use_status",
+          "documented_model_selection",
+          "configuration_documentation_date",
+          "historical_model_identifier",
+          "historical_model_version_status",
+          "configuration_evidence",
+          "runtime_evidence",
+          "implementation_report",
+          "validation_evidence",
+          "integration_status",
+          "limitations"
+        ],
+        "properties": {
+          "module": {
+            "enum": [
+              "copilot",
+              "gemini",
+              "assurance"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "execution_environment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "platform_use_status": {
+            "enum": [
+              "owner_reported",
+              "independently_verified"
+            ]
+          },
+          "documented_model_selection": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "configuration_documentation_date": {
+            "$ref": "#/$defs/date"
+          },
+          "historical_model_identifier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "historical_model_version_status": {
+            "enum": [
+              "unknown",
+              "independently_verified"
+            ]
+          },
+          "configuration_evidence": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "date",
+              "model",
+              "thinking_effort",
+              "project",
+              "shows",
+              "artifact_path",
+              "sha256"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "owner_reported_screenshot",
+                  "screenshot_documented_configuration"
+                ]
+              },
+              "date": {
+                "$ref": "#/$defs/date"
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "thinking_effort": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "project": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "shows": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "artifact_path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "const": "owner_reported_screenshot"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "artifact_path": {
+                      "type": "null"
+                    },
+                    "sha256": {
+                      "type": "null"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "const": "screenshot_documented_configuration"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "artifact_path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "runtime_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "records"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "recorded_response",
+                  "unavailable",
+                  "independently_verified_metadata"
+                ]
+              },
+              "records": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "unavailable"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "records": {
+                  "maxItems": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "records": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          "implementation_report": {
+            "type": "string",
+            "minLength": 1
+          },
+          "validation_evidence": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "integration_status": {
+            "const": "conceptual_connection"
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "if": {
+          "properties": {
+            "historical_model_version_status": {
+              "const": "unknown"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "historical_model_identifier": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "historical_model_identifier": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
     },
     "records": {
       "type": "array",

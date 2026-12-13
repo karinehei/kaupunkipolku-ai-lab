@@ -45,7 +45,7 @@ const v2 = supplement.value;
 const evidenceRef = /^[a-f0-9]{40}$/.test(v2?.evidenceCommit) ? v2.evidenceCommit : 'main';
 const publication = ['response', 'rawReview', 'pythonCheck', 'canonical', 'manifest', 'dataset', 'ci', 'pages'];
 const architectureStatus = {
-  question: 'statusConcept', feedback: 'statusImplemented', copilot: 'statusConcept', gemini: 'statusRecorded',
+  question: 'statusConcept', feedback: 'statusImplemented', copilot: 'statusOwner', gemini: 'statusRecorded',
   json: 'statusImplemented', guard: 'statusImplemented', semantic: 'statusRecorded', integrity: 'statusImplemented',
   human: 'statusHuman', response: 'statusRecorded', rawReview: 'statusRecorded', pythonCheck: 'statusImplemented',
   canonical: 'statusImplemented', manifest: 'statusImplemented', dataset: 'statusImplemented',
@@ -107,10 +107,7 @@ function translationText(text) {
 
 function renderArchitecture() {
   const keys = dictionary.architecture;
-  const control = (key) => node('button', [
-    translated(keys[key][0]),
-    key === 'semantic' ? node('small', t('evaluatorCandidate'), {class: 'evaluator-note'}) : null,
-  ], {
+  const control = (key) => node('button', translated(keys[key][0]), {
     type: 'button', 'data-component': key, 'aria-pressed': key === currentComponent,
     'aria-controls': 'architecture-detail',
   });
@@ -124,7 +121,9 @@ function renderArchitecture() {
     group('assurancePipeline', [['json', ...layers]]),
     group('publicationPipeline', [publication], 'publication-controls'),
   );
-  put('#architecture-legend', list(['statusImplemented', 'statusRecorded', 'statusConcept', 'statusPlanned', 'statusHuman'].map(t)));
+  put('#architecture-legend', list([
+    'statusOwner', 'statusImplemented', 'statusRecorded', 'statusConcept', 'statusManual', 'statusPlanned', 'statusHuman',
+  ].map(t)));
   renderComponent();
   put('#resources', node('h3', t('resources')), list(dictionary.resources.map(
     ([label, path]) => sourceLink(path, translated(label)),
@@ -150,18 +149,18 @@ function renderModules() {
     .map((detail) => detail.dataset.module));
   put('#module-list', dictionary.modules.map(([key, problem, solution, example, checks, demonstrated, resources]) => {
     const [title, , input, output, , , paths, limits] = dictionary.architecture[key];
-    const label = key === 'semantic' ? t('assurance') : translated(title);
+    const reportId = key === 'semantic' ? 'assurance' : key;
+    const report = v2?.documentation?.find(({id}) => id === reportId);
     const detail = node('details', [
-      node('summary', [
-        label,
-        key === 'semantic' ? node('small', t('evaluatorCandidate'), {class: 'evaluator-note'}) : null,
-      ]),
+      node('summary', translated(title)),
       node('div', fields([
         [t('business'), translated(problem)], [t('solution'), translated(solution)],
         [t('resources'), sourceList(resources)], [t('input'), translated(input)], [t('output'), translated(output)],
         [t('example'), translated(example)], [t('validation'), translated(checks)], [t('constraints'), t('human')],
         [t('demonstrated'), translated(demonstrated)], [t('limits'), translated(limits)],
-        [t('evidence'), sourceList(paths)], [t('reports'), node('a', t('unavailable'), {href: '#reports'})],
+        [t('evidence'), sourceList(paths)],
+        [t('platformProvenance'), t(key + 'Provenance')],
+        [t('reports'), node('a', t('reports'), {href: report?.summary ?? '#reports'})],
       ])),
     ], {'data-module': key});
     detail.open = open.has(key);
@@ -364,10 +363,11 @@ function renderSupportingContent() {
   put('#metrics', metrics.map(([label, value]) => node('div', [
     node('dt', label), node('dd', String(value)),
   ], {class: 'metric'})));
-  put('#report-list', dictionary.reports.map(([label, key]) => {
+  put('#report-list', dictionary.reports.map(([, key]) => {
+    const label = translated(dictionary.architecture[key][0]);
     const report = v2?.documentation?.find(({id}) => id === (key === 'semantic' ? 'assurance' : key));
     return node('article', [
-      node('h3', label === 'AI Assurance' ? t('assurance') : label),
+      node('h3', label),
       node('p', t('unavailable'), {class: 'availability'}),
       report ? node('p', t(report.coverage)) : null,
       report ? node('p', node('a', t('reportSummary') + ' · ' + label, {href: report.summary})) : null,

@@ -146,10 +146,6 @@ body[data-journey="technical"] #primary-nav [data-nav="overview"] { display: non
   .resource-strip ul,.engineering ul{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin:.5rem 0 0}
   .accordion{display:grid;gap:.7rem;margin-top:1.45rem}
   .accordion summary,.viewer summary{padding:.8rem 1rem;font-weight:700}
-  .evaluator-note{color:var(--teal);font-size:.82rem;font-weight:650}
-  .flow .evaluator-note{display:block;margin-top:.18rem}
-  .accordion .evaluator-note{display:inline-block;margin-inline-start:.6rem}
-  .card .evaluator-note{color:var(--teal)}
   .accordion details > div,.viewer > div{padding:0 1rem 1rem}
   .case-list{display:grid;gap:.45rem;padding:.7rem}
   .case-list button{text-align:left;display:flex;gap:.6rem;align-items:baseline}
@@ -284,7 +280,6 @@ nav a { display: inline-flex; align-items: center; min-height: 36px; }
 .arch-sequence { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: .15rem 0 0 .45rem; margin: .55rem 0 0; border-inline-start: 2px dashed #56877c; }
 .arch-sequence button { padding: .45rem .65rem; font-size: .9rem; }
 .publication-controls .arch-sequence { border-inline-start-style: solid; }
-.arch-sequence .evaluator-note { display: block; font-size: .73rem; }
 .evidence-flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: var(--space-3); counter-reset: stage; }
 .evidence-flow li { counter-increment: stage; padding: .9rem; font-weight: 650; background: var(--paper); }
 .evidence-flow li::before { content: '0' counter(stage); display: block; color: var(--teal); font: bold .78rem var(--mono); margin-bottom: .3rem; }

@@ -158,9 +158,20 @@ class BenchmarkLifecycleTests(unittest.TestCase):
             manual.approved_receipts(self.baseline["rows"], self.store)
 
     def test_inventory_and_empty_metrics(self):
-        records = inventory(self.legacy)["records"]
-        self.assertEqual(len(records), 20)
+        evidence = inventory(self.legacy)
+        records = evidence["records"]
+        self.assertEqual(len(records), 22)
         self.assertTrue(all(record["model_identifier"] is None for record in records))
+        platforms = {platform["module"]: platform for platform in evidence["platforms"]}
+        self.assertEqual(set(platforms), {"copilot", "gemini", "assurance"})
+        self.assertTrue(all(platform["platform_use_status"] == "owner_reported"
+                            and platform["historical_model_identifier"] is None for platform in platforms.values()))
+        self.assertEqual(platforms["copilot"]["runtime_evidence"]["status"], "unavailable")
+        self.assertIn("T01-GEMINI-EXPLICIT", platforms["gemini"]["runtime_evidence"]["records"])
+        claude = platforms["assurance"]["configuration_evidence"]
+        self.assertEqual((claude["status"], claude["model"], claude["date"]),
+                         ("owner_reported_screenshot", "Sonnet 5.5", "2026-12-12"))
+        self.assertIsNone(claude["sha256"])
         self.assertEqual(len(report_index()), 3)
         data = public_status(self.baseline)
         self.assertEqual(data["metrics"]["deterministicConsistency"]["denominator"], 20)

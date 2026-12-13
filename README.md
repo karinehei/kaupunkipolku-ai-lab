@@ -28,41 +28,48 @@ Hanke yhdistää kolme erillistä prototyyppiä yhteiseksi portfolioarkkitehtuur
 | Moduuli | Tehtävä | Toteutustapa |
 | --- | --- | --- |
 | Microsoft Copilot – Ohjeagentti | Kuntalaisen ohjaaminen oikeaan asiointikanavaan | Tietopohjainen neuvontaprototyyppi |
-| Gemini – Feedback Triage | Palautteen aihe, tarkoitus, kiireellisyys, tietosuojariski ja käsittelyehdotus | Ohjeistus, lähdekooste, luokittelusäännöt ja JSON-tulosrakenne |
-| AI Assurance – Semantic Evaluation | Mallivastauksen laadun ja riskien arviointi | LLM-as-a-Judge, auditointirubriikki, Python-validointi ja ihmisen tarkistus |
+| Google Gemini – Feedback Triage | Palautteen tiivistelmä, luokka, tarkoitus, kiireellisyys, tietosuojariski, asiointikanava ja lähdeperustelut | Ohjeistus, tietopohja ja rakenteinen JSON-vastaus |
+| Anthropic Claude – AI Assurance | Luokittelun, asiointikanavan, lähdetuen, epävarmuuden, tietosuojan, turvallisuuden ja kriittisten havaintojen arviointi | Claude Projects ja arviointikriteerit |
 
-AI Assurance on suunniteltu malliriippumattomaksi. Claude on ollut yksi suunnitelluista arvioijamalleista, mutta mallikohtaista alkuperää tai arviointien riippumattomuutta ei ole tässä dokumentaatiossa todennettu. Copilot-ohjeagentti on erillinen käyttötapaus, ei triage-putken pakollinen vaihe.
+Projektin omistaja kertoo käyttäneensä Microsoft Copilotia tietopohjaisen palveluohjauksen prototyypin toteutuksessa, Google Geminiä asukaspalautteen rakenteiseen luokitteluun ja Claude Projectsia sisällön arviointiin. Copilot-ohjeagentti on erillinen käyttötapaus. Gemini- ja arviointiaineistosta on arkistoituja vastauksia ja tarkistettavia tuloksia. Historiallisten ajojen tarkkoja malleja ei ole todennettu. Omistajan 12.12.2026 päivätyn kuvakaappauskuvauksen mukaan Claude Projectsissa oli Sonnet 5.5 ja Moderate-päättelytaso. Kuvakaappaustiedostoa ei ollut tarkistettavissa.
+
+Python muodostaa malliriippumattoman tarkistuskerroksen. Se tarkistaa skeemat, sallitut arvot, lähdeosoitteet, kenttien välisen johdonmukaisuuden ja SHA-256-tiivisteet, laskee auditointipisteet uudelleen ja soveltaa versioituja päätöskäytäntöjä. Ohjelmallinen tarkistus osoittaa määriteltyjen sääntöjen toteutumisen. Sisällön arviointi ja hyväksyntä edellyttävät omaa näyttöä ja ihmisen tarkistusta. [Näyttöluettelo](evidence/evidence-inventory.json) · [Alustakohtainen näyttöarvio](PLATFORM-PROVENANCE.md)
 
 ## 3. Looginen järjestelmäarkkitehtuuri
 
 ```mermaid
 flowchart TD
+    Q[Palvelukysymys]
     U[Synteettinen asukaspalaute]
     K[Versionhallittu tietopohja ja säännöt]
-    C[Copilot: Ohjeagentti]
-    G[Gemini: Feedback Triage]
-    J[Alkuperäinen JSON-vastaus]
-    P[1. Python: rakenteellinen validointi]
-    A[2. LLM-as-a-Judge: semanttinen auditointi]
-    V[3. Python: auditointiraportin validointi]
-    H[4. Ihmisen tarkistus]
+    C[Microsoft Copilot · Ohjeagentti]
+    G[Google Gemini · Feedback Triage]
+    J[Arkistoitu JSON-vastaus]
+    P[Python · Rakenteellinen validointi]
+    A[Anthropic Claude · Sisällön arviointi]
+    V[Python · Auditointiraportin eheys ja päätöskäytäntö]
+    H[Pakollinen ihmisen tarkistus]
     D{Auditointipäätös}
     X[Hylkäys tai lisäselvitys]
     Y[Hyväksyttävä käsittelyehdotus]
-    U --> C
-    U --> G
+    Q -.-> C
+    C -. erillinen palveluohjaus .-> H
+    U -.-> G
     K -.-> C
     K -.-> G
     K -.-> A
-    G --> J --> P --> A --> V --> D
-    J -. arvioitava vastaus .-> A
-    D -->|FAIL tai REVIEW| X
-    D -->|PASS| H
-    H --> Y
-    H --> X
+    G -. arkistoitu artefakti .-> J
+    J --> P
+    J -. käsin siirretty arviointisyöte .-> A
+    P -. käsin siirretyt rakennehavainnot .-> A
+    A -. arkistoitu arvio .-> V
+    V --> D
+    D --> H
+    H -->|Hyväksyttävä ehdotus| Y
+    H -->|Hylkäys tai lisäselvitys| X
 ```
 
-Kaavio kuvaa loogista, osittain manuaalisesti toteutettua työnkulkua, ei tuotantoon kytkettyä automaatiota. Myös rakenteellisesti hylättyjä vastauksia voidaan auditoida semanttisesti testaus- ja virheanalyysitarkoituksessa. Auditoinnin PASS ei tarkoita automaattista palautteen lähettämistä tai kaupungin hyväksyntää.
+Katkoviivat kuvaavat käsitteellisiä yhteyksiä ja käsin tehtäviä aineistosiirtoja. Yhtenäiset nuolet kuvaavat tiedostopohjaisia tarkistuksia ja päätöspolkuja. Alustojen väliset API-kytkennät ja palveluprosessin automaatio kuuluvat jatkokehitykseen. Myös rakenteellisesti hylätty vastaus voidaan arvioida virheanalyysia varten. Auditoinnin PASS edellyttää edelleen ihmisen tarkistusta ennen käyttöä.
 
 ## 4. Laadunvarmistus
 
@@ -181,7 +188,7 @@ Säilytä alkuperäiset mallivastaukset ja ohjelman muodostamat raportit erillä
 
 ## 9. Rajoitukset ja jatkokehitys
 
-- Viisi tapausta, yksi alkuperäinen asukaspalaute; ei laajaa benchmarkia eikä tilastollista yleistettävyyttä.
+- Viisi historiallista tapausta perustuu yhteen asukaspalautteeseen. Erillinen 50 tapauksen vertailutestistö sisältää vielä arviointia odottavia tapauksia. Aineisto ei osoita tilastollista yleistettävyyttä.
 - Arvioijamallin riippumattomuutta, toistettavuutta ja mallien välistä yhtenevyyttä ei ole osoitettu kontrolloidusti.
 - Lähdetuen arviointi perustuu paikalliseen lähdekoosteeseen, ei jatkuvaan verkkolähteiden ajantasaisuuden seurantaan.
 - Ei tuotantokäyttöä, automaattista palveluintegraatiota, käyttöoikeusratkaisua tai viranomaisen hyväksyntää.
@@ -191,7 +198,7 @@ Säilytä alkuperäiset mallivastaukset ja ohjelman muodostamat raportit erillä
 
 Hanke havainnollistaa tietopohjaisten tekoälyratkaisujen suunnittelua, prompt engineeringiä, rakenteista tiedon tuottamista, Python-pohjaista validointia, kontrolloitua virhetestausta, lähdetuen arviointia ja vastuullisen tekoälyn toimintarajojen määrittelyä. Tekninen työnäyte keskittyy erityisesti siihen, miten generatiivisen tekoälyn virheitä voidaan tunnistaa usealla toisiaan täydentävällä laadunvarmistuskerroksella.
 
-Erilliset tekniset toteutusraportit: Copilot – Ohjeagentti, Gemini – Feedback Triage ja AI Assurance. Raporttien repository-polut lisätään, kun niiden lopullinen tallennuspaikka on vahvistettu.
+Kolmen moduulin alkuperäisiä teknisiä toteutusraportteja ei ollut saatavilla. [Tekniset yhteenvedot](docs/reports/index.html) kuvaavat arkistoidun näytön, omistajan kertomat tiedot ja puuttuvat aineistot.
 
 ## 11. Portfolio ja paikallinen esikatselu
 
